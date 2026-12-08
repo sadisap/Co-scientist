@@ -1,0 +1,46 @@
+{
+  "question_id": "Q5",
+  "research_goal": "How can LLM confidence calibration improve reliability?",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4405562067",
+      "title": "Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge",
+      "abstract": "Large Language Models (LLMs) have become increasingly powerful and ubiquitous, but their stochastic nature poses challenges to the reliability of their outputs. While deterministic settings can improve consistency, they do not guarantee reliability, as a single sample from the model's probability distribution can still be misleading. Building upon the concept of LLM-as-a-judge, we introduce a novel framework for rigorously evaluating the reliability of LLM judgments, leveraging McDonald's omega. We evaluate the reliability of LLMs when judging the outputs of other LLMs on standard single-turn and multi-turn benchmarks, simultaneously investigating the impact of temperature on reliability. By analyzing these results, we demonstrate the limitations of fixed randomness and the importance of considering multiple samples, which we show has significant implications for downstream applications. Our findings highlight the need for a nuanced understanding of LLM reliability and the potential risks associated with over-reliance on single-shot evaluations. This work provides a crucial step towards building more trustworthy and reliable LLM-based systems and applications.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.12509",
+      "cited_by_count": 116
+    },
+    {
+      "id": "https://openalex.org/W7163013643",
+      "title": "Counterfactual Graph for Multi-Agent LLM Calibration",
+      "abstract": "Multi-agent LLM systems often treat agreement as evidence: when many agents in a panel give the same answer, that answer is assumed to be more reliable. We show that this assumption can fail after agents communicate. Communication can induce correlated failures and false consensus, so the same vote share may reflect reliable agreement in one topology but over-confidence in another. We propose CAGE-CAL, a counterfactual agent-graph calibration framework for multi-agent LLMs. For each query, CAGE-CAL compares an observed post-communication agent graph with a matched counterfactual no-communication graph, capturing both pairwise failure correlations and group-level dependencies. Rather than simply counting how many agents agree, CAGE-CAL estimates the counterfactual shift between observed and no-communication dependence, and calibrates confidence accordingly. Across five benchmarks, CAGE-CAL improves reliability discrimination with competitive ECE, and its calibrated confidence further improves topology selection over the best fixed-topology strategy.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2605.30653",
+      "cited_by_count": 15
+    },
+    {
+      "id": "https://openalex.org/W4402672057",
+      "title": "Factual Confidence of LLMs: on Reliability and Robustness of Current Estimators",
+      "abstract": "Large Language Models (LLMs) tend to be unreliable on fact-based answers. To address this problem, NLP researchers have proposed a range of techniques to estimate LLM\u2019s confidence over facts. However, due to the lack of a systematic comparison, it is not clear how the different methods compare to one other. To fill this gap, we present a rigorous survey and empirical comparison of estimators of factual confidence. We define an experimental framework allowing for fair comparison, covering both fact-verification and QA. Our experiments across a series of LLMs indicate that trained hidden-state probes provide the most reliable confidence estimates; albeit at the expense of requiring access to weights and supervision data. We also conduct a deeper assessment of the methods, in which we measure the consistency of model behavior under meaning-preserving variations in the input. We find that the factual confidence of LLMs is often unstable across semantically equivalent inputs, suggesting there is much room for improvement for the stability of models\u2019 parametric knowledge.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.acl-long.250",
+      "cited_by_count": 106
+    },
+    {
+      "id": "https://openalex.org/W4394906844",
+      "title": "Confidence Calibration and Rationalization for LLMs via Multi-Agent Deliberation",
+      "abstract": "Uncertainty estimation is a significant issue for current large language models (LLMs) that are generally poorly calibrated and over-confident, especially with reinforcement learning from human feedback (RLHF). Unlike humans, whose decisions and confidences not only stem from intrinsic beliefs but can also be adjusted through daily observations, existing calibration methods for LLMs focus on estimating or eliciting individual confidence without taking full advantage of the \"Collective Wisdom\": the interaction among multiple LLMs that can collectively improve both accuracy and calibration. In this work, we propose Collaborative Calibration, a post-hoc training-free calibration strategy that leverages the collaborative and expressive capabilities of multiple tool-augmented LLM agents in a simulated group deliberation process. We demonstrate the effectiveness of Collaborative Calibration on generative QA tasks across various domains, showing its potential in harnessing the rationalization of collectively calibrated confidence assessments and improving the reliability of model predictions.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2404.09127",
+      "cited_by_count": 44
+    },
+    {
+      "id": "https://openalex.org/W4405630972",
+      "title": "On Verbalized Confidence Scores for LLMs",
+      "abstract": "The rise of large language models (LLMs) and their tight integration into our daily life make it essential to dedicate efforts towards their trustworthiness. Uncertainty quantification for LLMs can establish more human trust into their responses, but also allows LLM agents to make more informed decisions based on each other's uncertainty. To estimate the uncertainty in a response, internal token logits, task-specific proxy models, or sampling of multiple responses are commonly used. This work focuses on asking the LLM itself to verbalize its uncertainty with a confidence score as part of its output tokens, which is a promising way for prompt- and model-agnostic uncertainty quantification with low overhead. Using an extensive benchmark, we assess the reliability of verbalized confidence scores with respect to different datasets, models, and prompt methods. Our results reveal that the reliability of these scores strongly depends on how the model is asked, but also that it is possible to extract well-calibrated confidence scores with certain prompt methods. We argue that verbalized confidence scores can become a simple but effective and versatile uncertainty quantification method in the future. Our code is available at https://github.com/danielyxyang/llm-verbalized-uq.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.14737",
+      "cited_by_count": 132
+    }
+  ]
+}

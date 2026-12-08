@@ -1,0 +1,46 @@
+{
+  "question_id": "Q4",
+  "research_goal": "How does retrieval quality affect LLM factual accuracy?",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4402670192",
+      "title": "When Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation",
+      "abstract": "Large Language Models (LLMs) have been found to have difficulty knowing they do not possess certain knowledge and tend to provide specious answers in such cases. Retrieval Augmentation (RA) has been extensively studied to mitigate LLMs\u2019 hallucinations. However, due to the extra overhead and unassured quality of retrieval, it may not be optimal to conduct RA all the time. A straightforward idea is to only conduct retrieval when LLMs are uncertain about a question. This motivates us to enhance the LLMs\u2019 ability to perceive their knowledge boundaries to help RA. In this paper, we first quantitatively measure LLMs\u2019 such ability and confirm their overconfidence. Then, we study how LLMs\u2019 certainty about a question correlates with their dependence on external retrieved information. We propose several methods to enhance LLMs\u2019 perception of knowledge boundaries and show that they are effective in reducing overconfidence. Additionally, equipped with these methods, LLMs can achieve comparable or even better performance of RA with much fewer retrieval calls.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.findings-acl.675",
+      "cited_by_count": 96
+    },
+    {
+      "id": "https://openalex.org/W7215154508",
+      "title": "EVALUATING GROUNDING STRATEGIES FOR FACTUAL ACCURACY AND INFORMATION COVERAGE IN LLM-GENERATED REVIEW SUMMARIES",
+      "abstract": "Large Language Models (LLMs) are increasingly used to summarize business data such as customer reviews. Although these models produce fluent outputs, they can generate statements that are not fully supported by the input data, a problem referred to as hallucination. In business analytics, where summaries may directly influence operational decisions, this creates a significant reliability risk. This thesis investigates how different grounding strategies affect the quality of LLM-generated restaurant review summaries. Grounding constrains generation to rely on explicitly provided external data rather than on knowledge learned during training. The research question is: How do different grounding strategies affect the quality and reliability of LLM-generated review summaries? Four strategies are evaluated in a single-factor controlled experiment: Plain Prompting, Retrieval-Augmented Generation (RAG), Aggregated-Statistics Grounding, and Template-Constrained Generation. Each is applied to eleven evaluation scenarios built from real restaurant review data and supplemented with synthetic cases covering text-rating conflicts, ambiguous opinions, and high information density. Generated summaries are assessed using atomic-fact verification, golden-insight coverage scoring, citation-quality metrics, and operational telemetry, with an LLM-as-a-Judge pipeline as the primary evaluator. The results reveal clear trade-offs. RAG is the most computationally efficient but underperforms in information coverage. Aggregated-Statistics Grounding and Template-Constrained Generation achieve the highest mean factual accuracy, but their advantage over the Plain Prompting long-context baseline is not statistically significant. Template-Constrained Generation shows the weakest attribution quality. No single strategy is superior across factual accuracy, coverage, attribution quality, and operational cost, so the findings provide practical guidance for selecting a strategy based on deployment requirements.",
+      "publication_year": 2026,
+      "doi": null,
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4416034412",
+      "title": "RAC: Efficient LLM Factuality Correction with Retrieval Augmentation",
+      "abstract": "Large Language Models (LLMs) exhibit impressive results across a wide range of natural language processing (NLP) tasks, yet they can often produce factually incorrect outputs. This paper introduces a simple but effective low-latency post-correction method, Retrieval Augmented Correction (RAC) , aimed at enhancing the factual performance of LLMs without requiring additional fine-tuning. Our method is general and can be used with any instruction-tuned LLM, and has greatly reduced latency compared to prior approaches. RAC decomposes the LLM\u2019s output into atomic facts and applies a fine-grained verification and correction process with retrieved content to verify and correct the LLM-generated output. Our extensive experiments show that RAC yields up to 30% improvements over the LLM baselines across three popular factuality evaluation datasets, validating its efficacy and robustness with and without the integration of Retrieval-Augmented Generation (RAG) across different LLMs. Notably, our method has reduced latency up to 40x and reduced token consumption up to 7x compared to previous state-of-the-art post-correction approaches with similar or better performance.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.1370",
+      "cited_by_count": 14
+    },
+    {
+      "id": "https://openalex.org/W4385007455",
+      "title": "Investigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation",
+      "abstract": "Large language models (LLMs) have shown impressive prowess in solving a wide range of tasks with world knowledge. However, it remains unclear how well LLMs are able to perceive their factual knowledge boundaries, particularly under retrieval augmentation settings. In this study, we present the first analysis on the factual knowledge boundaries of LLMs and how retrieval augmentation affects LLMs on open-domain question answering (QA), with a bunch of important findings. Specifically, we focus on three research questions and analyze them by examining QA, priori judgement and posteriori judgement capabilities of LLMs. We show evidence that LLMs possess unwavering confidence in their knowledge and cannot handle the conflict between internal and external knowledge well. Furthermore, retrieval augmentation proves to be an effective approach in enhancing LLMs' awareness of knowledge boundaries. We further conduct thorough experiments to examine how different factors affect LLMs and propose a simple method to dynamically utilize supporting documents with our judgement strategy. Additionally, we find that the relevance between the supporting documents and the questions significantly impacts LLMs' QA and judgemental capabilities. The code to reproduce this work is available at https://github.com/RUCAIBox/LLM-Knowledge-Boundary.",
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2307.11019",
+      "cited_by_count": 211
+    },
+    {
+      "id": "https://openalex.org/W4401857375",
+      "title": "A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models",
+      "abstract": "As one of the most advanced techniques in AI, Retrieval-Augmented Generation (RAG) can offer reliable and up-to-date external knowledge, providing huge convenience for numerous tasks. Particularly in the era of AI-Generated Content (AIGC), the powerful capacity of retrieval in providing additional knowledge enables RAG to assist existing generative AI in producing high-quality outputs. Recently, Large Language Models (LLMs) have demonstrated revolutionary abilities in language understanding and generation, while still facing inherent limitations such as hallucinations and out-of-date internal knowledge. Given the powerful abilities of RAG in providing the latest and helpful auxiliary information, Retrieval-Augmented Large Language Models (RA-LLMs) have emerged to harness external and authoritative knowledge bases, rather than solely relying on the model's internal knowledge, to augment the quality of the generated content of LLMs. In this survey, we comprehensively review existing research studies in RA-LLMs, covering three primary technical perspectives: Furthermore, to deliver deeper insights, we discuss current limitations and several promising directions for future research. Updated information about this survey can be found at: https://advanced-recommender-systems.github.io/RAG-Meets-LLMs/",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1145/3637528.3671470",
+      "cited_by_count": 2160
+    }
+  ]
+}

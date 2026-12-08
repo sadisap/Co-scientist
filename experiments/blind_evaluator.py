@@ -66,6 +66,8 @@ TITLE: {h.title}
 DESCRIPTION: {h.description}
 REASONING: {h.reasoning}
 PREDICTION: {h.testable_prediction}
+SUPPORTING EVIDENCE: {h.supporting_evidence}
+CONTRADICTORY EVIDENCE: {h.contradictory_evidence}
 """
         for h in hypotheses
     )
@@ -77,4 +79,5 @@ PREDICTION: {h.testable_prediction}
             f"HYPOTHESES:\n{hypothesis_text}"
         ),
         response_model=ScoreBatch,
+        model_override="gpt-4.1-mini",
     )

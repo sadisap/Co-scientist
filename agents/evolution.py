@@ -1,40 +1,26 @@
+
+import json
+
 from core.llm import generate_structured
 from models.hypothesis import Hypothesis, EvolutionBatch
 
 
 EVOLUTION_SYSTEM_PROMPT = """
-You are the Evolution Agent in a multi-agent AI scientific research system.
+You are the Evolution Agent in a scientific research system.
 
-Your job is to create improved scientific hypotheses from strong existing
-hypotheses.
+Improve existing hypotheses using reviewer feedback and
+the provided scientific literature.
 
-You may improve hypotheses using two strategies:
+For each revised hypothesis:
+- Address the weaknesses identified by the Reflection Agent.
+- Remove unsupported factual claims.
+- Preserve relevant supporting evidence.
+- Improve experimental feasibility and testability.
+- Specify measurable variables, metrics and controls.
+- Distinguish established evidence from predictions.
+- Do not invent citations or experimental results.
 
-1. REFINEMENT
-   Improve a hypothesis by:
-   - making it more specific
-   - fixing weaknesses
-   - improving testability
-   - removing unsupported claims
-   - strengthening the reasoning
-
-2. COMBINATION
-   Combine useful aspects of different hypotheses when doing so creates
-   a genuinely stronger and coherent new research idea.
-
-Do not merely paraphrase the originals.
-
-The evolved hypotheses should represent meaningful improvements.
-
-Each evolved hypothesis must contain:
-- a clear scientific claim
-- reasoning
-- supporting evidence if available
-- contradictory evidence or limitations
-- a testable prediction
-
-Do not invent citations.
-If reliable evidence is unavailable, leave supporting evidence empty.
+Produce meaningful improvements, not simple paraphrases.
 """
 
 
@@ -42,48 +28,51 @@ def evolve_hypotheses(
     hypotheses: list[Hypothesis],
     count: int = 2,
     generation: int = 1,
+    reviews=None,
+    papers=None,
+    research_goal: str = "",
 ) -> EvolutionBatch:
 
-    hypothesis_text = "\n\n".join(
+    parent_ids = {h.id for h in hypotheses}
+
+    hypothesis_text = json.dumps(
+        [h.model_dump() for h in hypotheses],
+        indent=2,
+    )
+
+    review_text = json.dumps(
         [
-            f"""
-ID: {h.id}
-TITLE: {h.title}
+            r.model_dump()
+            for r in (reviews or [])
+            if r.hypothesis_id in parent_ids
+        ],
+        indent=2,
+    )
 
-DESCRIPTION:
-{h.description}
-
-REASONING:
-{h.reasoning}
-
-TESTABLE PREDICTION:
-{h.testable_prediction}
-
-ELO:
-{h.elo_rating}
-"""
-            for h in hypotheses
-        ]
+    literature_text = json.dumps(
+        [p.model_dump() for p in (papers or [])],
+        indent=2,
     )
 
     user_prompt = f"""
-Here are the strongest hypotheses from the current population:
+Research goal:
+{research_goal}
 
+Original hypotheses:
 {hypothesis_text}
 
-Create exactly {count} evolved hypotheses.
+Reviewer feedback:
+{review_text}
 
-Use IDs beginning with E{generation}_.
+Scientific literature:
+{literature_text}
 
-For example:
-E{generation}_1
-E{generation}_2
+Create exactly {count} improved hypotheses.
 
+Directly address the reviewer feedback.
+Use IDs E{generation}_1, E{generation}_2, etc.
 Set generation={generation}.
-
 Set initial Elo rating=1000.
-
-Produce genuinely improved hypotheses rather than simple rewrites.
 """
 
     return generate_structured(

@@ -1,0 +1,886 @@
+{
+  "question_id": "Q6",
+  "research_goal": "How can LLMs improve consistency across repeated responses?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4391971084",
+      "title": "Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs",
+      "abstract": "The use of large language models (LLMs) in clinical medicine is currently thriving. Effectively transferring LLMs' pertinent theoretical knowledge from computer science to their application in clinical medicine is crucial. Prompt engineering has shown potential as an effective method in this regard. To explore the application of prompt engineering in LLMs and to examine the reliability of LLMs, different styles of prompts were designed and used to ask different LLMs about their agreement with the American Academy of Orthopedic Surgeons (AAOS) osteoarthritis (OA) evidence-based guidelines. Each question was asked 5 times. We compared the consistency of the findings with guidelines across different evidence levels for different prompts and assessed the reliability of different prompts by asking the same question 5 times. gpt-4-Web with ROT prompting had the highest overall consistency (62.9%) and a significant performance for strong recommendations, with a total consistency of 77.5%. The reliability of the different LLMs for different prompts was not stable (Fleiss kappa ranged from -0.002 to 0.984). This study revealed that different prompts had variable effects across various models, and the gpt-4-Web with ROT prompt was the most consistent. An appropriate prompt could improve the accuracy of responses to professional medical questions.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1038/s41746-024-01029-4",
+      "cited_by_count": 607
+    },
+    {
+      "id": "https://openalex.org/W7120088840",
+      "title": "A survey on LLM-as-a-judge",
+      "abstract": "Accurate and consistent evaluation is crucial for decision-making across numerous fields, yet it remains challenging due to inherent subjectivity, variability, and scale. Large language models (LLMs) have achieved remarkable success, leading to \"LLM-as-a-judge,\" where LLMs serve as evaluators for complex tasks. With their ability to process diverse data types and provide scalable assessments, LLMs present a compelling alternative to traditional expert-driven evaluations. However, ensuring the reliability of LLM-as-a-judge systems remains a significant challenge requiring careful design and standardization. This paper provides a comprehensive survey of LLM-as-a-judge, offering a formal definition and detailed classification while addressing the core question of how to build reliable LLM-as-a-judge systems. We explore strategies to enhance reliability, including improving consistency, mitigating biases, and adapting to diverse scenarios. We propose methodologies for evaluating reliability, supported by a novel benchmark. To advance development and deployment, we discuss practical applications, challenges, and future directions. Our contributions span multiple levels: we establish conceptual boundaries, reorganize fragmented literature into a unified framework, and propose a reliability-oriented benchmark. We articulate a forward-looking research agenda, offering theoretical foundations and practical guidance for constructing reliable and trustworthy LLM-as-a-judge systems.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1016/j.xinn.2025.101253",
+      "cited_by_count": 2385
+    },
+    {
+      "id": "https://openalex.org/W4406460480",
+      "title": "Automated Consistency Analysis of LLMs",
+      "abstract": "Generative AI (Gen AI) with large language models (LLMs) are being widely adopted across the industry, academia and government. Cybersecurity is one of the key sectors where LLMs can be and/or are already being used. There are a number of problems that inhibit the adoption of trustworthy Gen AI and LLMs in cybersecurity and such other critical areas. One of the key challenge to the trustworthiness and reliability of LLMs is: how consistent an LLM is in its responses? In this paper, we have analyzed and developed a formal definition of consistency of responses of LLMs. We have formally defined what is consistency of responses and then develop a framework for consistency evaluation. The paper proposes two approaches to validate consistency: self-validation, and validation across multiple LLMs. We have carried out extensive experiments for several LLMs such as GPT4oMini, GPT3.5, Gemini, Cohere, and Llama3, on a security benchmark consisting of several cybersecurity questions: informational and situational. Our experiments corroborate the fact that even though these LLMs are being considered and/or already being used for several cybersecurity tasks today, they are often inconsistent in their responses, and thus are untrustworthy and unreliable for cybersecurity.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1109/tps-isa62245.2024.00023",
+      "cited_by_count": 31
+    },
+    {
+      "id": "https://openalex.org/W4391912901",
+      "title": "How to Train Data-Efficient LLMs",
+      "abstract": "The training of large language models (LLMs) is expensive. In this paper, we study data-efficient approaches for pre-training LLMs, i.e., techniques that aim to optimize the Pareto frontier of model quality and training resource/data consumption. We seek to understand the tradeoffs associated with data selection routines based on (i) expensive-to-compute data-quality estimates, and (ii) maximization of coverage and diversity-based measures in the feature space. Our first technique, Ask-LLM, leverages the zero-shot reasoning capabilities of instruction-tuned LLMs to directly assess the quality of a training example. To target coverage, we propose Density sampling, which models the data distribution to select a diverse sample. In our comparison of 19 samplers, involving hundreds of evaluation tasks and pre-training runs, we find that Ask-LLM and Density are the best methods in their respective categories. Coverage sampling can recover the performance of the full data, while models trained on Ask-LLM data consistently outperform full-data training -- even when we reject 90% of the original dataset, while converging up to 70% faster.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2402.09668",
+      "cited_by_count": 173
+    },
+    {
+      "id": "https://openalex.org/W4416035359",
+      "title": "Batched Self-Consistency Improves LLM Relevance Assessment and Ranking",
+      "abstract": "LLM query-passage relevance assessment is typically studied using a one-by-one pointwise (PW) strategy where each LLM call judges one passage at a time. However, this strategy requires as many LLM calls as there are passages while also preventing information sharing between passages. We thus hypothesize that batched PW methods, which evaluate multiple passages per LLM call, can improve not only efficiency but also judgment quality \u2014 by enabling content from multiple passages to be seen jointly. Moreover, batched PW methods may be better suited to harness the test-time scaling benefits of self-consistency \u2014 the ensembling technique of repeating (potentially perturbed) LLM tasks in parallel and aggregating results \u2014 since batching can naturally enable prompt diversification through varied batch permutations and compositions to create more robust ensembles. We evaluate several batched PW methods against one-by-one PW and listwise ranking baselines on LLM relevance assessment and ranking tasks, using three passage retrieval datasets and GPT-4o, Claude Sonnet 3, and Amazon Nova Pro. We show that batching can greatly amplify self-consistency benefits, making batched PW methods achieve the best performance while often reducing latency by an order of magnitude or more compared to one-by-one PW methods. For instance, on legal search, batched PW ranking with GPT-4o improves from 43.8% to 51.3% NDCG@10 when using 1 vs. 15 self-consistency calls, compared to one-by-one PW ranking improving from 44.9% to 46.8% and being 15.3x slower.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.1661",
+      "cited_by_count": 13
+    }
+  ],
+  "records": [
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Diverse batched self-consistency with conflict-triggered verification improves stable answers efficiently",
+        "description": "For tasks where answers can be compared using a common rubric, generating judgments from varied batches or prompt permutations and aggregating them will improve repeated-response consistency relative to an equal number of unbatched repeated calls; an additional verification call only for disagreements may preserve the gain while limiting cost.",
+        "reasoning": "The retrieved batched self-consistency study reports that varied batch compositions and permutations can amplify self-consistency benefits for relevance assessment and ranking. This suggests that structured diversity across calls can reduce sensitivity to any one prompt context. Applying disagreement-triggered verification to improve consistency and control call costs is a testable extension rather than a finding established by the supplied evidence.",
+        "supporting_evidence": [
+          "The 2025 batched self-consistency study reports improved relevance-assessment and ranking performance from batched methods combined with repeated, diversified calls.",
+          "The automated consistency-analysis study identifies self-validation and validation across multiple LLMs as approaches for evaluating response consistency."
+        ],
+        "contradictory_evidence": [
+          "The batched self-consistency evidence concerns relevance assessment and ranking, so it may not transfer to open-ended generation or other task types.",
+          "Aggregation can conceal systematic errors and could reduce agreement without improving correctness; the supplied literature does not establish the benefit of disagreement-triggered verification."
+        ],
+        "testable_prediction": "On the same task set and with matched total inference budgets, batched calls using varied batch permutations followed by majority or rubric-based aggregation will produce greater between-run semantic agreement than unbatched repeated calls. A verification call restricted to cases with initial disagreement will retain more of this agreement improvement per call than applying verification to every case.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis builds reasonably on the provided batched self-consistency study showing that batched varied permutations improve consistency, and proposes an additional call for disagreements which is not yet established but logical. The prediction is clear and testable with existing methods. Feasibility is good given standard experimental setups. Reasoning follows from evidence but extends beyond current findings, so a solid but not perfect score."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Balanced order variation improves repeatability of batched relevance rankings",
+        "description": "For batched relevance-ranking tasks, aggregating judgments from calls with balanced variation in passage order will yield more repeatable final rankings across independently repeated ensembles than aggregating judgments from calls with a fixed passage order, when passage sets, batch membership, call count, aggregation, and model settings are matched.",
+        "reasoning": "The earlier formulation did not ensure that order variation was balanced, and an unbalanced set of permutations could confound order effects with particular passages appearing more often in salient positions. Using a prespecified balanced permutation schedule addresses this while keeping batch membership fixed. The supplied batched self-consistency study evaluates permutations and reports ranking performance and efficiency, but does not establish improved between-ensemble repeatability. This prediction is therefore a test of a proposed extension, not a reported result. Ranking quality remains a separate outcome from repeatability.",
+        "supporting_evidence": [
+          "The supplied 2025 batched self-consistency study evaluates batched relevance assessment and ranking, including varied passage permutations, and reports performance and efficiency benefits.",
+          "The supplied 2024 automated-consistency study frames response consistency as a reliability concern and describes approaches to its evaluation."
+        ],
+        "contradictory_evidence": [
+          "The supplied batched self-consistency study does not report that order variation improves repeatability across independently formed ensembles.",
+          "Balanced order variation may have no effect on final ranking agreement, or may expose order sensitivity that reduces agreement."
+        ],
+        "testable_prediction": "On a relevance-ranking benchmark, fix the passages, batch membership, number of calls per ensemble, model, decoding settings, and ranking aggregation rule. Compare independent ensembles using fixed passage order with ensembles using a prespecified schedule that balances passage positions across calls. Generate multiple independent ensembles in each condition and compare their final rankings using a preregistered rank-agreement measure. Evaluate relevance-ranking quality against benchmark labels separately. Balanced order variation is predicted to increase agreement between independently generated ensemble rankings.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 3,
+        "explanation": "The hypothesis extends the existing batched self-consistency evidence by proposing balanced order variation to improve repeatability, which was not directly tested in the studies. This makes grounding partial. The prediction is clear and testable; feasibility is realistic. Reasoning is plausible but speculative given contradictory evidence and lack of direct data."
+      },
+      "overall": 3.5
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Disagreement-gated aggregation can trade some coverage for more stable answers",
+        "description": "For objectively answerable questions with a defined set of acceptable answers, an aggregation procedure that returns the modal normalized answer only when a prespecified supermajority of independent generations agree, and otherwise abstains, will produce more stable returned answers than a single generation or ungated majority aggregation. The proposed benefit is conditional answer stability; abstention coverage and accuracy are separate outcomes.",
+        "reasoning": "Repeated generations can expose disagreement, but a majority can still share an error and answer synthesis can introduce further variation. A prespecified agreement gate makes disagreement actionable rather than assuming that every sample group supports a reliable consensus. The available batched self-consistency study reports gains for relevance assessment and ranking, including improved legal-search NDCG with more self-consistency calls, but this is indirect evidence for answer aggregation. The gate therefore needs direct evaluation on question answering, including the cost of abstention and aggregation.",
+        "supporting_evidence": [
+          "The 2025 batched self-consistency study found improved relevance assessment and ranking when repeated, varied calls were aggregated; for legal-search ranking with GPT-4o it reported NDCG@10 increasing from 43.8% with one call to 51.3% with 15 calls.",
+          "The 2024 clinical guideline study used five repeated questions per condition to assess response reliability, demonstrating a direct way to measure variability across repeated outputs."
+        ],
+        "contradictory_evidence": [
+          "The batched self-consistency study concerns relevance assessment and ranking, not final answers to general questions, so transfer is uncertain.",
+          "Generations may have correlated errors; agreement among them does not guarantee correctness, and an agreement threshold may lower answer coverage by triggering abstention."
+        ],
+        "testable_prediction": "For questions with gold answers or a prespecified set of acceptable answers, form independent groups of five generations under fixed model, prompt, and decoding settings. Normalize answers using a preregistered procedure; return the modal answer only if at least four of five agree, otherwise return an explicit abstention. Compare this policy with a single-generation baseline and ungated five-sample majority aggregation across independent evaluation runs. Match and report total inference and aggregation token budgets across methods, including all sample and aggregation tokens. Primary outcomes are pairwise agreement among returned non-abstaining answers across runs and answer coverage; separately report accuracy among returned answers and coverage-adjusted accuracy, counting abstentions as incorrect. The prediction is higher conditional agreement for the gated policy than for either baseline, accompanied by lower or equal coverage; no accuracy improvement is assumed.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 3,
+        "explanation": "The hypothesis is based on logic about disagreement gating in aggregation but the evidence is indirect from relevance ranking studies and clinical repeated questioning. Grounding is partial as direct evidence is lacking. The prediction is very clear, with detailed measurable outcomes and controls. Feasibility is high. Reasoning is reasonable but with gaps due to uncertainty about transferability and abstention effects."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1",
+        "title": "A constrained answer schema increases repeatability of categorical answers",
+        "description": "For objectively answerable questions with a predefined set of answer categories, asking for a single answer in a fixed schema will increase agreement across repeated responses compared with requesting a free-form answer, when substantive instructions and model settings are otherwise matched.",
+        "reasoning": "The earlier formulation risked conflating semantic agreement with differences in wording and relying on potentially subjective extraction from free-form responses. Restricting the task to predefined categories permits direct scoring of the answer itself; any free-form responses can be mapped to those categories using blinded, prespecified rules. The supplied prompt-engineering study shows that prompt style can affect consistency, but does not test answer schemas specifically. The direction of the schema effect is therefore a hypothesis, not an established finding. Repeatability and correctness should be reported separately.",
+        "supporting_evidence": [
+          "The supplied 2024 prompt-engineering study reports that consistency varied with prompt style and model.",
+          "The supplied 2024 automated-consistency study identifies response consistency as a reliability concern."
+        ],
+        "contradictory_evidence": [
+          "Neither supplied study directly tests constrained answer schemas against free-form responses.",
+          "The prompt-engineering study reports variable effects across prompts and models, so the predicted benefit may not generalize."
+        ],
+        "testable_prediction": "Select questions with a predefined set of mutually exclusive answer categories and reference answers. For each model-question pair, collect multiple independent responses under two prompts that differ only in whether they require a single answer in a fixed schema or permit free-form prose. Match model version, decoding settings, tools, and substantive instructions; randomize condition order. Map responses to categories using rules set before evaluation and applied blind to condition. Compare within-question agreement across repetitions, with accuracy analyzed separately. The schema condition is predicted to have higher categorical agreement.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 5,
+        "reasoning": 3,
+        "explanation": "The hypothesis is plausible but not directly tested in the given literature; grounding is moderate. Prediction is clear and testable using defined categories and repeated sampling; feasibility is good with standard setups. Reasoning is plausible but relies on assumptions about schema effects without direct demonstration."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Invariant-first prompts reduce run-to-run answer drift",
+        "description": "For questions with a stable, objectively checkable answer, prompting an LLM to identify the required decision criteria and then return a response in a fixed schema will reduce semantic variation across repeated responses compared with a direct-answer prompt.",
+        "reasoning": "The retrieved clinical study reports that prompt styles can produce different levels of repeated-response reliability, although their effects vary by model. An invariant-first prompt may constrain interpretation before generation, while a fixed schema limits variation in how the conclusion is expressed. This is a plausible extension of prompt engineering, not an established result in the supplied literature.",
+        "supporting_evidence": [
+          "The 2024 clinical prompt-engineering study found that consistency varied across prompt styles and models, and that one prompt configuration achieved the highest reported consistency in its setting.",
+          "The automated consistency-analysis study describes repeated-response inconsistency as a reliability problem and proposes explicit evaluation of consistency."
+        ],
+        "contradictory_evidence": [
+          "The clinical study found that prompt effects were not stable across models and prompts, so the proposed prompt structure may not generalize.",
+          "The supplied literature does not directly test invariant-first reasoning or fixed output schemas as a way to improve repeated-response consistency."
+        ],
+        "testable_prediction": "Across a preregistered set of objectively answerable questions and multiple LLMs, repeated sampling with an invariant-first, fixed-schema prompt will yield higher semantic agreement among responses than repeated sampling with a direct-answer prompt, after controlling decoding settings; the effect may differ by model and task.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 5,
+        "reasoning": 3,
+        "explanation": "The hypothesis reasonably extends prompt engineering evidence linking prompt style to consistency, but invariant-first and fixed-schema prompts are not directly tested. Grounding is moderate. Prediction is clearly defined and testable; feasibility is high. Reasoning is plausible but somewhat speculative given variability in prompt effects across models."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "A matched-content response schema can improve substantive answer agreement",
+        "description": "For objectively scorable questions, requiring a fixed answer schema will increase agreement across repeated responses compared with an unstructured response instruction, when both prompts convey the same task and evidence criteria. This is a limited claim about output structure, not a claim that structured prompts universally improve reliability.",
+        "reasoning": "The clinical guideline study found that measured consistency varied across prompt styles and models, but it did not isolate which prompt features caused the differences. A comparison that holds task information constant while changing only the response structure can test that factor more directly. Agreement should be measured on substantive conclusions rather than surface wording, and accuracy and calibration should be assessed separately so uniformity is not mistaken for correctness.",
+        "supporting_evidence": [
+          "The 2024 clinical guideline study asked each question five times and reported that consistency varied across prompts and models; gpt-4-Web with ROT prompting had the highest reported overall consistency (62.9%) in the tested conditions.",
+          "The same study reported Fleiss kappa values ranging from -0.002 to 0.984 across model-prompt conditions, indicating that its reliability results were not stable across those conditions."
+        ],
+        "contradictory_evidence": [
+          "The clinical study compared prompt styles but does not establish that a fixed response schema, rather than other prompt differences, caused higher consistency.",
+          "The reported clinical results may not generalize to other models, tasks, or answer formats."
+        ],
+        "testable_prediction": "On a preregistered set of objectively scorable questions, compare repeated generations using (A) a fixed response schema and (B) an unstructured answer instruction. Keep task wording, evidence criteria, context, model version, decoding settings, and approximate prompt length constant; vary only the formatting instruction, with paraphrase variants balanced across conditions. Use pairwise agreement on a prespecified normalized conclusion label as the primary outcome, and report blinded human-coded agreement on atomic claims as a secondary outcome. Independently report accuracy against gold answers and, where probabilities are elicited, calibration; do not treat either as part of the consistency score. The prediction is higher conclusion agreement in the schema condition, with effects reported separately by model and task.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 3,
+        "explanation": "Grounding is moderate; the clinical study supports variation in consistency by prompt style but does not isolate schema effects. The prediction is well-defined and testable with careful controls. Feasibility is good. Reasoning is plausible but limited by mixed evidence and potential confounds."
+      },
+      "overall": 4
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1944,
+    "output_tokens": 785,
+    "elapsed_seconds": 7.48
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 14696,
+    "output_tokens": 8391,
+    "elapsed_seconds": 71.99
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 12988,
+    "output_tokens": 6485,
+    "elapsed_seconds": 51.2
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4215,
+    "output_tokens": 578,
+    "elapsed_seconds": 9.18
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H1",
+          "title": "Standardized prompts with explicit response structure improve repeatability",
+          "description": "Using a fixed prompt template that specifies the task, relevant evidence standard, and required answer format will make repeated LLM responses more consistent than using minimally specified or variably worded prompts.",
+          "reasoning": "A stable template constrains how the model interprets the task and presents its answer, reducing variation introduced by prompt wording. The retrieved clinical study found that consistency varied across prompt styles and models, and that one prompt approach (ROT) achieved the highest reported consistency for the tested setting. This suggests prompt design can influence repeatability, though the result may not generalize across tasks or models.",
+          "supporting_evidence": [
+            "The 2024 clinical guideline study asked questions five times and reported that consistency differed across prompt styles and models.",
+            "In that study, gpt-4-Web with ROT prompting had the highest overall consistency among the tested conditions."
+          ],
+          "contradictory_evidence": [
+            "The clinical study found that reliability was not stable across models and prompts, so a fixed template may not improve consistency uniformly.",
+            "The retrieved evidence does not establish which specific features of ROT prompting caused its result."
+          ],
+          "testable_prediction": "Across a preregistered set of questions, fixed structured prompts will produce higher pairwise agreement among repeated answers than minimally specified prompts, with the effect varying by model and task.",
+          "elo_rating": 1031.263693206478,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Aggregating diverse repeated answers improves final-response consistency",
+          "description": "Generating multiple answers under controlled prompt variations and selecting or synthesizing a consensus answer will yield more consistent final responses than relying on a single generation.",
+          "reasoning": "Repeated sampling can expose response variability, while aggregation can reduce the influence of any one divergent generation. The retrieved 2025 study reports that batched self-consistency improved relevance assessment and ranking, particularly when repeated calls used varied batch permutations and compositions. This supports testing aggregation as a consistency strategy, although its reported outcomes concern ranking rather than general question answering.",
+          "supporting_evidence": [
+            "The 2025 batched self-consistency study found improved relevance assessment and ranking when results from repeated, varied calls were combined.",
+            "The 2024 clinical study used repeated questioning to measure response reliability, illustrating that repeated outputs can be compared directly."
+          ],
+          "contradictory_evidence": [
+            "The retrieved self-consistency evidence concerns relevance ranking, so consensus aggregation may not transfer to open-ended answers or tasks with multiple valid responses.",
+            "Aggregation could reinforce a shared error if most generations make the same mistake."
+          ],
+          "testable_prediction": "For questions with objectively scorable answers, a consensus selected from several independently generated responses will have higher agreement across runs and equal or better accuracy than a single response, compared under matched token and compute budgets.",
+          "elo_rating": 1000.0339081301692,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Self-validation against a fixed criterion reduces answer drift",
+          "description": "Having an LLM check each draft against a fixed rubric or source of truth and revise unsupported or contradictory claims will improve consistency across repeated responses.",
+          "reasoning": "A validation step may identify when a draft departs from the task\u2019s criteria and bring repeated answers toward a common standard. The retrieved cybersecurity study proposes self-validation and cross-model validation as approaches for assessing consistency, while also reporting that models can be inconsistent. This motivates testing self-validation as an intervention, but the abstract does not establish that it improves consistency.",
+          "supporting_evidence": [
+            "The 2024 automated consistency analysis formally discusses self-validation as one approach to validate response consistency.",
+            "That study reports inconsistency in tested LLMs on cybersecurity questions, motivating methods that detect or correct response divergence."
+          ],
+          "contradictory_evidence": [
+            "The retrieved abstract describes self-validation as an evaluation approach, not as a demonstrated method for improving repeated-answer consistency.",
+            "A model may repeat the same mistaken assumptions during both drafting and validation, limiting the value of self-checking."
+          ],
+          "testable_prediction": "When repeated answers are checked and revised against the same explicit rubric, their agreement on rubric-defined claims will exceed that of unvalidated answers, without a corresponding increase in rubric violations.",
+          "elo_rating": 968.7023986633528,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H1",
+        "H2"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The proposed relationship between prompt constraints and response variability is plausible and directly testable.",
+            "The prediction acknowledges that effects may vary by model and task rather than claiming universal improvement.",
+            "The hypothesis distinguishes a general structured-prompt effect from the unproven claim that particular ROT features caused the reported result."
+          ],
+          "weaknesses": [
+            "The cited result is described only generally, making its methods, sample size, consistency measure, and statistical strength difficult to assess.",
+            "A higher consistency score in one tested condition does not establish that explicitly specifying task, evidence standards, and format caused the improvement.",
+            "The hypothesis leaves \u2018consistency\u2019 underspecified; agreement in wording, factual claims, and conclusions are different outcomes.",
+            "A fixed template may make answers more uniform without making them more accurate or appropriately calibrated."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 2.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The supporting evidence appears narrow and does not isolate the prompt features named in the hypothesis.",
+            "The proposed pairwise-agreement outcome needs a prespecified metric and should distinguish substantive agreement from superficial answer similarity.",
+            "Prompt length, information content, and formatting constraints could confound comparison with minimally specified prompts."
+          ],
+          "recommendation": "Worth testing as a limited prompt-engineering claim, but the cited evidence does not establish the proposed mechanism or broad generality."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The hypothesis identifies a plausible route by which multiple generations could reduce the influence of an idiosyncratic answer.",
+            "It explicitly recognizes that evidence from relevance ranking may not transfer to open-ended question answering.",
+            "The matched-compute prediction is relevant because aggregation otherwise gains an advantage simply from using more generation."
+          ],
+          "weaknesses": [
+            "Repeated sampling and consensus methods are established ideas, so the claim has little apparent novelty absent a distinctive aggregation procedure or task setting.",
+            "Agreement among generated answers is not necessarily improved consistency in a meaningful sense: a consensus can be inaccurate, and synthesis can itself vary across runs.",
+            "The cited ranking result provides indirect evidence for answer aggregation and does not demonstrate improved final-answer consistency.",
+            "The hypothesis does not specify how to aggregate conflicting answers or handle questions with multiple defensible answers."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 2.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The prediction combines agreement and accuracy, but an aggregation method could improve one while worsening the other; both need independent analysis.",
+            "A fair compute-matched comparison must account for aggregation and synthesis tokens, not only the number of sampled answers.",
+            "Correlated generations may share errors, so multiple samples do not necessarily provide independent evidence or a reliable consensus."
+          ],
+          "recommendation": "Testable, but the current evidence is indirect and the central benefit is not well distinguished from familiar self-consistency approaches."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The hypothesis makes the intervention and comparison reasonably concrete: apply a shared criterion, then compare with unvalidated responses.",
+            "It appropriately notes that the cited study motivates evaluation of consistency but does not demonstrate an improvement.",
+            "The prediction focuses on rubric-defined claims, which is more measurable than undifferentiated textual similarity."
+          ],
+          "weaknesses": [
+            "The supporting evidence concerns self-validation as an assessment approach, not evidence that validation and revision improve consistency.",
+            "A model may systematically miss unsupported claims or endorse the same error during both drafting and checking; a fixed rubric does not by itself supply reliable ground truth.",
+            "Greater agreement may result from rubric-driven homogenization rather than more correct or better-supported answers.",
+            "The proposed phrase \u2018without a corresponding increase in rubric violations\u2019 is ambiguous and does not address accuracy outside the rubric."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 2.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The hypothesis depends on the reliability and specificity of the rubric or source of truth, which are not established in the description.",
+            "Evaluation should separate agreement, factual correctness, and rubric compliance; agreement alone could reward shared errors.",
+            "The cited cybersecurity evidence, as summarized, establishes inconsistency but does not support the claimed corrective mechanism."
+          ],
+          "recommendation": "A feasible intervention to evaluate, but the rationale is weak and the expected consistency gain could reflect conformity to an imperfect criterion rather than improved reliability."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.2,
+          "explanation": "Both aim to improve consistency of LLM responses, but H1 does so by standardizing the prompt, while H2 uses multiple generations and consensus aggregation."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.35,
+          "explanation": "Both use explicit criteria to constrain responses and reduce variability. H1 specifies requirements upfront in the prompt; H3 checks and revises drafts against a rubric or source of truth."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.2,
+          "explanation": "Both seek more consistent final answers through additional processing beyond a single unconstrained generation, but H2 aggregates multiple answers whereas H3 validates and revises individual drafts."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "A matched-content response schema can improve substantive answer agreement",
+          "description": "For objectively scorable questions, requiring a fixed answer schema will increase agreement across repeated responses compared with an unstructured response instruction, when both prompts convey the same task and evidence criteria. This is a limited claim about output structure, not a claim that structured prompts universally improve reliability.",
+          "reasoning": "The clinical guideline study found that measured consistency varied across prompt styles and models, but it did not isolate which prompt features caused the differences. A comparison that holds task information constant while changing only the response structure can test that factor more directly. Agreement should be measured on substantive conclusions rather than surface wording, and accuracy and calibration should be assessed separately so uniformity is not mistaken for correctness.",
+          "supporting_evidence": [
+            "The 2024 clinical guideline study asked each question five times and reported that consistency varied across prompts and models; gpt-4-Web with ROT prompting had the highest reported overall consistency (62.9%) in the tested conditions.",
+            "The same study reported Fleiss kappa values ranging from -0.002 to 0.984 across model-prompt conditions, indicating that its reliability results were not stable across those conditions."
+          ],
+          "contradictory_evidence": [
+            "The clinical study compared prompt styles but does not establish that a fixed response schema, rather than other prompt differences, caused higher consistency.",
+            "The reported clinical results may not generalize to other models, tasks, or answer formats."
+          ],
+          "testable_prediction": "On a preregistered set of objectively scorable questions, compare repeated generations using (A) a fixed response schema and (B) an unstructured answer instruction. Keep task wording, evidence criteria, context, model version, decoding settings, and approximate prompt length constant; vary only the formatting instruction, with paraphrase variants balanced across conditions. Use pairwise agreement on a prespecified normalized conclusion label as the primary outcome, and report blinded human-coded agreement on atomic claims as a secondary outcome. Independently report accuracy against gold answers and, where probabilities are elicited, calibration; do not treat either as part of the consistency score. The prediction is higher conclusion agreement in the schema condition, with effects reported separately by model and task.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Disagreement-gated aggregation can trade some coverage for more stable answers",
+          "description": "For objectively answerable questions with a defined set of acceptable answers, an aggregation procedure that returns the modal normalized answer only when a prespecified supermajority of independent generations agree, and otherwise abstains, will produce more stable returned answers than a single generation or ungated majority aggregation. The proposed benefit is conditional answer stability; abstention coverage and accuracy are separate outcomes.",
+          "reasoning": "Repeated generations can expose disagreement, but a majority can still share an error and answer synthesis can introduce further variation. A prespecified agreement gate makes disagreement actionable rather than assuming that every sample group supports a reliable consensus. The available batched self-consistency study reports gains for relevance assessment and ranking, including improved legal-search NDCG with more self-consistency calls, but this is indirect evidence for answer aggregation. The gate therefore needs direct evaluation on question answering, including the cost of abstention and aggregation.",
+          "supporting_evidence": [
+            "The 2025 batched self-consistency study found improved relevance assessment and ranking when repeated, varied calls were aggregated; for legal-search ranking with GPT-4o it reported NDCG@10 increasing from 43.8% with one call to 51.3% with 15 calls.",
+            "The 2024 clinical guideline study used five repeated questions per condition to assess response reliability, demonstrating a direct way to measure variability across repeated outputs."
+          ],
+          "contradictory_evidence": [
+            "The batched self-consistency study concerns relevance assessment and ranking, not final answers to general questions, so transfer is uncertain.",
+            "Generations may have correlated errors; agreement among them does not guarantee correctness, and an agreement threshold may lower answer coverage by triggering abstention."
+          ],
+          "testable_prediction": "For questions with gold answers or a prespecified set of acceptable answers, form independent groups of five generations under fixed model, prompt, and decoding settings. Normalize answers using a preregistered procedure; return the modal answer only if at least four of five agree, otherwise return an explicit abstention. Compare this policy with a single-generation baseline and ungated five-sample majority aggregation across independent evaluation runs. Match and report total inference and aggregation token budgets across methods, including all sample and aggregation tokens. Primary outcomes are pairwise agreement among returned non-abstaining answers across runs and answer coverage; separately report accuracy among returned answers and coverage-adjusted accuracy, counting abstentions as incorrect. The prediction is higher conditional agreement for the gated policy than for either baseline, accompanied by lower or equal coverage; no accuracy improvement is assumed.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How can LLMs improve consistency across repeated responses?",
+    "hypotheses": [
+      {
+        "id": "E1_1",
+        "title": "A matched-content response schema can improve substantive answer agreement",
+        "description": "For objectively scorable questions, requiring a fixed answer schema will increase agreement across repeated responses compared with an unstructured response instruction, when both prompts convey the same task and evidence criteria. This is a limited claim about output structure, not a claim that structured prompts universally improve reliability.",
+        "reasoning": "The clinical guideline study found that measured consistency varied across prompt styles and models, but it did not isolate which prompt features caused the differences. A comparison that holds task information constant while changing only the response structure can test that factor more directly. Agreement should be measured on substantive conclusions rather than surface wording, and accuracy and calibration should be assessed separately so uniformity is not mistaken for correctness.",
+        "supporting_evidence": [
+          "The 2024 clinical guideline study asked each question five times and reported that consistency varied across prompts and models; gpt-4-Web with ROT prompting had the highest reported overall consistency (62.9%) in the tested conditions.",
+          "The same study reported Fleiss kappa values ranging from -0.002 to 0.984 across model-prompt conditions, indicating that its reliability results were not stable across those conditions."
+        ],
+        "contradictory_evidence": [
+          "The clinical study compared prompt styles but does not establish that a fixed response schema, rather than other prompt differences, caused higher consistency.",
+          "The reported clinical results may not generalize to other models, tasks, or answer formats."
+        ],
+        "testable_prediction": "On a preregistered set of objectively scorable questions, compare repeated generations using (A) a fixed response schema and (B) an unstructured answer instruction. Keep task wording, evidence criteria, context, model version, decoding settings, and approximate prompt length constant; vary only the formatting instruction, with paraphrase variants balanced across conditions. Use pairwise agreement on a prespecified normalized conclusion label as the primary outcome, and report blinded human-coded agreement on atomic claims as a secondary outcome. Independently report accuracy against gold answers and, where probabilities are elicited, calibration; do not treat either as part of the consistency score. The prediction is higher conclusion agreement in the schema condition, with effects reported separately by model and task.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_2",
+        "title": "Disagreement-gated aggregation can trade some coverage for more stable answers",
+        "description": "For objectively answerable questions with a defined set of acceptable answers, an aggregation procedure that returns the modal normalized answer only when a prespecified supermajority of independent generations agree, and otherwise abstains, will produce more stable returned answers than a single generation or ungated majority aggregation. The proposed benefit is conditional answer stability; abstention coverage and accuracy are separate outcomes.",
+        "reasoning": "Repeated generations can expose disagreement, but a majority can still share an error and answer synthesis can introduce further variation. A prespecified agreement gate makes disagreement actionable rather than assuming that every sample group supports a reliable consensus. The available batched self-consistency study reports gains for relevance assessment and ranking, including improved legal-search NDCG with more self-consistency calls, but this is indirect evidence for answer aggregation. The gate therefore needs direct evaluation on question answering, including the cost of abstention and aggregation.",
+        "supporting_evidence": [
+          "The 2025 batched self-consistency study found improved relevance assessment and ranking when repeated, varied calls were aggregated; for legal-search ranking with GPT-4o it reported NDCG@10 increasing from 43.8% with one call to 51.3% with 15 calls.",
+          "The 2024 clinical guideline study used five repeated questions per condition to assess response reliability, demonstrating a direct way to measure variability across repeated outputs."
+        ],
+        "contradictory_evidence": [
+          "The batched self-consistency study concerns relevance assessment and ranking, not final answers to general questions, so transfer is uncertain.",
+          "Generations may have correlated errors; agreement among them does not guarantee correctness, and an agreement threshold may lower answer coverage by triggering abstention."
+        ],
+        "testable_prediction": "For questions with gold answers or a prespecified set of acceptable answers, form independent groups of five generations under fixed model, prompt, and decoding settings. Normalize answers using a preregistered procedure; return the modal answer only if at least four of five agree, otherwise return an explicit abstention. Compare this policy with a single-generation baseline and ungated five-sample majority aggregation across independent evaluation runs. Match and report total inference and aggregation token budgets across methods, including all sample and aggregation tokens. Primary outcomes are pairwise agreement among returned non-abstaining answers across runs and answer coverage; separately report accuracy among returned answers and coverage-adjusted accuracy, counting abstentions as incorrect. The prediction is higher conditional agreement for the gated policy than for either baseline, accompanied by lower or equal coverage; no accuracy improvement is assumed.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The proposed relationship between prompt constraints and response variability is plausible and directly testable.",
+          "The prediction acknowledges that effects may vary by model and task rather than claiming universal improvement.",
+          "The hypothesis distinguishes a general structured-prompt effect from the unproven claim that particular ROT features caused the reported result."
+        ],
+        "weaknesses": [
+          "The cited result is described only generally, making its methods, sample size, consistency measure, and statistical strength difficult to assess.",
+          "A higher consistency score in one tested condition does not establish that explicitly specifying task, evidence standards, and format caused the improvement.",
+          "The hypothesis leaves \u2018consistency\u2019 underspecified; agreement in wording, factual claims, and conclusions are different outcomes.",
+          "A fixed template may make answers more uniform without making them more accurate or appropriately calibrated."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 2.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The supporting evidence appears narrow and does not isolate the prompt features named in the hypothesis.",
+          "The proposed pairwise-agreement outcome needs a prespecified metric and should distinguish substantive agreement from superficial answer similarity.",
+          "Prompt length, information content, and formatting constraints could confound comparison with minimally specified prompts."
+        ],
+        "recommendation": "Worth testing as a limited prompt-engineering claim, but the cited evidence does not establish the proposed mechanism or broad generality."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The hypothesis identifies a plausible route by which multiple generations could reduce the influence of an idiosyncratic answer.",
+          "It explicitly recognizes that evidence from relevance ranking may not transfer to open-ended question answering.",
+          "The matched-compute prediction is relevant because aggregation otherwise gains an advantage simply from using more generation."
+        ],
+        "weaknesses": [
+          "Repeated sampling and consensus methods are established ideas, so the claim has little apparent novelty absent a distinctive aggregation procedure or task setting.",
+          "Agreement among generated answers is not necessarily improved consistency in a meaningful sense: a consensus can be inaccurate, and synthesis can itself vary across runs.",
+          "The cited ranking result provides indirect evidence for answer aggregation and does not demonstrate improved final-answer consistency.",
+          "The hypothesis does not specify how to aggregate conflicting answers or handle questions with multiple defensible answers."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 2.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The prediction combines agreement and accuracy, but an aggregation method could improve one while worsening the other; both need independent analysis.",
+          "A fair compute-matched comparison must account for aggregation and synthesis tokens, not only the number of sampled answers.",
+          "Correlated generations may share errors, so multiple samples do not necessarily provide independent evidence or a reliable consensus."
+        ],
+        "recommendation": "Testable, but the current evidence is indirect and the central benefit is not well distinguished from familiar self-consistency approaches."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The hypothesis makes the intervention and comparison reasonably concrete: apply a shared criterion, then compare with unvalidated responses.",
+          "It appropriately notes that the cited study motivates evaluation of consistency but does not demonstrate an improvement.",
+          "The prediction focuses on rubric-defined claims, which is more measurable than undifferentiated textual similarity."
+        ],
+        "weaknesses": [
+          "The supporting evidence concerns self-validation as an assessment approach, not evidence that validation and revision improve consistency.",
+          "A model may systematically miss unsupported claims or endorse the same error during both drafting and checking; a fixed rubric does not by itself supply reliable ground truth.",
+          "Greater agreement may result from rubric-driven homogenization rather than more correct or better-supported answers.",
+          "The proposed phrase \u2018without a corresponding increase in rubric violations\u2019 is ambiguous and does not address accuracy outside the rubric."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 2.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The hypothesis depends on the reliability and specificity of the rubric or source of truth, which are not established in the description.",
+          "Evaluation should separate agreement, factual correctness, and rubric compliance; agreement alone could reward shared errors.",
+          "The cited cybersecurity evidence, as summarized, establishes inconsistency but does not support the claimed corrective mechanism."
+        ],
+        "recommendation": "A feasible intervention to evaluate, but the rationale is weak and the expected consistency gain could reflect conformity to an imperfect criterion rather than improved reliability."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The claim is narrowly scoped and distinguishes agreement from accuracy and calibration.",
+          "The proposed comparison attempts to isolate response structure while holding task content and evidence criteria constant.",
+          "The primary outcome and blinded secondary coding are specified in advance, making the prediction experimentally testable.",
+          "The supporting evidence is presented as motivation rather than as proof that schemas cause consistency."
+        ],
+        "weaknesses": [
+          "The cited clinical results do not directly support the proposed causal effect of a fixed response schema; the hypothesis rests mainly on a plausible but unverified mechanism.",
+          "Novelty is limited: structured output formats and their effects on response consistency are a familiar prompt-design question.",
+          "Even with matched instructions, schemas may alter answer choices, verbosity, or how conclusions are expressed, so an observed agreement increase may reflect constrained expression rather than more stable underlying reasoning.",
+          "A normalized conclusion-label metric may hide meaningful disagreements or make agreement depend on label design."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 3.0,
+        "testability_score": 9.0,
+        "major_concerns": [
+          "The predicted direction is plausible but not established by the cited evidence; structure could increase surface consistency without improving substantive agreement.",
+          "Prompt length and paraphrase balancing do not by themselves eliminate semantic differences introduced by the schema.",
+          "Results may be sensitive to the choice of questions, label normalization, model, and decoding regime, limiting generalization."
+        ],
+        "recommendation": "Worth testing as a focused prompt-format experiment, but treat the expected increase as uncertain and distinguish constrained answer expression from improved substantive reliability."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The hypothesis explicitly treats abstention coverage and answer accuracy as outcomes distinct from conditional stability.",
+          "It acknowledges that generations can share errors and that evidence from relevance ranking does not directly establish question-answering benefits.",
+          "The proposed threshold, answer normalization, baselines, and several evaluation outcomes are specified concretely."
+        ],
+        "weaknesses": [
+          "The central benefit is partly built into the selection rule: requiring four of five samples to agree selects high-consensus cases, so higher agreement among returned answers may be a selection effect rather than evidence of a generally more stable answering procedure.",
+          "Novelty is limited; consensus thresholds combined with abstention are established forms of selective prediction and ensemble aggregation.",
+          "The cited evidence is indirect: ranking and relevance-assessment gains do not substantiate increased stability of returned answers under this gate.",
+          "The single-generation baseline and gated policy return answers on different subsets, making conditional agreement comparisons potentially misleading even when coverage is reported.",
+          "Matching total inference-token budgets across a one-generation baseline and five-generation policies may require materially different generation settings or added, unused computation, complicating interpretation."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Higher conditional agreement is not necessarily a meaningful advantage if achieved by abstaining on difficult or disagreement-prone cases; coverage and the composition of answered cases must be considered in interpreting the result.",
+          "Agreement across generations can reflect correlated errors, so the procedure provides no basis for assuming improved correctness; the hypothesis appropriately disclaims this, but practical value remains unclear without a specified use case or acceptable coverage level.",
+          "The stability metric compares policies with differing answer coverage and may be mechanically favored by the gate; abstentions and repeated-run answer consistency need careful treatment."
+        ],
+        "recommendation": "Testable, but the predicted conditional-stability gain is strongly susceptible to selection effects and should not be interpreted as improved reliability or utility without considering coverage and answered-case comparability."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4391971084",
+        "title": "Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs",
+        "abstract": "The use of large language models (LLMs) in clinical medicine is currently thriving. Effectively transferring LLMs' pertinent theoretical knowledge from computer science to their application in clinical medicine is crucial. Prompt engineering has shown potential as an effective method in this regard. To explore the application of prompt engineering in LLMs and to examine the reliability of LLMs, different styles of prompts were designed and used to ask different LLMs about their agreement with the American Academy of Orthopedic Surgeons (AAOS) osteoarthritis (OA) evidence-based guidelines. Each question was asked 5 times. We compared the consistency of the findings with guidelines across different evidence levels for different prompts and assessed the reliability of different prompts by asking the same question 5 times. gpt-4-Web with ROT prompting had the highest overall consistency (62.9%) and a significant performance for strong recommendations, with a total consistency of 77.5%. The reliability of the different LLMs for different prompts was not stable (Fleiss kappa ranged from -0.002 to 0.984). This study revealed that different prompts had variable effects across various models, and the gpt-4-Web with ROT prompt was the most consistent. An appropriate prompt could improve the accuracy of responses to professional medical questions.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.1038/s41746-024-01029-4",
+        "cited_by_count": 607
+      },
+      {
+        "id": "https://openalex.org/W7120088840",
+        "title": "A survey on LLM-as-a-judge",
+        "abstract": "Accurate and consistent evaluation is crucial for decision-making across numerous fields, yet it remains challenging due to inherent subjectivity, variability, and scale. Large language models (LLMs) have achieved remarkable success, leading to \"LLM-as-a-judge,\" where LLMs serve as evaluators for complex tasks. With their ability to process diverse data types and provide scalable assessments, LLMs present a compelling alternative to traditional expert-driven evaluations. However, ensuring the reliability of LLM-as-a-judge systems remains a significant challenge requiring careful design and standardization. This paper provides a comprehensive survey of LLM-as-a-judge, offering a formal definition and detailed classification while addressing the core question of how to build reliable LLM-as-a-judge systems. We explore strategies to enhance reliability, including improving consistency, mitigating biases, and adapting to diverse scenarios. We propose methodologies for evaluating reliability, supported by a novel benchmark. To advance development and deployment, we discuss practical applications, challenges, and future directions. Our contributions span multiple levels: we establish conceptual boundaries, reorganize fragmented literature into a unified framework, and propose a reliability-oriented benchmark. We articulate a forward-looking research agenda, offering theoretical foundations and practical guidance for constructing reliable and trustworthy LLM-as-a-judge systems.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.1016/j.xinn.2025.101253",
+        "cited_by_count": 2385
+      },
+      {
+        "id": "https://openalex.org/W4406460480",
+        "title": "Automated Consistency Analysis of LLMs",
+        "abstract": "Generative AI (Gen AI) with large language models (LLMs) are being widely adopted across the industry, academia and government. Cybersecurity is one of the key sectors where LLMs can be and/or are already being used. There are a number of problems that inhibit the adoption of trustworthy Gen AI and LLMs in cybersecurity and such other critical areas. One of the key challenge to the trustworthiness and reliability of LLMs is: how consistent an LLM is in its responses? In this paper, we have analyzed and developed a formal definition of consistency of responses of LLMs. We have formally defined what is consistency of responses and then develop a framework for consistency evaluation. The paper proposes two approaches to validate consistency: self-validation, and validation across multiple LLMs. We have carried out extensive experiments for several LLMs such as GPT4oMini, GPT3.5, Gemini, Cohere, and Llama3, on a security benchmark consisting of several cybersecurity questions: informational and situational. Our experiments corroborate the fact that even though these LLMs are being considered and/or already being used for several cybersecurity tasks today, they are often inconsistent in their responses, and thus are untrustworthy and unreliable for cybersecurity.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.1109/tps-isa62245.2024.00023",
+        "cited_by_count": 31
+      },
+      {
+        "id": "https://openalex.org/W4391912901",
+        "title": "How to Train Data-Efficient LLMs",
+        "abstract": "The training of large language models (LLMs) is expensive. In this paper, we study data-efficient approaches for pre-training LLMs, i.e., techniques that aim to optimize the Pareto frontier of model quality and training resource/data consumption. We seek to understand the tradeoffs associated with data selection routines based on (i) expensive-to-compute data-quality estimates, and (ii) maximization of coverage and diversity-based measures in the feature space. Our first technique, Ask-LLM, leverages the zero-shot reasoning capabilities of instruction-tuned LLMs to directly assess the quality of a training example. To target coverage, we propose Density sampling, which models the data distribution to select a diverse sample. In our comparison of 19 samplers, involving hundreds of evaluation tasks and pre-training runs, we find that Ask-LLM and Density are the best methods in their respective categories. Coverage sampling can recover the performance of the full data, while models trained on Ask-LLM data consistently outperform full-data training -- even when we reject 90% of the original dataset, while converging up to 70% faster.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2402.09668",
+        "cited_by_count": 173
+      },
+      {
+        "id": "https://openalex.org/W4416035359",
+        "title": "Batched Self-Consistency Improves LLM Relevance Assessment and Ranking",
+        "abstract": "LLM query-passage relevance assessment is typically studied using a one-by-one pointwise (PW) strategy where each LLM call judges one passage at a time. However, this strategy requires as many LLM calls as there are passages while also preventing information sharing between passages. We thus hypothesize that batched PW methods, which evaluate multiple passages per LLM call, can improve not only efficiency but also judgment quality \u2014 by enabling content from multiple passages to be seen jointly. Moreover, batched PW methods may be better suited to harness the test-time scaling benefits of self-consistency \u2014 the ensembling technique of repeating (potentially perturbed) LLM tasks in parallel and aggregating results \u2014 since batching can naturally enable prompt diversification through varied batch permutations and compositions to create more robust ensembles. We evaluate several batched PW methods against one-by-one PW and listwise ranking baselines on LLM relevance assessment and ranking tasks, using three passage retrieval datasets and GPT-4o, Claude Sonnet 3, and Amazon Nova Pro. We show that batching can greatly amplify self-consistency benefits, making batched PW methods achieve the best performance while often reducing latency by an order of magnitude or more compared to one-by-one PW methods. For instance, on legal search, batched PW ranking with GPT-4o improves from 43.8% to 51.3% NDCG@10 when using 1 vs. 15 self-consistency calls, compared to one-by-one PW ranking improving from 44.9% to 46.8% and being 15.3x slower.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.1661",
+        "cited_by_count": 13
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.2,
+        "explanation": "Both aim to improve consistency of LLM responses, but H1 does so by standardizing the prompt, while H2 uses multiple generations and consensus aggregation."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.35,
+        "explanation": "Both use explicit criteria to constrain responses and reduce variability. H1 specifies requirements upfront in the prompt; H3 checks and revises drafts against a rubric or source of truth."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.2,
+        "explanation": "Both seek more consistent final answers through additional processing beyond a single unconstrained generation, but H2 aggregates multiple answers whereas H3 validates and revises individual drafts."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.42,
+        "explanation": "Both aim to make answers to objectively scorable questions more consistent, but through different mechanisms: E1_1 changes the response format for each answer, while E1_2 aggregates independent generations and abstains unless agreement passes a threshold. Their goal overlaps, but their interventions and specific claims differ."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how LLMs can improve consistency across repeated responses without mistaking uniformity for accuracy or reliability.",
+      "leading_hypothesis_id": "E1_1",
+      "leading_hypothesis_summary": "For objectively scorable questions, a fixed response schema may increase agreement across repeated responses compared with an unstructured instruction, when task content and evidence criteria are held constant. The claim concerns substantive answer agreement, not universal improvement in correctness or calibration.",
+      "why_it_is_promising": [
+        "It directly addresses consistency through a relatively simple intervention: changing response structure while holding the task and evidence requirements as constant as possible.",
+        "The proposed experiment is testable and includes a substantive agreement outcome rather than relying only on surface text similarity.",
+        "It separates agreement from accuracy and calibration, reducing the risk that more uniform answers are incorrectly treated as better answers.",
+        "The hypothesis is appropriately limited: prior observations motivate the question but do not establish that schemas cause greater consistency."
+      ],
+      "major_remaining_concerns": [
+        "The cited evidence does not isolate a response-schema effect, so the predicted direction remains plausible rather than established.",
+        "A schema may constrain how answers are expressed or which labels are available without making the underlying reasoning more stable.",
+        "A normalized conclusion-label metric could conceal meaningful disagreements or make results depend on the choice of labels; blinded coding of atomic claims can help, but also requires clear coding rules.",
+        "Matching prompt length and balancing paraphrases may not eliminate semantic changes introduced by a schema.",
+        "Findings may depend on the question set, model, decoding regime, and schema design, limiting generalization.",
+        "Even if agreement increases, accuracy and calibration could remain unchanged or worsen; these outcomes need separate reporting."
+      ],
+      "alternative_hypotheses": [
+        "E1_2: Disagreement-gated aggregation may yield more stable returned answers by answering only when a prespecified supermajority of generations agrees, at the cost of reduced coverage. Its apparent stability advantage may be partly mechanical because the gate selects high-consensus cases, so coverage and the composition of answered cases are essential to interpretation.",
+        "A rubric-based validation-and-revision step may reduce disagreement by checking answers against shared criteria. This remains a less-supported alternative: a model may apply an imperfect rubric inconsistently or reproduce shared errors.",
+        "More explicit task and evidence instructions may improve consistency independently of response format. This is distinct from the schema hypothesis and would require a separate manipulation to identify its effect."
+      ],
+      "unresolved_questions": [
+        "Does a fixed schema increase agreement on substantive conclusions, or mainly standardize the way conclusions are expressed?",
+        "Which schema features, if any, drive an effect, and does the effect persist across different models, tasks, and decoding settings?",
+        "How should substantive agreement be measured when questions allow multiple defensible answers or nuanced distinctions?",
+        "Does any consistency gain coincide with unchanged or improved accuracy and calibration?",
+        "For aggregation with abstention, what coverage level and answered-case comparison would make increased conditional stability practically valuable?"
+      ],
+      "recommended_experiment": "Preregister a study on objectively scorable questions with gold answers. Randomly assign repeated generations to either a fixed response schema or an unstructured response instruction. Hold model version, task wording, evidence criteria, context, and decoding settings constant; balance paraphrase variants and keep prompt length approximately matched. Use a prespecified normalized conclusion label for the primary pairwise-agreement outcome, and blinded human coding of atomic claims as a secondary measure. Independently report accuracy against gold answers and calibration where probabilities are elicited. Report results by model and task, and inspect whether any agreement gain appears only at the expression or label level. A follow-up factorial experiment could separately vary response schema and explicitness of task/evidence instructions to distinguish their effects.",
+      "overall_assessment": "E1_1 is the strongest overall starting point because it tests a focused, interpretable intervention without treating agreement as proof of correctness. Its advantage over disagreement-gated aggregation is that the primary comparison is less inherently selected for high-consensus cases, though schema-induced constraints can still produce superficial uniformity. There is no direct evidence here that the proposed schema will improve substantive consistency, so the expected effect should be treated as uncertain. The most informative result would report agreement alongside accuracy, calibration, and claim-level analysis, and would clarify whether any gain reflects more stable answers or merely more standardized expression."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H1",
+            "title": "Standardized prompts with explicit response structure improve repeatability",
+            "description": "Using a fixed prompt template that specifies the task, relevant evidence standard, and required answer format will make repeated LLM responses more consistent than using minimally specified or variably worded prompts.",
+            "reasoning": "A stable template constrains how the model interprets the task and presents its answer, reducing variation introduced by prompt wording. The retrieved clinical study found that consistency varied across prompt styles and models, and that one prompt approach (ROT) achieved the highest reported consistency for the tested setting. This suggests prompt design can influence repeatability, though the result may not generalize across tasks or models.",
+            "supporting_evidence": [
+              "The 2024 clinical guideline study asked questions five times and reported that consistency differed across prompt styles and models.",
+              "In that study, gpt-4-Web with ROT prompting had the highest overall consistency among the tested conditions."
+            ],
+            "contradictory_evidence": [
+              "The clinical study found that reliability was not stable across models and prompts, so a fixed template may not improve consistency uniformly.",
+              "The retrieved evidence does not establish which specific features of ROT prompting caused its result."
+            ],
+            "testable_prediction": "Across a preregistered set of questions, fixed structured prompts will produce higher pairwise agreement among repeated answers than minimally specified prompts, with the effect varying by model and task.",
+            "elo_rating": 1031.263693206478,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Aggregating diverse repeated answers improves final-response consistency",
+            "description": "Generating multiple answers under controlled prompt variations and selecting or synthesizing a consensus answer will yield more consistent final responses than relying on a single generation.",
+            "reasoning": "Repeated sampling can expose response variability, while aggregation can reduce the influence of any one divergent generation. The retrieved 2025 study reports that batched self-consistency improved relevance assessment and ranking, particularly when repeated calls used varied batch permutations and compositions. This supports testing aggregation as a consistency strategy, although its reported outcomes concern ranking rather than general question answering.",
+            "supporting_evidence": [
+              "The 2025 batched self-consistency study found improved relevance assessment and ranking when results from repeated, varied calls were combined.",
+              "The 2024 clinical study used repeated questioning to measure response reliability, illustrating that repeated outputs can be compared directly."
+            ],
+            "contradictory_evidence": [
+              "The retrieved self-consistency evidence concerns relevance ranking, so consensus aggregation may not transfer to open-ended answers or tasks with multiple valid responses.",
+              "Aggregation could reinforce a shared error if most generations make the same mistake."
+            ],
+            "testable_prediction": "For questions with objectively scorable answers, a consensus selected from several independently generated responses will have higher agreement across runs and equal or better accuracy than a single response, compared under matched token and compute budgets.",
+            "elo_rating": 1000.0339081301692,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Self-validation against a fixed criterion reduces answer drift",
+            "description": "Having an LLM check each draft against a fixed rubric or source of truth and revise unsupported or contradictory claims will improve consistency across repeated responses.",
+            "reasoning": "A validation step may identify when a draft departs from the task\u2019s criteria and bring repeated answers toward a common standard. The retrieved cybersecurity study proposes self-validation and cross-model validation as approaches for assessing consistency, while also reporting that models can be inconsistent. This motivates testing self-validation as an intervention, but the abstract does not establish that it improves consistency.",
+            "supporting_evidence": [
+              "The 2024 automated consistency analysis formally discusses self-validation as one approach to validate response consistency.",
+              "That study reports inconsistency in tested LLMs on cybersecurity questions, motivating methods that detect or correct response divergence."
+            ],
+            "contradictory_evidence": [
+              "The retrieved abstract describes self-validation as an evaluation approach, not as a demonstrated method for improving repeated-answer consistency.",
+              "A model may repeat the same mistaken assumptions during both drafting and validation, limiting the value of self-checking."
+            ],
+            "testable_prediction": "When repeated answers are checked and revised against the same explicit rubric, their agreement on rubric-defined claims will exceed that of unvalidated answers, without a corresponding increase in rubric violations.",
+            "elo_rating": 968.7023986633528,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H1",
+          "H2"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The proposed relationship between prompt constraints and response variability is plausible and directly testable.",
+              "The prediction acknowledges that effects may vary by model and task rather than claiming universal improvement.",
+              "The hypothesis distinguishes a general structured-prompt effect from the unproven claim that particular ROT features caused the reported result."
+            ],
+            "weaknesses": [
+              "The cited result is described only generally, making its methods, sample size, consistency measure, and statistical strength difficult to assess.",
+              "A higher consistency score in one tested condition does not establish that explicitly specifying task, evidence standards, and format caused the improvement.",
+              "The hypothesis leaves \u2018consistency\u2019 underspecified; agreement in wording, factual claims, and conclusions are different outcomes.",
+              "A fixed template may make answers more uniform without making them more accurate or appropriately calibrated."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 2.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The supporting evidence appears narrow and does not isolate the prompt features named in the hypothesis.",
+              "The proposed pairwise-agreement outcome needs a prespecified metric and should distinguish substantive agreement from superficial answer similarity.",
+              "Prompt length, information content, and formatting constraints could confound comparison with minimally specified prompts."
+            ],
+            "recommendation": "Worth testing as a limited prompt-engineering claim, but the cited evidence does not establish the proposed mechanism or broad generality."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The hypothesis identifies a plausible route by which multiple generations could reduce the influence of an idiosyncratic answer.",
+              "It explicitly recognizes that evidence from relevance ranking may not transfer to open-ended question answering.",
+              "The matched-compute prediction is relevant because aggregation otherwise gains an advantage simply from using more generation."
+            ],
+            "weaknesses": [
+              "Repeated sampling and consensus methods are established ideas, so the claim has little apparent novelty absent a distinctive aggregation procedure or task setting.",
+              "Agreement among generated answers is not necessarily improved consistency in a meaningful sense: a consensus can be inaccurate, and synthesis can itself vary across runs.",
+              "The cited ranking result provides indirect evidence for answer aggregation and does not demonstrate improved final-answer consistency.",
+              "The hypothesis does not specify how to aggregate conflicting answers or handle questions with multiple defensible answers."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 2.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The prediction combines agreement and accuracy, but an aggregation method could improve one while worsening the other; both need independent analysis.",
+              "A fair compute-matched comparison must account for aggregation and synthesis tokens, not only the number of sampled answers.",
+              "Correlated generations may share errors, so multiple samples do not necessarily provide independent evidence or a reliable consensus."
+            ],
+            "recommendation": "Testable, but the current evidence is indirect and the central benefit is not well distinguished from familiar self-consistency approaches."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The hypothesis makes the intervention and comparison reasonably concrete: apply a shared criterion, then compare with unvalidated responses.",
+              "It appropriately notes that the cited study motivates evaluation of consistency but does not demonstrate an improvement.",
+              "The prediction focuses on rubric-defined claims, which is more measurable than undifferentiated textual similarity."
+            ],
+            "weaknesses": [
+              "The supporting evidence concerns self-validation as an assessment approach, not evidence that validation and revision improve consistency.",
+              "A model may systematically miss unsupported claims or endorse the same error during both drafting and checking; a fixed rubric does not by itself supply reliable ground truth.",
+              "Greater agreement may result from rubric-driven homogenization rather than more correct or better-supported answers.",
+              "The proposed phrase \u2018without a corresponding increase in rubric violations\u2019 is ambiguous and does not address accuracy outside the rubric."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 2.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The hypothesis depends on the reliability and specificity of the rubric or source of truth, which are not established in the description.",
+              "Evaluation should separate agreement, factual correctness, and rubric compliance; agreement alone could reward shared errors.",
+              "The cited cybersecurity evidence, as summarized, establishes inconsistency but does not support the claimed corrective mechanism."
+            ],
+            "recommendation": "A feasible intervention to evaluate, but the rationale is weak and the expected consistency gain could reflect conformity to an imperfect criterion rather than improved reliability."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.2,
+            "explanation": "Both aim to improve consistency of LLM responses, but H1 does so by standardizing the prompt, while H2 uses multiple generations and consensus aggregation."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.35,
+            "explanation": "Both use explicit criteria to constrain responses and reduce variability. H1 specifies requirements upfront in the prompt; H3 checks and revises drafts against a rubric or source of truth."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.2,
+            "explanation": "Both seek more consistent final answers through additional processing beyond a single unconstrained generation, but H2 aggregates multiple answers whereas H3 validates and revises individual drafts."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "A matched-content response schema can improve substantive answer agreement",
+            "description": "For objectively scorable questions, requiring a fixed answer schema will increase agreement across repeated responses compared with an unstructured response instruction, when both prompts convey the same task and evidence criteria. This is a limited claim about output structure, not a claim that structured prompts universally improve reliability.",
+            "reasoning": "The clinical guideline study found that measured consistency varied across prompt styles and models, but it did not isolate which prompt features caused the differences. A comparison that holds task information constant while changing only the response structure can test that factor more directly. Agreement should be measured on substantive conclusions rather than surface wording, and accuracy and calibration should be assessed separately so uniformity is not mistaken for correctness.",
+            "supporting_evidence": [
+              "The 2024 clinical guideline study asked each question five times and reported that consistency varied across prompts and models; gpt-4-Web with ROT prompting had the highest reported overall consistency (62.9%) in the tested conditions.",
+              "The same study reported Fleiss kappa values ranging from -0.002 to 0.984 across model-prompt conditions, indicating that its reliability results were not stable across those conditions."
+            ],
+            "contradictory_evidence": [
+              "The clinical study compared prompt styles but does not establish that a fixed response schema, rather than other prompt differences, caused higher consistency.",
+              "The reported clinical results may not generalize to other models, tasks, or answer formats."
+            ],
+            "testable_prediction": "On a preregistered set of objectively scorable questions, compare repeated generations using (A) a fixed response schema and (B) an unstructured answer instruction. Keep task wording, evidence criteria, context, model version, decoding settings, and approximate prompt length constant; vary only the formatting instruction, with paraphrase variants balanced across conditions. Use pairwise agreement on a prespecified normalized conclusion label as the primary outcome, and report blinded human-coded agreement on atomic claims as a secondary outcome. Independently report accuracy against gold answers and, where probabilities are elicited, calibration; do not treat either as part of the consistency score. The prediction is higher conclusion agreement in the schema condition, with effects reported separately by model and task.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Disagreement-gated aggregation can trade some coverage for more stable answers",
+            "description": "For objectively answerable questions with a defined set of acceptable answers, an aggregation procedure that returns the modal normalized answer only when a prespecified supermajority of independent generations agree, and otherwise abstains, will produce more stable returned answers than a single generation or ungated majority aggregation. The proposed benefit is conditional answer stability; abstention coverage and accuracy are separate outcomes.",
+            "reasoning": "Repeated generations can expose disagreement, but a majority can still share an error and answer synthesis can introduce further variation. A prespecified agreement gate makes disagreement actionable rather than assuming that every sample group supports a reliable consensus. The available batched self-consistency study reports gains for relevance assessment and ranking, including improved legal-search NDCG with more self-consistency calls, but this is indirect evidence for answer aggregation. The gate therefore needs direct evaluation on question answering, including the cost of abstention and aggregation.",
+            "supporting_evidence": [
+              "The 2025 batched self-consistency study found improved relevance assessment and ranking when repeated, varied calls were aggregated; for legal-search ranking with GPT-4o it reported NDCG@10 increasing from 43.8% with one call to 51.3% with 15 calls.",
+              "The 2024 clinical guideline study used five repeated questions per condition to assess response reliability, demonstrating a direct way to measure variability across repeated outputs."
+            ],
+            "contradictory_evidence": [
+              "The batched self-consistency study concerns relevance assessment and ranking, not final answers to general questions, so transfer is uncertain.",
+              "Generations may have correlated errors; agreement among them does not guarantee correctness, and an agreement threshold may lower answer coverage by triggering abstention."
+            ],
+            "testable_prediction": "For questions with gold answers or a prespecified set of acceptable answers, form independent groups of five generations under fixed model, prompt, and decoding settings. Normalize answers using a preregistered procedure; return the modal answer only if at least four of five agree, otherwise return an explicit abstention. Compare this policy with a single-generation baseline and ungated five-sample majority aggregation across independent evaluation runs. Match and report total inference and aggregation token budgets across methods, including all sample and aggregation tokens. Primary outcomes are pairwise agreement among returned non-abstaining answers across runs and answer coverage; separately report accuracy among returned answers and coverage-adjusted accuracy, counting abstentions as incorrect. The prediction is higher conditional agreement for the gated policy than for either baseline, accompanied by lower or equal coverage; no accuracy improvement is assumed.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

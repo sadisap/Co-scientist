@@ -1,0 +1,883 @@
+{
+  "question_id": "Q8",
+  "research_goal": "How does prompt sensitivity affect LLM reliability?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4391971084",
+      "title": "Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs",
+      "abstract": "The use of large language models (LLMs) in clinical medicine is currently thriving. Effectively transferring LLMs' pertinent theoretical knowledge from computer science to their application in clinical medicine is crucial. Prompt engineering has shown potential as an effective method in this regard. To explore the application of prompt engineering in LLMs and to examine the reliability of LLMs, different styles of prompts were designed and used to ask different LLMs about their agreement with the American Academy of Orthopedic Surgeons (AAOS) osteoarthritis (OA) evidence-based guidelines. Each question was asked 5 times. We compared the consistency of the findings with guidelines across different evidence levels for different prompts and assessed the reliability of different prompts by asking the same question 5 times. gpt-4-Web with ROT prompting had the highest overall consistency (62.9%) and a significant performance for strong recommendations, with a total consistency of 77.5%. The reliability of the different LLMs for different prompts was not stable (Fleiss kappa ranged from -0.002 to 0.984). This study revealed that different prompts had variable effects across various models, and the gpt-4-Web with ROT prompt was the most consistent. An appropriate prompt could improve the accuracy of responses to professional medical questions.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1038/s41746-024-01029-4",
+      "cited_by_count": 607
+    },
+    {
+      "id": "https://openalex.org/W4416036473",
+      "title": "Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs",
+      "abstract": "Prompt sensitivity, referring to the phenomenon where paraphrasing (that is, repeating something written or spoken using different words) leads to significant changes in large language model performance, has been widely accepted as a core limitation of large language models. In this work, we revisit this issue and ask: Is the widely reported high prompt sensitivity truly an inherent weakness of large language models, or is it largely an artifact of evaluation processes? To answer this question, we systematically evaluate seven large language models (for example, the GPT and Gemini families) across six benchmarks, including both multiple-choice and open-ended tasks on twelve diverse prompt templates. We find that much of the prompt sensitivity stems from heuristic evaluation methods, including log-likelihood scoring and rigid answer matching, which often overlook semantically correct responses expressed through alternative phrasings, such as synonyms or paraphrases. When we adopt large language model as a judge evaluations, we observe a substantial reduction in performance variance and a consistently higher correlation in model rankings across prompts. Our findings suggest that modern large language models are more robust to prompt templates than previously believed, and that prompt sensitivity may be more an artifact of evaluation than a flaw in the models.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.1006",
+      "cited_by_count": 72
+    },
+    {
+      "id": "https://openalex.org/W4404569914",
+      "title": "Does Prompt Formatting Have Any Impact on LLM Performance?",
+      "abstract": "In the realm of Large Language Models (LLMs), prompt optimization is crucial for model performance. Although previous research has explored aspects like rephrasing prompt contexts, using various prompting techniques (like in-context learning and chain-of-thought), and ordering few-shot examples, our understanding of LLM sensitivity to prompt templates remains limited. Therefore, this paper examines the impact of different prompt templates on LLM performance. We formatted the same contexts into various human-readable templates, including plain text, Markdown, JSON, and YAML, and evaluated their impact across tasks like natural language reasoning, code generation, and translation using OpenAI's GPT models. Experiments show that GPT-3.5-turbo's performance varies by up to 40\\% in a code translation task depending on the prompt template, while larger models like GPT-4 are more robust to these variations. Our analysis highlights the need to reconsider the use of fixed prompt templates, as different formats can significantly affect model performance.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2411.10541",
+      "cited_by_count": 359
+    },
+    {
+      "id": "https://openalex.org/W7138511917",
+      "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+      "abstract": "Existing evaluation methods largely rely on clean, static benchmarks, which can overestimate true model performance by failing to capture the noise and variability inherent in real-world user inputs. This is especially true for language models, which can face human-generated text queries containing mistakes, typos, or alternative ways of phrasing the same question. In this work, we introduce a theoretical framework for quantifying model sensitivity to prompt variants, or brittleness, that can enable us to disentangle data-induced difficulty from prompt-related variability. Using this framework, we design a novel evaluation pipeline, Brittlebench, to holistically evaluate the sensitivity of frontier models. We apply semantics-preserving perturbations to a suite of popular benchmarks, and observe model performance to degrade as much as 12%. However, these perturbations do not affect all models equally: even a single perturbation alters the relative ranking of models in 63% of cases, impacting conclusions about comparative model performance. Decomposing the total variance of both state-of-the-art open-weight and commercial models, we find that semantics-preserving input perturbations can account for up to half of the performance variance for a given model. Brittlebench highlights the need for more robust evaluations and models, and allows us to systematically understand model brittleness.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2603.13285",
+      "cited_by_count": 36
+    },
+    {
+      "id": "https://openalex.org/W4415798641",
+      "title": "Efficient multi-prompt evaluation of LLMs",
+      "abstract": "Most popular benchmarks for comparing LLMs rely on a limited set of prompt templates, which may not fully capture the LLMs' abilities and can affect the reproducibility of results on leaderboards. Many recent works empirically verify prompt sensitivity and advocate for changes in LLM evaluation. In this paper, we consider the problem of estimating the performance distribution across many prompt variants instead of finding a single prompt to evaluate with. We introduce PromptEval, a method for estimating performance across a large set of prompts borrowing strength across prompts and examples to produce accurate estimates under practical evaluation budgets. The resulting distribution can be used to obtain performance quantiles to construct various robust performance metrics (e.g., top 95% quantile or median). We prove that PromptEval consistently estimates the performance distribution and demonstrate its efficacy empirically on three prominent LLM benchmarks: MMLU, BIG-bench Hard, and LMentry; for example, PromptEval can accurately estimate performance quantiles across 100 prompt templates on MMLU with a budget equivalent to two single-prompt evaluations. Moreover, we show how PromptEval can be useful in LLM-as-a-judge and best prompt identification applications.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.52202/079017-0707",
+      "cited_by_count": 145
+    }
+  ],
+  "records": [
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Prompt sensitivity is concentrated in difficult items and predicts errors on unseen paraphrases",
+        "description": "Across semantically equivalent prompt variants, item-level variation in correctness will be greater for difficult or borderline questions than for easy questions. For an individual item, variation measured on a set of prompt variants will predict correctness on held-out prompt variants, beyond the model\u2019s average accuracy on the task.",
+        "reasoning": "The retrieved studies report that prompt effects vary by task and model, and that semantics-preserving perturbations can change benchmark performance. This suggests aggregate sensitivity may conceal item-level structure: questions near a model\u2019s capability boundary may be more vulnerable to small changes in wording. If so, prompt-to-prompt variance could serve as an indicator of reliability for particular questions, rather than merely a nuisance in aggregate benchmarking. This is a testable extrapolation, not a result established by the supplied literature.",
+        "supporting_evidence": [
+          "The 2026 Brittlebench abstract reports performance degradation under semantics-preserving perturbations and finds that such perturbations can account for a substantial share of performance variance.",
+          "The 2024 multi-prompt evaluation abstract motivates estimating performance distributions across prompt variants rather than relying on a single template."
+        ],
+        "contradictory_evidence": [
+          "The 2025 prompt-sensitivity study reports that sensitivity is reduced under LLM-as-a-judge evaluation, suggesting some observed variation may reflect evaluation artifacts rather than changes in underlying capability.",
+          "The supplied abstracts do not report whether item difficulty predicts prompt-induced variation."
+        ],
+        "testable_prediction": "On multiple tasks, evaluate each item under many independently written, semantics-preserving prompts; define difficulty using performance averaged across prompts and estimate prompt sensitivity on one subset of prompts. Sensitivity will be higher on harder items, and will predict correctness on held-out prompts after controlling for average item accuracy. Compare this relationship across exact-match scoring and semantic evaluation.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is based on literature showing brittle performance due to semantics-preserving perturbations and the importance of multiple prompts, supporting plausible item-level variation. However, no direct evidence links item difficulty with prompt sensitivity. The proposed evaluation approach is clear and feasible. Reasoning follows logically from cited studies, but the hypothesis is an extrapolation rather than confirmed finding."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Exact-match scoring overstates prompt-induced failure only when the task permits equivalent answers",
+        "description": "For tasks whose prespecified requirements allow multiple semantically equivalent answers, exact-match scoring will count more prompt-induced failures than an independently validated, rubric-based assessment of task correctness. This difference should be small or absent for tasks with genuinely constrained output requirements, where exact form is part of correctness.",
+        "reasoning": "A change in wording is not itself a reliability failure when the task accepts multiple equivalent formulations. But a semantic evaluator is not automatically a valid standard: its judgments must be checked against task-specific requirements and independent human assessment. Comparing both scoring methods against that standard distinguishes a scoring artifact from a real change in correctness.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cFlaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs\u201d (2025) reports that rigid answer matching can miss semantically correct alternatives and that LLM-as-judge evaluation reduced measured performance variance across prompts. This motivates the comparison but does not by itself validate semantic judging as a gold standard.",
+          "The supplied clinical study abstract (2024) reports unstable repeatability across prompts and models, consistent with the possibility that genuine reliability problems remain beyond answer-string matching."
+        ],
+        "contradictory_evidence": [
+          "Semantic or judge-based scoring may be inconsistent or may overlook distinctions that matter to the task; lower measured variance alone does not establish greater accuracy.",
+          "The supplied 2026 Brittlebench abstract reports degradation under semantics-preserving input perturbations, suggesting that some prompt-related performance loss may persist beyond rigid scoring.",
+          "Exact matching is appropriate when the task explicitly requires a particular string or format, so any scoring difference may depend on the operational definition of success."
+        ],
+        "testable_prediction": "On a preregistered set of tasks stratified by whether equivalent answers are permitted, evaluate the same outputs from multiple prompt variants using exact match and a task-specific rubric. Establish rubric validity with at least two blinded human annotators and adjudication of disagreements, and report agreement. For tasks allowing equivalent answers, exact match will produce a higher rate of apparent prompt-induced failures than rubric-based correctness, and a larger discrepancy between the two measures than for constrained-output tasks. Report paired differences in failure rates and between-prompt variance, alongside rubric agreement; do not treat a scoring gap without rubric validation as evidence that exact match overstates unreliability.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "The hypothesis is well supported by literature showing rigid scoring overstates prompt sensitivity when equivalent answers exist, and that semantic evaluation reduces variance. The experiment is straightforward with known methods for rubric and human validation. Reasoning is solid and aligns with evidence from multiple papers discussing scoring effects."
+      },
+      "overall": 4.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Development-set lower-tail performance predicts robustness to held-out prompt families beyond canonical-prompt accuracy",
+        "description": "Across model\u2013task pairs, lower-tail accuracy estimated from development prompt variants will improve prediction of accuracy on held-out, meaning-preserving prompt families beyond what is predicted by canonical-prompt accuracy alone.",
+        "reasoning": "PromptEval motivates estimating performance distributions rather than relying on one template, while the supplied Brittlebench abstract reports degradation under semantics-preserving perturbations and changes in model rankings. These findings support measuring variation, but do not establish that a lower-tail estimate from one set of prompts generalizes to independently constructed prompt families. A split by prompt family and an explicit canonical-only baseline make that generalization claim testable and reduce leakage from near-duplicate templates.",
+        "supporting_evidence": [
+          "The supplied PromptEval study estimates performance distributions across prompt variants and describes quantile-based robust metrics.",
+          "The supplied Brittlebench abstract reports performance degradation under semantics-preserving perturbations and changes in model rankings.",
+          "The supplied prompt-formatting study reports that template effects can differ across models."
+        ],
+        "contradictory_evidence": [
+          "The supplied 2025 study reports lower apparent performance variance under semantic-aware evaluation, which could make prompt-distribution estimates less predictive when earlier variance reflects scoring artifacts.",
+          "The supplied literature does not establish that lower-tail performance predicts held-out prompt-family performance beyond canonical-prompt accuracy."
+        ],
+        "testable_prediction": "For a preregistered set of model\u2013task pairs, construct development and held-out prompt variants from nonoverlapping prompt families, and have reviewers check that both sets preserve task meaning. Fix the lower-tail quantile and scoring rubric in advance. Compare out-of-sample prediction error for held-out accuracy using a canonical-prompt-accuracy baseline against a model that also includes development-set lower-tail accuracy, accounting for clustering by model and task. The hypothesis predicts lower held-out prediction error for the latter model.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Literature supports measuring performance distributions and degradation under perturbations, suggesting that lower-tail metrics may predict robustness. However, no direct evidence confirms that lower-tail accuracy improves prediction beyond canonical accuracy. The proposed experimental design is testable and feasible. Reasoning is plausible but somewhat speculative."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Exact-match scoring overstates prompt sensitivity when answers vary in wording but not meaning",
+        "description": "For questions with a prespecified correct answer, exact-match scoring will show greater across-prompt variation in measured accuracy than blinded human semantic scoring of the same model responses. The difference will be largest when prompt variants elicit different surface wording but the same underlying answer; it does not imply that prompt-induced changes in substantive answers are absent.",
+        "reasoning": "This narrows the claim to an observable measurement effect and separates score variation from response variation. Because the same responses are scored by both methods, differences in measured reliability can be attributed to the scoring rule rather than changes in model behavior. The supplied 2025 study reports lower performance variance with LLM-as-a-judge evaluation than with heuristic methods such as rigid answer matching. Human semantic coding provides an independent check on whether that reduction reflects recognition of equivalent answers rather than judge error.",
+        "supporting_evidence": [
+          "The supplied 2025 study reports that LLM-as-a-judge evaluation substantially reduced performance variance relative to heuristic evaluation, including rigid answer matching.",
+          "The supplied 2025 study reports that heuristic evaluation can overlook semantically correct alternatives such as synonyms or paraphrases."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that human semantic scoring reduces variance on the same responses or that its judgments are more accurate than exact matching for every task.",
+          "The supplied clinical-guideline study reports prompt- and model-dependent reliability, consistent with genuine response variation that scoring changes would not remove."
+        ],
+        "testable_prediction": "Select questions with prespecified answer criteria and construct independently reviewed, meaning-preserving prompt variants. Run each model under fixed settings and score the identical responses using exact match and blinded human semantic coding, with disagreements adjudicated under a preregistered rubric. Compare across-variant accuracy variance within each question, accounting for clustering by question. The hypothesis predicts lower variance under human semantic coding, especially among cases where coders identify equivalent answers expressed with different wording. Separately report changes in the human-coded answer category so that scoring effects are not mistaken for response consistency.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "Strong grounding from studies showing that semantic judging reduces variance compared to exact matching and that lexical variation causes scoring differences without necessarily altering substantive answers. Experimental methods of comparing scoring on identical responses with adjudicated semantics are well established. Reasoning is clear and consistent with cited evidence."
+      },
+      "overall": 4.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Deployment-calibrated prompt distributions predict user-query reliability better than a selected prompt",
+        "description": "When prompt variants are sampled and weighted to match a defined deployment population, a model's performance distribution across those variants will predict its accuracy on held-out user queries better than performance on a single prompt selected during development. This advantage is conditional on the variant distribution matching deployment phrasing; it is not expected when that match fails.",
+        "reasoning": "A single selected prompt can conceal performance differences across phrasings, while a calibrated distribution can represent the range and frequency of prompts users actually submit. Distributional performance is therefore a plausible predictor of deployment accuracy, but synthetic variation alone does not establish representativeness. Selection leakage and mismatch between evaluation and deployment distributions could eliminate or reverse the advantage.",
+        "supporting_evidence": [
+          "The supplied PromptEval abstract (2024) describes estimating performance distributions across prompt variants and deriving quantiles, including median performance, under practical evaluation budgets. It supports the feasibility of distributional measurement, not its predictive superiority on deployment queries.",
+          "The supplied Brittlebench abstract (2026) reports that semantics-preserving perturbations affected model rankings in 63% of cases and could account for up to half of a model's performance variance in its evaluation setting. This supports measuring prompt-related variation but does not establish that synthetic variants represent user prompts.",
+          "The supplied clinical study abstract (2024) reports that prompt effects on consistency varied across models, underscoring the need to test predictive performance rather than assume a universal benefit."
+        ],
+        "contradictory_evidence": [
+          "A synthetic or poorly weighted prompt-variant set may not match deployment wording, and a single optimized prompt may perform better if deployment prompts are similarly standardized.",
+          "The cited evidence establishes prompt variability or methods for estimating it, but does not directly establish that distributional metrics predict naturally occurring user-query performance better than a selected-prompt score.",
+          "Accuracy alone does not cover every aspect of reliability, such as calibration or the severity of errors; conclusions should be limited to the prespecified outcomes."
+        ],
+        "testable_prediction": "Before evaluation, define a deployment population and collect a held-out sample of naturally phrased queries from it. On separate development data, select one optimized prompt and prespecify a prompt-variant generation and weighting procedure; prevent overlap between development tasks and held-out evaluation tasks. For each model, compare the optimized-prompt score with deployment-weighted median and lower-tail accuracy across variants as predictors of held-out query accuracy. The distributional metrics will have lower absolute prediction error across model-task pairs than the optimized-prompt score when the variant weights are calibrated to deployment frequencies; the advantage will shrink or disappear under deliberately mismatched weights. Report predictive errors with uncertainty, and treat consistency as a separate outcome rather than equating it with accuracy.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis builds on literature about prompt distribution measurement and performance variability but lacks direct evidence that calibrated prompt distributions outperform selected prompts in predicting deployment accuracy. The experimental design is detailed and realistic if deployment data can be collected. Reasoning is logical but the hypothesis remains an extrapolation."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Semantic scoring reduces apparent prompt sensitivity more than it reduces factual unreliability",
+        "description": "For open-ended factual questions, replacing rigid answer matching with semantic evaluation will reduce measured prompt-to-prompt performance variance, but will reduce variance in factual correctness by a smaller amount. Thus some outputs that differ in wording will be equivalent, while other prompt-induced changes will alter the factual content of answers.",
+        "reasoning": "The supplied 2025 study reports that LLM-as-a-judge evaluation substantially reduces performance variance compared with heuristic evaluation, consistent with rigid matching misclassifying valid paraphrases. However, evaluation that recognizes paraphrases does not itself ensure that different prompts elicit the same facts. Separating answer-form variation from changes in factual claims would clarify how much prompt sensitivity is an evaluation artifact and how much reflects reliability differences in the model\u2019s responses.",
+        "supporting_evidence": [
+          "The 2025 prompt-sensitivity study reports lower performance variance with LLM-as-a-judge evaluation and identifies alternative correct phrasings as a source of error for rigid matching.",
+          "The 2024 clinical prompting study reports that reliability varied across models and prompts, with Fleiss kappa spanning a wide range, indicating that prompt-associated inconsistency can occur in applied question answering."
+        ],
+        "contradictory_evidence": [
+          "The 2025 study\u2019s reported reduction in variance under semantic judging could indicate that much of the observed sensitivity is evaluative rather than factual; the supplied abstract does not quantify residual factual inconsistency.",
+          "The clinical study compares repeated responses and agreement with guidelines but does not separate lexical variation from changes in factual claims."
+        ],
+        "testable_prediction": "Ask models the same open-ended factual questions using semantically equivalent prompt variants and repeated runs. Score each response both with rigid matching and with blinded, human-verified atomic factual claims. Semantic scoring will yield lower prompt-to-prompt variance than rigid matching, but factual-claim correctness and cross-prompt claim agreement will retain measurable variation; the reduction in variance will be larger for answer-level scores than for claim-level factual measures.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "Literature clearly supports semantic evaluation reducing perceived prompt sensitivity more than it reduces factual error, and points to variability in model responses indicating lexical and factual changes. The experimental approach of scoring both answer-level and factual claims with adjudication is practical and well specified. Reasoning is well grounded and consistent with cited findings."
+      },
+      "overall": 4.75
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1799,
+    "output_tokens": 1102,
+    "elapsed_seconds": 10.28
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 14619,
+    "output_tokens": 8139,
+    "elapsed_seconds": 77.12
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 12392,
+    "output_tokens": 6968,
+    "elapsed_seconds": 56.32
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4340,
+    "output_tokens": 551,
+    "elapsed_seconds": 9.94
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H3",
+          "title": "Prompt-distribution reliability is more informative than best-prompt performance",
+          "description": "A model's performance distribution across a representative set of prompt variants\u2014particularly its median and lower-performing tail\u2014will predict its reliability under varied user phrasing better than its score on one optimized prompt.",
+          "reasoning": "A single prompt score can conceal whether a model performs consistently or succeeds only under favorable wording. Estimating performance across prompt variants reveals this variability and can provide a more realistic measure of dependable behavior across users.",
+          "supporting_evidence": [
+            "The 2024 PromptEval study proposes estimating performance distributions across many prompts and deriving robust metrics such as medians and quantiles; its abstract reports that these distributions can be estimated under practical evaluation budgets.",
+            "The 2026 Brittlebench abstract reports that perturbations changed relative model rankings in 63% of cases, indicating that conclusions from a single prompt may not hold across variants."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not directly demonstrate that prompt-distribution metrics predict performance on real-world user prompts better than a single-prompt score.",
+            "Prompt variants sampled for an evaluation may not represent the wording or noise encountered in deployment."
+          ],
+          "testable_prediction": "Compare models' single optimized-prompt scores and prompt-distribution metrics with performance on a held-out set of naturally phrased user queries. The median or lower-tail score across variants will better predict held-out accuracy and answer consistency than the optimized-prompt score alone.",
+          "elo_rating": 1031.2976013366472,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Rigid scoring inflates estimates of prompt-related unreliability",
+          "description": "Exact-match and other rigid evaluation methods will estimate greater prompt sensitivity than semantic-aware evaluation because they count valid paraphrased answers as failures.",
+          "reasoning": "A model can preserve the substance of an answer while changing its wording in response to a prompt variant. Evaluation that requires a fixed string or answer form can therefore mistake output variation for a loss of reliability, whereas semantic evaluation can distinguish surface variation from changed correctness.",
+          "supporting_evidence": [
+            "The 2025 study reports that heuristic methods, including rigid answer matching and log-likelihood scoring, account for much of the observed sensitivity, and that LLM-as-judge evaluation substantially reduces performance variance."
+          ],
+          "contradictory_evidence": [
+            "The 2024 clinical study reports unstable repeatability across prompts and models, suggesting that some reliability problems may remain even when the issue is not simply answer-string matching.",
+            "The 2026 Brittlebench abstract reports performance degradation under semantics-preserving input perturbations, though the retrieved abstract does not establish how much of that degradation would persist under semantic-aware scoring."
+          ],
+          "testable_prediction": "Evaluate identical outputs from multiple prompt variants using exact-match scoring and blinded human semantic scoring. The exact-match method will show greater between-prompt variance, while the gap between methods will be largest when answers differ in wording but preserve the same meaning.",
+          "elo_rating": 999.9660918698308,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Semantics-preserving prompt perturbations reduce operational reliability",
+          "description": "For a fixed task and model, semantically equivalent changes to wording or formatting will cause genuine changes in correctness and answer consistency, not merely changes in surface phrasing. The size of this effect will vary by model and task.",
+          "reasoning": "If equivalent prompts sometimes produce incorrect or materially different answers, users who phrase the same request differently will receive less dependable outcomes. The retrieved studies report performance changes across prompt templates and degradation under semantics-preserving perturbations, while also indicating that effects differ across models and tasks.",
+          "supporting_evidence": [
+            "The 2024 prompt-formatting study reports that performance varied by up to 40% for GPT-3.5-turbo on a code-translation task, while GPT-4 was more robust to template variations.",
+            "The 2026 Brittlebench abstract reports performance degradation of up to 12% under semantics-preserving perturbations and says perturbations can account for up to half of performance variance for a model."
+          ],
+          "contradictory_evidence": [
+            "The 2025 study finds that much reported prompt sensitivity is attributable to evaluation methods and that semantic-aware LLM judging reduces measured performance variance.",
+            "The retrieved studies do not establish that these effects generalize uniformly across tasks, models, or real-world user prompts."
+          ],
+          "testable_prediction": "On a benchmark with human-verified semantic-equivalent prompt variants, score each response for both correctness and semantic answer consistency. Genuine sensitivity will be present if correctness or substantive answer consistency varies across variants even under semantic-aware scoring; its magnitude should differ across model-task pairs.",
+          "elo_rating": 968.736306793522,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H3",
+        "H2"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The claim is bounded to a fixed task and model, while acknowledging that effect size may vary across model-task pairs.",
+            "The proposed test distinguishes changes in correctness or substantive answer consistency from surface-level wording differences.",
+            "The contradictory evidence appropriately cautions against assuming that observed prompt sensitivity generalizes to deployment."
+          ],
+          "weaknesses": [
+            "The central claim is broad and partly established: prompt wording and formatting can affect model outputs, so the novelty is limited unless the operational-reliability framing yields a distinct, measurable contribution.",
+            "The supplied evidence summaries do not provide enough methodological detail to assess whether the reported changes reflect genuine semantic equivalence, robust scoring, or representative tasks.",
+            "A change in correctness or answer consistency across variants does not by itself establish a meaningful reduction in operational reliability; the impact depends on variant frequency and task consequences."
+          ],
+          "plausibility_score": 7.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The cited studies and numerical claims cannot be independently assessed from the information provided; the 2026 abstract in particular needs bibliographic and methodological verification.",
+            "Human verification of semantic equivalence and semantic answer consistency may be noisy, and evaluator disagreement could be mistaken for model sensitivity.",
+            "The design needs to separate prompt-induced changes from ordinary sampling variability, repeated-run variation, and benchmark-specific artifacts."
+          ],
+          "recommendation": "Plausible and testable, but the evidence as summarized is insufficient to support the breadth of the operational claim. Treat as a focused empirical question rather than a general conclusion."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The proposed mechanism is straightforward: exact-match scoring can penalize semantically equivalent outputs that differ in wording.",
+            "The prediction is directly testable by applying multiple scoring methods to the same outputs.",
+            "The hypothesis explicitly allows that genuine reliability problems may persist beyond scoring artifacts."
+          ],
+          "weaknesses": [
+            "The claim risks being tautological for tasks where multiple valid answers or paraphrases are allowed: exact-match scoring is designed to reject nonmatching strings, so greater measured variance may not mean it misestimates reliability for the intended task.",
+            "Semantic-aware evaluation is not automatically more accurate; human or LLM judges can be inconsistent, biased, or insensitive to meaningful distinctions.",
+            "The proposed prediction concerns between-prompt variance, but a scoring-method gap alone does not show that rigid scoring inflates estimates of unreliability rather than measuring a different operational requirement."
+          ],
+          "plausibility_score": 7.0,
+          "novelty_score": 2.0,
+          "testability_score": 9.0,
+          "major_concerns": [
+            "The comparison requires a task-specific definition of acceptable answers and independent validation of semantic scoring; otherwise the semantic evaluator becomes an unverified reference standard.",
+            "The supporting study is described only in summary, so its methods and the basis for the claim that rigid scoring accounts for much of the sensitivity cannot be checked.",
+            "Exact match may be appropriate for genuinely constrained outputs, meaning the conclusion should not be generalized across tasks with different answer requirements."
+          ],
+          "recommendation": "A clean, testable measurement claim, but largely unsurprising and conditional on the task and scoring objective. The proposed comparison does not alone establish that exact-match estimates are inflated."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The hypothesis identifies a concrete limitation of evaluating a model on one optimized prompt: that score may conceal variation across phrasing.",
+            "It makes a comparative, falsifiable prediction against held-out naturally phrased queries rather than claiming prompt-distribution metrics are inherently superior.",
+            "The cited work, if accurately summarized, provides a plausible basis for measuring distributions and quantiles across variants."
+          ],
+          "weaknesses": [
+            "The key term \u201crepresentative\u201d is underspecified. A prompt-variant distribution may not resemble real user phrasing, and results will depend heavily on how variants are generated and weighted.",
+            "A lower-tail or median score across synthetic variants could be less predictive than an optimized-prompt score if deployment prompts follow a different distribution or use prompt-selection mechanisms.",
+            "Improved prediction of held-out accuracy would not necessarily establish improved prediction of broader reliability, which may also involve consistency, calibration, or severity of errors."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 4.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The supporting evidence that prompt perturbations change model rankings does not directly show that distributional metrics predict real-world user-query performance better.",
+            "The proposed comparison is vulnerable to prompt-selection bias: the optimized prompt and variant set may be developed using information related to the evaluation tasks.",
+            "A credible test needs a deployment-relevant held-out query sample and a prespecified variant-sampling procedure; without these, the result may reflect benchmark construction rather than general reliability."
+          ],
+          "recommendation": "Worth testing, but the predictive superiority claim is not established by the evidence provided. Its validity depends on whether the prompt-variant distribution represents deployment and whether evaluation avoids selection leakage."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.45,
+          "explanation": "Both concern how prompt variation affects estimates of model reliability. H1 predicts genuine changes in correctness and consistency, whereas H2 focuses on evaluation bias that can make those changes appear larger when valid paraphrases are scored rigidly."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.67,
+          "explanation": "Both center on reliability across semantically equivalent prompt variants. H1 predicts that such variants can cause real performance changes; H3 proposes that the distribution of performance across variants is a better reliability indicator than performance on one optimized prompt."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.34,
+          "explanation": "Both address how prompt-related reliability should be evaluated, but they emphasize different issues: H2 predicts overestimation from rigid scoring, while H3 argues for using performance distributions across representative prompts."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Exact-match scoring overstates prompt-induced failure only when the task permits equivalent answers",
+          "description": "For tasks whose prespecified requirements allow multiple semantically equivalent answers, exact-match scoring will count more prompt-induced failures than an independently validated, rubric-based assessment of task correctness. This difference should be small or absent for tasks with genuinely constrained output requirements, where exact form is part of correctness.",
+          "reasoning": "A change in wording is not itself a reliability failure when the task accepts multiple equivalent formulations. But a semantic evaluator is not automatically a valid standard: its judgments must be checked against task-specific requirements and independent human assessment. Comparing both scoring methods against that standard distinguishes a scoring artifact from a real change in correctness.",
+          "supporting_evidence": [
+            "The supplied abstract for \u201cFlaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs\u201d (2025) reports that rigid answer matching can miss semantically correct alternatives and that LLM-as-judge evaluation reduced measured performance variance across prompts. This motivates the comparison but does not by itself validate semantic judging as a gold standard.",
+            "The supplied clinical study abstract (2024) reports unstable repeatability across prompts and models, consistent with the possibility that genuine reliability problems remain beyond answer-string matching."
+          ],
+          "contradictory_evidence": [
+            "Semantic or judge-based scoring may be inconsistent or may overlook distinctions that matter to the task; lower measured variance alone does not establish greater accuracy.",
+            "The supplied 2026 Brittlebench abstract reports degradation under semantics-preserving input perturbations, suggesting that some prompt-related performance loss may persist beyond rigid scoring.",
+            "Exact matching is appropriate when the task explicitly requires a particular string or format, so any scoring difference may depend on the operational definition of success."
+          ],
+          "testable_prediction": "On a preregistered set of tasks stratified by whether equivalent answers are permitted, evaluate the same outputs from multiple prompt variants using exact match and a task-specific rubric. Establish rubric validity with at least two blinded human annotators and adjudication of disagreements, and report agreement. For tasks allowing equivalent answers, exact match will produce a higher rate of apparent prompt-induced failures than rubric-based correctness, and a larger discrepancy between the two measures than for constrained-output tasks. Report paired differences in failure rates and between-prompt variance, alongside rubric agreement; do not treat a scoring gap without rubric validation as evidence that exact match overstates unreliability.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Deployment-calibrated prompt distributions predict user-query reliability better than a selected prompt",
+          "description": "When prompt variants are sampled and weighted to match a defined deployment population, a model's performance distribution across those variants will predict its accuracy on held-out user queries better than performance on a single prompt selected during development. This advantage is conditional on the variant distribution matching deployment phrasing; it is not expected when that match fails.",
+          "reasoning": "A single selected prompt can conceal performance differences across phrasings, while a calibrated distribution can represent the range and frequency of prompts users actually submit. Distributional performance is therefore a plausible predictor of deployment accuracy, but synthetic variation alone does not establish representativeness. Selection leakage and mismatch between evaluation and deployment distributions could eliminate or reverse the advantage.",
+          "supporting_evidence": [
+            "The supplied PromptEval abstract (2024) describes estimating performance distributions across prompt variants and deriving quantiles, including median performance, under practical evaluation budgets. It supports the feasibility of distributional measurement, not its predictive superiority on deployment queries.",
+            "The supplied Brittlebench abstract (2026) reports that semantics-preserving perturbations affected model rankings in 63% of cases and could account for up to half of a model's performance variance in its evaluation setting. This supports measuring prompt-related variation but does not establish that synthetic variants represent user prompts.",
+            "The supplied clinical study abstract (2024) reports that prompt effects on consistency varied across models, underscoring the need to test predictive performance rather than assume a universal benefit."
+          ],
+          "contradictory_evidence": [
+            "A synthetic or poorly weighted prompt-variant set may not match deployment wording, and a single optimized prompt may perform better if deployment prompts are similarly standardized.",
+            "The cited evidence establishes prompt variability or methods for estimating it, but does not directly establish that distributional metrics predict naturally occurring user-query performance better than a selected-prompt score.",
+            "Accuracy alone does not cover every aspect of reliability, such as calibration or the severity of errors; conclusions should be limited to the prespecified outcomes."
+          ],
+          "testable_prediction": "Before evaluation, define a deployment population and collect a held-out sample of naturally phrased queries from it. On separate development data, select one optimized prompt and prespecify a prompt-variant generation and weighting procedure; prevent overlap between development tasks and held-out evaluation tasks. For each model, compare the optimized-prompt score with deployment-weighted median and lower-tail accuracy across variants as predictors of held-out query accuracy. The distributional metrics will have lower absolute prediction error across model-task pairs than the optimized-prompt score when the variant weights are calibrated to deployment frequencies; the advantage will shrink or disappear under deliberately mismatched weights. Report predictive errors with uncertainty, and treat consistency as a separate outcome rather than equating it with accuracy.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How does prompt sensitivity affect LLM reliability?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Deployment-calibrated prompt distributions predict user-query reliability better than a selected prompt",
+        "description": "When prompt variants are sampled and weighted to match a defined deployment population, a model's performance distribution across those variants will predict its accuracy on held-out user queries better than performance on a single prompt selected during development. This advantage is conditional on the variant distribution matching deployment phrasing; it is not expected when that match fails.",
+        "reasoning": "A single selected prompt can conceal performance differences across phrasings, while a calibrated distribution can represent the range and frequency of prompts users actually submit. Distributional performance is therefore a plausible predictor of deployment accuracy, but synthetic variation alone does not establish representativeness. Selection leakage and mismatch between evaluation and deployment distributions could eliminate or reverse the advantage.",
+        "supporting_evidence": [
+          "The supplied PromptEval abstract (2024) describes estimating performance distributions across prompt variants and deriving quantiles, including median performance, under practical evaluation budgets. It supports the feasibility of distributional measurement, not its predictive superiority on deployment queries.",
+          "The supplied Brittlebench abstract (2026) reports that semantics-preserving perturbations affected model rankings in 63% of cases and could account for up to half of a model's performance variance in its evaluation setting. This supports measuring prompt-related variation but does not establish that synthetic variants represent user prompts.",
+          "The supplied clinical study abstract (2024) reports that prompt effects on consistency varied across models, underscoring the need to test predictive performance rather than assume a universal benefit."
+        ],
+        "contradictory_evidence": [
+          "A synthetic or poorly weighted prompt-variant set may not match deployment wording, and a single optimized prompt may perform better if deployment prompts are similarly standardized.",
+          "The cited evidence establishes prompt variability or methods for estimating it, but does not directly establish that distributional metrics predict naturally occurring user-query performance better than a selected-prompt score.",
+          "Accuracy alone does not cover every aspect of reliability, such as calibration or the severity of errors; conclusions should be limited to the prespecified outcomes."
+        ],
+        "testable_prediction": "Before evaluation, define a deployment population and collect a held-out sample of naturally phrased queries from it. On separate development data, select one optimized prompt and prespecify a prompt-variant generation and weighting procedure; prevent overlap between development tasks and held-out evaluation tasks. For each model, compare the optimized-prompt score with deployment-weighted median and lower-tail accuracy across variants as predictors of held-out query accuracy. The distributional metrics will have lower absolute prediction error across model-task pairs than the optimized-prompt score when the variant weights are calibrated to deployment frequencies; the advantage will shrink or disappear under deliberately mismatched weights. Report predictive errors with uncertainty, and treat consistency as a separate outcome rather than equating it with accuracy.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Exact-match scoring overstates prompt-induced failure only when the task permits equivalent answers",
+        "description": "For tasks whose prespecified requirements allow multiple semantically equivalent answers, exact-match scoring will count more prompt-induced failures than an independently validated, rubric-based assessment of task correctness. This difference should be small or absent for tasks with genuinely constrained output requirements, where exact form is part of correctness.",
+        "reasoning": "A change in wording is not itself a reliability failure when the task accepts multiple equivalent formulations. But a semantic evaluator is not automatically a valid standard: its judgments must be checked against task-specific requirements and independent human assessment. Comparing both scoring methods against that standard distinguishes a scoring artifact from a real change in correctness.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cFlaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs\u201d (2025) reports that rigid answer matching can miss semantically correct alternatives and that LLM-as-judge evaluation reduced measured performance variance across prompts. This motivates the comparison but does not by itself validate semantic judging as a gold standard.",
+          "The supplied clinical study abstract (2024) reports unstable repeatability across prompts and models, consistent with the possibility that genuine reliability problems remain beyond answer-string matching."
+        ],
+        "contradictory_evidence": [
+          "Semantic or judge-based scoring may be inconsistent or may overlook distinctions that matter to the task; lower measured variance alone does not establish greater accuracy.",
+          "The supplied 2026 Brittlebench abstract reports degradation under semantics-preserving input perturbations, suggesting that some prompt-related performance loss may persist beyond rigid scoring.",
+          "Exact matching is appropriate when the task explicitly requires a particular string or format, so any scoring difference may depend on the operational definition of success."
+        ],
+        "testable_prediction": "On a preregistered set of tasks stratified by whether equivalent answers are permitted, evaluate the same outputs from multiple prompt variants using exact match and a task-specific rubric. Establish rubric validity with at least two blinded human annotators and adjudication of disagreements, and report agreement. For tasks allowing equivalent answers, exact match will produce a higher rate of apparent prompt-induced failures than rubric-based correctness, and a larger discrepancy between the two measures than for constrained-output tasks. Report paired differences in failure rates and between-prompt variance, alongside rubric agreement; do not treat a scoring gap without rubric validation as evidence that exact match overstates unreliability.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The claim is bounded to a fixed task and model, while acknowledging that effect size may vary across model-task pairs.",
+          "The proposed test distinguishes changes in correctness or substantive answer consistency from surface-level wording differences.",
+          "The contradictory evidence appropriately cautions against assuming that observed prompt sensitivity generalizes to deployment."
+        ],
+        "weaknesses": [
+          "The central claim is broad and partly established: prompt wording and formatting can affect model outputs, so the novelty is limited unless the operational-reliability framing yields a distinct, measurable contribution.",
+          "The supplied evidence summaries do not provide enough methodological detail to assess whether the reported changes reflect genuine semantic equivalence, robust scoring, or representative tasks.",
+          "A change in correctness or answer consistency across variants does not by itself establish a meaningful reduction in operational reliability; the impact depends on variant frequency and task consequences."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The cited studies and numerical claims cannot be independently assessed from the information provided; the 2026 abstract in particular needs bibliographic and methodological verification.",
+          "Human verification of semantic equivalence and semantic answer consistency may be noisy, and evaluator disagreement could be mistaken for model sensitivity.",
+          "The design needs to separate prompt-induced changes from ordinary sampling variability, repeated-run variation, and benchmark-specific artifacts."
+        ],
+        "recommendation": "Plausible and testable, but the evidence as summarized is insufficient to support the breadth of the operational claim. Treat as a focused empirical question rather than a general conclusion."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The proposed mechanism is straightforward: exact-match scoring can penalize semantically equivalent outputs that differ in wording.",
+          "The prediction is directly testable by applying multiple scoring methods to the same outputs.",
+          "The hypothesis explicitly allows that genuine reliability problems may persist beyond scoring artifacts."
+        ],
+        "weaknesses": [
+          "The claim risks being tautological for tasks where multiple valid answers or paraphrases are allowed: exact-match scoring is designed to reject nonmatching strings, so greater measured variance may not mean it misestimates reliability for the intended task.",
+          "Semantic-aware evaluation is not automatically more accurate; human or LLM judges can be inconsistent, biased, or insensitive to meaningful distinctions.",
+          "The proposed prediction concerns between-prompt variance, but a scoring-method gap alone does not show that rigid scoring inflates estimates of unreliability rather than measuring a different operational requirement."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 2.0,
+        "testability_score": 9.0,
+        "major_concerns": [
+          "The comparison requires a task-specific definition of acceptable answers and independent validation of semantic scoring; otherwise the semantic evaluator becomes an unverified reference standard.",
+          "The supporting study is described only in summary, so its methods and the basis for the claim that rigid scoring accounts for much of the sensitivity cannot be checked.",
+          "Exact match may be appropriate for genuinely constrained outputs, meaning the conclusion should not be generalized across tasks with different answer requirements."
+        ],
+        "recommendation": "A clean, testable measurement claim, but largely unsurprising and conditional on the task and scoring objective. The proposed comparison does not alone establish that exact-match estimates are inflated."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The hypothesis identifies a concrete limitation of evaluating a model on one optimized prompt: that score may conceal variation across phrasing.",
+          "It makes a comparative, falsifiable prediction against held-out naturally phrased queries rather than claiming prompt-distribution metrics are inherently superior.",
+          "The cited work, if accurately summarized, provides a plausible basis for measuring distributions and quantiles across variants."
+        ],
+        "weaknesses": [
+          "The key term \u201crepresentative\u201d is underspecified. A prompt-variant distribution may not resemble real user phrasing, and results will depend heavily on how variants are generated and weighted.",
+          "A lower-tail or median score across synthetic variants could be less predictive than an optimized-prompt score if deployment prompts follow a different distribution or use prompt-selection mechanisms.",
+          "Improved prediction of held-out accuracy would not necessarily establish improved prediction of broader reliability, which may also involve consistency, calibration, or severity of errors."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The supporting evidence that prompt perturbations change model rankings does not directly show that distributional metrics predict real-world user-query performance better.",
+          "The proposed comparison is vulnerable to prompt-selection bias: the optimized prompt and variant set may be developed using information related to the evaluation tasks.",
+          "A credible test needs a deployment-relevant held-out query sample and a prespecified variant-sampling procedure; without these, the result may reflect benchmark construction rather than general reliability."
+        ],
+        "recommendation": "Worth testing, but the predictive superiority claim is not established by the evidence provided. Its validity depends on whether the prompt-variant distribution represents deployment and whether evaluation avoids selection leakage."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "It distinguishes semantic correctness from exact string matching and explicitly limits the claim to tasks where equivalent answers are acceptable.",
+          "It recognizes that rubric-based judgments need independent validation rather than assuming a semantic evaluator is a gold standard.",
+          "The proposed paired comparison and task stratification are feasible and directly address the claim."
+        ],
+        "weaknesses": [
+          "The prediction is partly built into the scoring definitions: exact match is expected to reject some acceptable paraphrases, so finding a scoring gap does not by itself show that exact-match scoring overstates actual prompt-induced failures.",
+          "The hypothesis does not specify how prompt-induced failures are calculated, which outputs are paired, or how changes in answer correctness are separated from differences in scoring.",
+          "The supplied evidence summaries motivate the question but do not establish the reliability or validity of either scoring method; the cited abstracts cannot be assessed from the information provided."
+        ],
+        "plausibility_score": 8.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A validated rubric remains an imperfect operational standard: human annotators may disagree, and adjudication can conceal rather than resolve ambiguous task requirements.",
+          "Task categories may be difficult to classify consistently. Some tasks require exact formats while permitting semantic variation in content, making the predicted contrast sensitive to how tasks are grouped.",
+          "Lower prompt-induced failure rates under rubric scoring could reflect rubric insensitivity to meaningful distinctions, not merely correction of an exact-match artifact."
+        ],
+        "recommendation": "Promising and readily testable, but interpret any scoring gap narrowly. The study must establish task-specific rubric validity and define prompt-induced failure independently of the scoring comparison."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "It states a conditional claim and acknowledges that distribution mismatch can remove the predicted advantage.",
+          "It distinguishes feasibility evidence for measuring prompt variation from evidence that such measurement predicts deployment performance.",
+          "The proposed held-out evaluation and explicit mismatch condition are useful safeguards against overclaiming."
+        ],
+        "weaknesses": [
+          "The central comparison is not fully specified: a single optimized-prompt score and a deployment-weighted distribution summary may differ in aggregation and information available, making predictive superiority dependent on the chosen metric and analysis.",
+          "Synthetic prompt variants that preserve a task's meaning may not represent naturally occurring user queries, which can differ in intent, context, ambiguity, and task composition\u2014not just phrasing.",
+          "The proposed prediction concerns accuracy, while the broader term reliability could imply repeatability, calibration, or error severity; the claim should not be generalized beyond the stated outcome."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The distribution must be calibrated without using the held-out queries in a way that leaks their phrasing or task mix; otherwise apparent predictive superiority may be optimistic.",
+          "A lower-tail or median score need not predict mean accuracy better than an optimized-prompt score. The result may depend on the selected summary statistic and on whether the deployment objective values average accuracy or worst-case behavior.",
+          "The supplied evidence supports measuring prompt sensitivity, but does not directly support the claimed predictive advantage over a selected prompt."
+        ],
+        "recommendation": "Testable but substantially conditional. Treat the result as a comparison of prespecified predictors of held-out accuracy, and do not infer that prompt-variant distributions generally represent user-query reliability without evidence of distributional match."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4391971084",
+        "title": "Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs",
+        "abstract": "The use of large language models (LLMs) in clinical medicine is currently thriving. Effectively transferring LLMs' pertinent theoretical knowledge from computer science to their application in clinical medicine is crucial. Prompt engineering has shown potential as an effective method in this regard. To explore the application of prompt engineering in LLMs and to examine the reliability of LLMs, different styles of prompts were designed and used to ask different LLMs about their agreement with the American Academy of Orthopedic Surgeons (AAOS) osteoarthritis (OA) evidence-based guidelines. Each question was asked 5 times. We compared the consistency of the findings with guidelines across different evidence levels for different prompts and assessed the reliability of different prompts by asking the same question 5 times. gpt-4-Web with ROT prompting had the highest overall consistency (62.9%) and a significant performance for strong recommendations, with a total consistency of 77.5%. The reliability of the different LLMs for different prompts was not stable (Fleiss kappa ranged from -0.002 to 0.984). This study revealed that different prompts had variable effects across various models, and the gpt-4-Web with ROT prompt was the most consistent. An appropriate prompt could improve the accuracy of responses to professional medical questions.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.1038/s41746-024-01029-4",
+        "cited_by_count": 607
+      },
+      {
+        "id": "https://openalex.org/W4416036473",
+        "title": "Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs",
+        "abstract": "Prompt sensitivity, referring to the phenomenon where paraphrasing (that is, repeating something written or spoken using different words) leads to significant changes in large language model performance, has been widely accepted as a core limitation of large language models. In this work, we revisit this issue and ask: Is the widely reported high prompt sensitivity truly an inherent weakness of large language models, or is it largely an artifact of evaluation processes? To answer this question, we systematically evaluate seven large language models (for example, the GPT and Gemini families) across six benchmarks, including both multiple-choice and open-ended tasks on twelve diverse prompt templates. We find that much of the prompt sensitivity stems from heuristic evaluation methods, including log-likelihood scoring and rigid answer matching, which often overlook semantically correct responses expressed through alternative phrasings, such as synonyms or paraphrases. When we adopt large language model as a judge evaluations, we observe a substantial reduction in performance variance and a consistently higher correlation in model rankings across prompts. Our findings suggest that modern large language models are more robust to prompt templates than previously believed, and that prompt sensitivity may be more an artifact of evaluation than a flaw in the models.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.1006",
+        "cited_by_count": 72
+      },
+      {
+        "id": "https://openalex.org/W4404569914",
+        "title": "Does Prompt Formatting Have Any Impact on LLM Performance?",
+        "abstract": "In the realm of Large Language Models (LLMs), prompt optimization is crucial for model performance. Although previous research has explored aspects like rephrasing prompt contexts, using various prompting techniques (like in-context learning and chain-of-thought), and ordering few-shot examples, our understanding of LLM sensitivity to prompt templates remains limited. Therefore, this paper examines the impact of different prompt templates on LLM performance. We formatted the same contexts into various human-readable templates, including plain text, Markdown, JSON, and YAML, and evaluated their impact across tasks like natural language reasoning, code generation, and translation using OpenAI's GPT models. Experiments show that GPT-3.5-turbo's performance varies by up to 40\\% in a code translation task depending on the prompt template, while larger models like GPT-4 are more robust to these variations. Our analysis highlights the need to reconsider the use of fixed prompt templates, as different formats can significantly affect model performance.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2411.10541",
+        "cited_by_count": 359
+      },
+      {
+        "id": "https://openalex.org/W7138511917",
+        "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+        "abstract": "Existing evaluation methods largely rely on clean, static benchmarks, which can overestimate true model performance by failing to capture the noise and variability inherent in real-world user inputs. This is especially true for language models, which can face human-generated text queries containing mistakes, typos, or alternative ways of phrasing the same question. In this work, we introduce a theoretical framework for quantifying model sensitivity to prompt variants, or brittleness, that can enable us to disentangle data-induced difficulty from prompt-related variability. Using this framework, we design a novel evaluation pipeline, Brittlebench, to holistically evaluate the sensitivity of frontier models. We apply semantics-preserving perturbations to a suite of popular benchmarks, and observe model performance to degrade as much as 12%. However, these perturbations do not affect all models equally: even a single perturbation alters the relative ranking of models in 63% of cases, impacting conclusions about comparative model performance. Decomposing the total variance of both state-of-the-art open-weight and commercial models, we find that semantics-preserving input perturbations can account for up to half of the performance variance for a given model. Brittlebench highlights the need for more robust evaluations and models, and allows us to systematically understand model brittleness.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2603.13285",
+        "cited_by_count": 36
+      },
+      {
+        "id": "https://openalex.org/W4415798641",
+        "title": "Efficient multi-prompt evaluation of LLMs",
+        "abstract": "Most popular benchmarks for comparing LLMs rely on a limited set of prompt templates, which may not fully capture the LLMs' abilities and can affect the reproducibility of results on leaderboards. Many recent works empirically verify prompt sensitivity and advocate for changes in LLM evaluation. In this paper, we consider the problem of estimating the performance distribution across many prompt variants instead of finding a single prompt to evaluate with. We introduce PromptEval, a method for estimating performance across a large set of prompts borrowing strength across prompts and examples to produce accurate estimates under practical evaluation budgets. The resulting distribution can be used to obtain performance quantiles to construct various robust performance metrics (e.g., top 95% quantile or median). We prove that PromptEval consistently estimates the performance distribution and demonstrate its efficacy empirically on three prominent LLM benchmarks: MMLU, BIG-bench Hard, and LMentry; for example, PromptEval can accurately estimate performance quantiles across 100 prompt templates on MMLU with a budget equivalent to two single-prompt evaluations. Moreover, we show how PromptEval can be useful in LLM-as-a-judge and best prompt identification applications.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.52202/079017-0707",
+        "cited_by_count": 145
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.45,
+        "explanation": "Both concern how prompt variation affects estimates of model reliability. H1 predicts genuine changes in correctness and consistency, whereas H2 focuses on evaluation bias that can make those changes appear larger when valid paraphrases are scored rigidly."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.67,
+        "explanation": "Both center on reliability across semantically equivalent prompt variants. H1 predicts that such variants can cause real performance changes; H3 proposes that the distribution of performance across variants is a better reliability indicator than performance on one optimized prompt."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.34,
+        "explanation": "Both address how prompt-related reliability should be evaluated, but they emphasize different issues: H2 predicts overestimation from rigid scoring, while H3 argues for using performance distributions across representative prompts."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.24,
+        "explanation": "Both concern evaluating model performance under prompt variation, but they address different scientific questions: E1_1 compares exact-match scoring with rubric-based correctness when answers can be equivalent, whereas E1_2 tests whether deployment-matched prompt distributions predict user-query accuracy better than a single selected prompt."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how prompt sensitivity affects LLM reliability, especially whether observed variation across prompts predicts performance on real user queries.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "A prompt-performance distribution, sampled and weighted to match a defined deployment population, may predict held-out user-query accuracy better than performance on one development-selected prompt. The claim is conditional: it may fail when the variant distribution does not represent deployment, and it concerns accuracy rather than reliability in every broader sense.",
+      "why_it_is_promising": [
+        "It addresses a practical evaluation weakness: one optimized prompt can hide variation across alternative phrasings.",
+        "It makes a falsifiable comparison against held-out naturally phrased queries, rather than assuming that measuring prompt variation is inherently useful.",
+        "It explicitly recognizes distribution mismatch as a condition that could remove the predicted advantage.",
+        "It separates accuracy from consistency, avoiding an unsupported assumption that these are interchangeable reliability measures."
+      ],
+      "major_remaining_concerns": [
+        "The reviews find no direct evidence that prompt-distribution summaries predict real user-query performance better than a selected prompt; the proposal is a testable hypothesis, not an established result.",
+        "Synthetic variants that preserve wording or meaning may fail to represent real queries, which can differ in intent, ambiguity, context, and task mix.",
+        "The prediction depends on the chosen distribution summary and deployment objective: a median or lower-tail score may not predict average accuracy better than a single-prompt score.",
+        "Prompt selection, variant generation, weighting, and held-out query construction could leak evaluation information or create an apparent advantage.",
+        "Accuracy alone does not capture all meanings of reliability, such as repeatability, calibration, or the severity of errors."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: On tasks that permit semantically equivalent answers, exact-match scoring may count more prompt-induced failures than a task-specific, independently validated rubric; the difference should be smaller for genuinely constrained-output tasks. This is an important alternative explanation for apparent prompt sensitivity, but a scoring gap alone would not establish that exact match mismeasures the task.",
+        "A single optimized prompt may predict deployment accuracy as well as or better than distributional summaries when deployment phrasing is narrow, or when the generated variant distribution is poorly matched to real queries.",
+        "Prompt sensitivity may be real but not usefully summarized by one distributional statistic; its effect may depend on task type, the consequences of errors, and whether the target is average or worst-case performance."
+      ],
+      "unresolved_questions": [
+        "Can a prompt-variant distribution be calibrated to real deployment phrasing without using the held-out queries or their task mix?",
+        "Which prespecified summary\u2014such as a mean, median, or lower-tail accuracy\u2014best predicts the deployment outcome, and does that depend on whether the objective is average or worst-case performance?",
+        "How much apparent variation is caused by prompt wording rather than repeated-run sampling variability, task composition, or benchmark artifacts?",
+        "How should reliability be operationalized beyond accuracy, including consistency, calibration, and error severity?",
+        "For tasks with multiple acceptable answers, can a task-specific rubric be validated well enough to distinguish genuine correctness changes from scoring artifacts?"
+      ],
+      "recommended_experiment": "Preregister a study around one explicitly defined deployment population and accuracy as the primary outcome. On development data, select one optimized prompt and separately specify a prompt-variant generation procedure and weights; keep development tasks and any calibration information disjoint from the held-out evaluation set. Collect naturally phrased, held-out user queries representative of the defined population, with task composition and sampling documented. Evaluate the same models on the optimized prompt and on the prespecified variants, using comparable task-level scoring and repeated runs sufficient to estimate run-to-run variability. Compare, across model-task pairs, the absolute prediction error of the optimized-prompt score against prespecified deployment-weighted distribution summaries when predicting held-out accuracy. Include a deliberately mismatched weighting condition as a diagnostic, report uncertainty, and treat consistency or other reliability outcomes separately from accuracy. If outputs permit equivalent answers, validate any rubric with blinded human annotators and adjudication before using it as a correctness measure.",
+      "overall_assessment": "E1_2 is the strongest roadmap hypothesis because it links prompt sensitivity to deployment-relevant prediction and specifies a meaningful boundary condition. Its appeal is primarily in the quality of the proposed test, not in demonstrated superiority: the reviews emphasize that evidence for measuring prompt variation does not establish that its distribution predicts user-query accuracy better. A carefully isolated, deployment-calibrated comparison could resolve this focused question. E1_1 should be retained as a complementary measurement concern, since scoring choices can alter apparent sensitivity, but it does not by itself answer whether prompt sensitivity predicts deployment reliability."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H3",
+            "title": "Prompt-distribution reliability is more informative than best-prompt performance",
+            "description": "A model's performance distribution across a representative set of prompt variants\u2014particularly its median and lower-performing tail\u2014will predict its reliability under varied user phrasing better than its score on one optimized prompt.",
+            "reasoning": "A single prompt score can conceal whether a model performs consistently or succeeds only under favorable wording. Estimating performance across prompt variants reveals this variability and can provide a more realistic measure of dependable behavior across users.",
+            "supporting_evidence": [
+              "The 2024 PromptEval study proposes estimating performance distributions across many prompts and deriving robust metrics such as medians and quantiles; its abstract reports that these distributions can be estimated under practical evaluation budgets.",
+              "The 2026 Brittlebench abstract reports that perturbations changed relative model rankings in 63% of cases, indicating that conclusions from a single prompt may not hold across variants."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not directly demonstrate that prompt-distribution metrics predict performance on real-world user prompts better than a single-prompt score.",
+              "Prompt variants sampled for an evaluation may not represent the wording or noise encountered in deployment."
+            ],
+            "testable_prediction": "Compare models' single optimized-prompt scores and prompt-distribution metrics with performance on a held-out set of naturally phrased user queries. The median or lower-tail score across variants will better predict held-out accuracy and answer consistency than the optimized-prompt score alone.",
+            "elo_rating": 1031.2976013366472,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Rigid scoring inflates estimates of prompt-related unreliability",
+            "description": "Exact-match and other rigid evaluation methods will estimate greater prompt sensitivity than semantic-aware evaluation because they count valid paraphrased answers as failures.",
+            "reasoning": "A model can preserve the substance of an answer while changing its wording in response to a prompt variant. Evaluation that requires a fixed string or answer form can therefore mistake output variation for a loss of reliability, whereas semantic evaluation can distinguish surface variation from changed correctness.",
+            "supporting_evidence": [
+              "The 2025 study reports that heuristic methods, including rigid answer matching and log-likelihood scoring, account for much of the observed sensitivity, and that LLM-as-judge evaluation substantially reduces performance variance."
+            ],
+            "contradictory_evidence": [
+              "The 2024 clinical study reports unstable repeatability across prompts and models, suggesting that some reliability problems may remain even when the issue is not simply answer-string matching.",
+              "The 2026 Brittlebench abstract reports performance degradation under semantics-preserving input perturbations, though the retrieved abstract does not establish how much of that degradation would persist under semantic-aware scoring."
+            ],
+            "testable_prediction": "Evaluate identical outputs from multiple prompt variants using exact-match scoring and blinded human semantic scoring. The exact-match method will show greater between-prompt variance, while the gap between methods will be largest when answers differ in wording but preserve the same meaning.",
+            "elo_rating": 999.9660918698308,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Semantics-preserving prompt perturbations reduce operational reliability",
+            "description": "For a fixed task and model, semantically equivalent changes to wording or formatting will cause genuine changes in correctness and answer consistency, not merely changes in surface phrasing. The size of this effect will vary by model and task.",
+            "reasoning": "If equivalent prompts sometimes produce incorrect or materially different answers, users who phrase the same request differently will receive less dependable outcomes. The retrieved studies report performance changes across prompt templates and degradation under semantics-preserving perturbations, while also indicating that effects differ across models and tasks.",
+            "supporting_evidence": [
+              "The 2024 prompt-formatting study reports that performance varied by up to 40% for GPT-3.5-turbo on a code-translation task, while GPT-4 was more robust to template variations.",
+              "The 2026 Brittlebench abstract reports performance degradation of up to 12% under semantics-preserving perturbations and says perturbations can account for up to half of performance variance for a model."
+            ],
+            "contradictory_evidence": [
+              "The 2025 study finds that much reported prompt sensitivity is attributable to evaluation methods and that semantic-aware LLM judging reduces measured performance variance.",
+              "The retrieved studies do not establish that these effects generalize uniformly across tasks, models, or real-world user prompts."
+            ],
+            "testable_prediction": "On a benchmark with human-verified semantic-equivalent prompt variants, score each response for both correctness and semantic answer consistency. Genuine sensitivity will be present if correctness or substantive answer consistency varies across variants even under semantic-aware scoring; its magnitude should differ across model-task pairs.",
+            "elo_rating": 968.736306793522,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H3",
+          "H2"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The claim is bounded to a fixed task and model, while acknowledging that effect size may vary across model-task pairs.",
+              "The proposed test distinguishes changes in correctness or substantive answer consistency from surface-level wording differences.",
+              "The contradictory evidence appropriately cautions against assuming that observed prompt sensitivity generalizes to deployment."
+            ],
+            "weaknesses": [
+              "The central claim is broad and partly established: prompt wording and formatting can affect model outputs, so the novelty is limited unless the operational-reliability framing yields a distinct, measurable contribution.",
+              "The supplied evidence summaries do not provide enough methodological detail to assess whether the reported changes reflect genuine semantic equivalence, robust scoring, or representative tasks.",
+              "A change in correctness or answer consistency across variants does not by itself establish a meaningful reduction in operational reliability; the impact depends on variant frequency and task consequences."
+            ],
+            "plausibility_score": 7.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The cited studies and numerical claims cannot be independently assessed from the information provided; the 2026 abstract in particular needs bibliographic and methodological verification.",
+              "Human verification of semantic equivalence and semantic answer consistency may be noisy, and evaluator disagreement could be mistaken for model sensitivity.",
+              "The design needs to separate prompt-induced changes from ordinary sampling variability, repeated-run variation, and benchmark-specific artifacts."
+            ],
+            "recommendation": "Plausible and testable, but the evidence as summarized is insufficient to support the breadth of the operational claim. Treat as a focused empirical question rather than a general conclusion."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The proposed mechanism is straightforward: exact-match scoring can penalize semantically equivalent outputs that differ in wording.",
+              "The prediction is directly testable by applying multiple scoring methods to the same outputs.",
+              "The hypothesis explicitly allows that genuine reliability problems may persist beyond scoring artifacts."
+            ],
+            "weaknesses": [
+              "The claim risks being tautological for tasks where multiple valid answers or paraphrases are allowed: exact-match scoring is designed to reject nonmatching strings, so greater measured variance may not mean it misestimates reliability for the intended task.",
+              "Semantic-aware evaluation is not automatically more accurate; human or LLM judges can be inconsistent, biased, or insensitive to meaningful distinctions.",
+              "The proposed prediction concerns between-prompt variance, but a scoring-method gap alone does not show that rigid scoring inflates estimates of unreliability rather than measuring a different operational requirement."
+            ],
+            "plausibility_score": 7.0,
+            "novelty_score": 2.0,
+            "testability_score": 9.0,
+            "major_concerns": [
+              "The comparison requires a task-specific definition of acceptable answers and independent validation of semantic scoring; otherwise the semantic evaluator becomes an unverified reference standard.",
+              "The supporting study is described only in summary, so its methods and the basis for the claim that rigid scoring accounts for much of the sensitivity cannot be checked.",
+              "Exact match may be appropriate for genuinely constrained outputs, meaning the conclusion should not be generalized across tasks with different answer requirements."
+            ],
+            "recommendation": "A clean, testable measurement claim, but largely unsurprising and conditional on the task and scoring objective. The proposed comparison does not alone establish that exact-match estimates are inflated."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The hypothesis identifies a concrete limitation of evaluating a model on one optimized prompt: that score may conceal variation across phrasing.",
+              "It makes a comparative, falsifiable prediction against held-out naturally phrased queries rather than claiming prompt-distribution metrics are inherently superior.",
+              "The cited work, if accurately summarized, provides a plausible basis for measuring distributions and quantiles across variants."
+            ],
+            "weaknesses": [
+              "The key term \u201crepresentative\u201d is underspecified. A prompt-variant distribution may not resemble real user phrasing, and results will depend heavily on how variants are generated and weighted.",
+              "A lower-tail or median score across synthetic variants could be less predictive than an optimized-prompt score if deployment prompts follow a different distribution or use prompt-selection mechanisms.",
+              "Improved prediction of held-out accuracy would not necessarily establish improved prediction of broader reliability, which may also involve consistency, calibration, or severity of errors."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 4.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The supporting evidence that prompt perturbations change model rankings does not directly show that distributional metrics predict real-world user-query performance better.",
+              "The proposed comparison is vulnerable to prompt-selection bias: the optimized prompt and variant set may be developed using information related to the evaluation tasks.",
+              "A credible test needs a deployment-relevant held-out query sample and a prespecified variant-sampling procedure; without these, the result may reflect benchmark construction rather than general reliability."
+            ],
+            "recommendation": "Worth testing, but the predictive superiority claim is not established by the evidence provided. Its validity depends on whether the prompt-variant distribution represents deployment and whether evaluation avoids selection leakage."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.45,
+            "explanation": "Both concern how prompt variation affects estimates of model reliability. H1 predicts genuine changes in correctness and consistency, whereas H2 focuses on evaluation bias that can make those changes appear larger when valid paraphrases are scored rigidly."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.67,
+            "explanation": "Both center on reliability across semantically equivalent prompt variants. H1 predicts that such variants can cause real performance changes; H3 proposes that the distribution of performance across variants is a better reliability indicator than performance on one optimized prompt."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.34,
+            "explanation": "Both address how prompt-related reliability should be evaluated, but they emphasize different issues: H2 predicts overestimation from rigid scoring, while H3 argues for using performance distributions across representative prompts."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Exact-match scoring overstates prompt-induced failure only when the task permits equivalent answers",
+            "description": "For tasks whose prespecified requirements allow multiple semantically equivalent answers, exact-match scoring will count more prompt-induced failures than an independently validated, rubric-based assessment of task correctness. This difference should be small or absent for tasks with genuinely constrained output requirements, where exact form is part of correctness.",
+            "reasoning": "A change in wording is not itself a reliability failure when the task accepts multiple equivalent formulations. But a semantic evaluator is not automatically a valid standard: its judgments must be checked against task-specific requirements and independent human assessment. Comparing both scoring methods against that standard distinguishes a scoring artifact from a real change in correctness.",
+            "supporting_evidence": [
+              "The supplied abstract for \u201cFlaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs\u201d (2025) reports that rigid answer matching can miss semantically correct alternatives and that LLM-as-judge evaluation reduced measured performance variance across prompts. This motivates the comparison but does not by itself validate semantic judging as a gold standard.",
+              "The supplied clinical study abstract (2024) reports unstable repeatability across prompts and models, consistent with the possibility that genuine reliability problems remain beyond answer-string matching."
+            ],
+            "contradictory_evidence": [
+              "Semantic or judge-based scoring may be inconsistent or may overlook distinctions that matter to the task; lower measured variance alone does not establish greater accuracy.",
+              "The supplied 2026 Brittlebench abstract reports degradation under semantics-preserving input perturbations, suggesting that some prompt-related performance loss may persist beyond rigid scoring.",
+              "Exact matching is appropriate when the task explicitly requires a particular string or format, so any scoring difference may depend on the operational definition of success."
+            ],
+            "testable_prediction": "On a preregistered set of tasks stratified by whether equivalent answers are permitted, evaluate the same outputs from multiple prompt variants using exact match and a task-specific rubric. Establish rubric validity with at least two blinded human annotators and adjudication of disagreements, and report agreement. For tasks allowing equivalent answers, exact match will produce a higher rate of apparent prompt-induced failures than rubric-based correctness, and a larger discrepancy between the two measures than for constrained-output tasks. Report paired differences in failure rates and between-prompt variance, alongside rubric agreement; do not treat a scoring gap without rubric validation as evidence that exact match overstates unreliability.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Deployment-calibrated prompt distributions predict user-query reliability better than a selected prompt",
+            "description": "When prompt variants are sampled and weighted to match a defined deployment population, a model's performance distribution across those variants will predict its accuracy on held-out user queries better than performance on a single prompt selected during development. This advantage is conditional on the variant distribution matching deployment phrasing; it is not expected when that match fails.",
+            "reasoning": "A single selected prompt can conceal performance differences across phrasings, while a calibrated distribution can represent the range and frequency of prompts users actually submit. Distributional performance is therefore a plausible predictor of deployment accuracy, but synthetic variation alone does not establish representativeness. Selection leakage and mismatch between evaluation and deployment distributions could eliminate or reverse the advantage.",
+            "supporting_evidence": [
+              "The supplied PromptEval abstract (2024) describes estimating performance distributions across prompt variants and deriving quantiles, including median performance, under practical evaluation budgets. It supports the feasibility of distributional measurement, not its predictive superiority on deployment queries.",
+              "The supplied Brittlebench abstract (2026) reports that semantics-preserving perturbations affected model rankings in 63% of cases and could account for up to half of a model's performance variance in its evaluation setting. This supports measuring prompt-related variation but does not establish that synthetic variants represent user prompts.",
+              "The supplied clinical study abstract (2024) reports that prompt effects on consistency varied across models, underscoring the need to test predictive performance rather than assume a universal benefit."
+            ],
+            "contradictory_evidence": [
+              "A synthetic or poorly weighted prompt-variant set may not match deployment wording, and a single optimized prompt may perform better if deployment prompts are similarly standardized.",
+              "The cited evidence establishes prompt variability or methods for estimating it, but does not directly establish that distributional metrics predict naturally occurring user-query performance better than a selected-prompt score.",
+              "Accuracy alone does not cover every aspect of reliability, such as calibration or the severity of errors; conclusions should be limited to the prespecified outcomes."
+            ],
+            "testable_prediction": "Before evaluation, define a deployment population and collect a held-out sample of naturally phrased queries from it. On separate development data, select one optimized prompt and prespecify a prompt-variant generation and weighting procedure; prevent overlap between development tasks and held-out evaluation tasks. For each model, compare the optimized-prompt score with deployment-weighted median and lower-tail accuracy across variants as predictors of held-out query accuracy. The distributional metrics will have lower absolute prediction error across model-task pairs than the optimized-prompt score when the variant weights are calibrated to deployment frequencies; the advantage will shrink or disappear under deliberately mismatched weights. Report predictive errors with uncertainty, and treat consistency as a separate outcome rather than equating it with accuracy.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,877 @@
+{
+  "question_id": "Q9",
+  "research_goal": "How does context length affect LLM reasoning accuracy?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W7127906478",
+      "title": "Contextual Drag: How Errors in the Context Affect LLM Reasoning",
+      "abstract": "Central to many self-improvement pipelines for large language models (LLMs) is the assumption that models can improve by reflecting on past mistakes. We study a phenomenon termed contextual drag: the presence of failed attempts in the context biases subsequent generations toward structurally similar errors. Across evaluations of 11 proprietary and open-weight models on 8 reasoning tasks, contextual drag induces 10-20% performance drops, and iterative self-refinement in models with severe contextual drag can collapse into self-deterioration. Structural analysis using tree edit distance reveals that subsequent reasoning trajectories inherit structurally similar error patterns from the context. We demonstrate that neither external feedback nor successful self-verification suffices to eliminate this effect. While mitigation strategies such as fallback-behavior fine-tuning and context denoising yield partial improvements, they fail to fully restore baseline performance, positioning contextual drag as a persistent failure mode in current reasoning architectures.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2602.04288",
+      "cited_by_count": 9
+    },
+    {
+      "id": "https://openalex.org/W4415795958",
+      "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
+      "abstract": "In recent years, the input context sizes of large language models (LLMs) have increased dramatically. However, existing evaluation methods have not kept pace, failing to comprehensively assess the efficiency of models in handling long contexts. To bridge this gap, we introduce the BABILong benchmark, designed to test language models' ability to reason across facts distributed in extremely long documents. BABILong includes a diverse set of 20 reasoning tasks, including fact chaining, simple induction, deduction, counting, and handling lists/sets. These tasks are challenging on their own, and even more demanding when the required facts are scattered across long natural text. Our evaluations show that popular LLMs effectively utilize only 10-20\\% of the context and their performance declines sharply with increased reasoning complexity. Among alternatives to in-context reasoning, Retrieval-Augmented Generation methods achieve a modest 60\\% accuracy on single-fact question answering, independent of context length. Among context extension methods, the highest performance is demonstrated by recurrent memory transformers after fine-tuning, enabling the processing of lengths up to 50 million tokens. The BABILong benchmark is extendable to any length to support the evaluation of new upcoming models with increased capabilities, and we provide splits up to 10 million token lengths.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.52202/079017-3381",
+      "cited_by_count": 370
+    },
+    {
+      "id": "https://openalex.org/W4416525378",
+      "title": "Does Math Reasoning Improve General LLM Capabilities? Understanding Transferability of LLM Reasoning",
+      "abstract": "Math reasoning has become the poster child of progress in large language models (LLMs), with new models rapidly surpassing human-level performance on benchmarks like MATH and AIME. But as math leaderboards improve week by week, it is worth asking: do these gains reflect broader problem-solving ability or just narrow overfitting? To answer this question, we evaluate over 20 open-weight reasoning-tuned models across a broad suite of tasks, including math, scientific QA, agent planning, coding, and standard instruction-following. We surprisingly find that most models that succeed in math fail to transfer their gains to other domains. To rigorously study this phenomenon, we conduct controlled experiments on Qwen3-14B models using math-only data but different tuning methods. We find that reinforcement learning (RL)-tuned models generalize well across domains, while supervised fine-tuning (SFT)-tuned models often forget general capabilities. Latent-space representation and token-space distribution shift analyses reveal that SFT induces substantial representation and output drift, while RL preserves general-domain structure. Our results suggest a need to rethink standard post-training recipes, particularly the reliance on SFT-distilled data for advancing reasoning models.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2507.00432",
+      "cited_by_count": 132
+    },
+    {
+      "id": "https://openalex.org/W4392224187",
+      "title": "How Likely Do LLMs with CoT Mimic Human Reasoning?",
+      "abstract": "Chain-of-thought emerges as a promising technique for eliciting reasoning capabilities from Large Language Models (LLMs). However, it does not always improve task performance or accurately represent reasoning processes, leaving unresolved questions about its usage. In this paper, we diagnose the underlying mechanism by comparing the reasoning process of LLMs with humans, using causal analysis to understand the relationships between the problem instruction, reasoning, and the answer in LLMs. Our empirical study reveals that LLMs often deviate from the ideal causal chain, resulting in spurious correlations and potential consistency errors (inconsistent reasoning and answers). We also examine various factors influencing the causal structure, finding that in-context learning with examples strengthens it, while post-training techniques like supervised fine-tuning and reinforcement learning on human feedback weaken it. To our surprise, the causal structure cannot be strengthened by enlarging the model size only, urging research on new techniques. We hope that this preliminary study will shed light on understanding and improving the reasoning process in LLM.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2402.16048",
+      "cited_by_count": 78
+    },
+    {
+      "id": "https://openalex.org/W4412888970",
+      "title": "How Numerical Precision Affects Arithmetical Reasoning Capabilities of LLMs",
+      "abstract": "Despite the remarkable success of transformer-based large language models (LLMs) across various domains, understanding and enhancing their mathematical capabilities remains a significant challenge. In this paper, we conduct a rigorous theoretical analysis of LLMs\u2019 mathematical abilities, with a specific focus on their arithmetic performances. We identify numerical precision as a key factor that influences their effectiveness in arithmetical tasks. Our results show that Transformers operating with low numerical precision fail to address arithmetic tasks, such as iterated addition and integer multiplication, unless the model size grows super-polynomially with respect to the input length. In contrast, Transformers with standard numerical precision can efficiently handle these tasks with significantly smaller model sizes. We further support our theoretical findings through empirical experiments that explore the impact of varying numerical precision on arithmetic tasks, providing valuable insights for improving the mathematical reasoning capabilities of LLMs.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18653/v1/2025.findings-acl.3",
+      "cited_by_count": 40
+    }
+  ],
+  "records": [
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Separating inter-fact spacing from position effects in long-context reasoning",
+        "description": "On multi-hop reasoning tasks that require combining two or more facts, increasing the token distance between required facts will reduce answer accuracy when total context length, fact order, fact positions relative to the question, and distractor content are controlled. The prediction is limited to tasks requiring cross-fact integration; it does not assume a general clustering advantage across all reasoning tasks.",
+        "reasoning": "BABILong evaluates reasoning over facts distributed across long documents and reports limitations in effective context use, but it does not establish that clustering facts improves performance. The proposed spacing effect is therefore a testable prediction, not a reported result. To test it, construct matched prompt variants with identical facts, total token count, filler, and question. Vary only the distance between required facts by relocating fixed filler blocks; counterbalance fact order and absolute locations across variants so that spacing is not confounded with recency or position. Use a preregistered set of multi-hop tasks and report exact-answer accuracy, with confidence intervals, by spacing condition. Include single-fact questions as a task control and test spacing effects separately by model and context length rather than assuming they generalize.",
+        "supporting_evidence": [
+          "BABILong (2024; DOI: 10.52202/079017-3381) evaluates reasoning over facts distributed across long documents and reports limitations in effective context use.",
+          "The BABILong abstract reports that popular models effectively utilize only 10\u201320% of context; it does not report a controlled clustered-versus-dispersed comparison."
+        ],
+        "contradictory_evidence": [
+          "The supplied BABILong evidence does not establish that spacing itself reduces accuracy or that clustering improves it.",
+          "Models with retrieval or attention behaviors insensitive to fact distance may show little or no spacing effect.",
+          "Any observed effect may vary with task type, model, prompt format, and context length."
+        ],
+        "testable_prediction": "For each model and context-length condition, compare matched prompts with short versus long token distances between required facts. The primary outcome is exact-answer accuracy; the prediction is lower accuracy at greater inter-fact distance on multi-hop tasks, after counterbalancing absolute positions and fact order. Test the same manipulation on single-fact controls and estimate, rather than presume, any interaction with total context length.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "The hypothesis builds directly on BABILong findings about limits in using long contexts but specifies a novel, testable manipulation (spacing) not yet established, so grounding is strong but not complete. The design clearly defines controls and measurable outcomes, making it highly testable and feasible. The reasoning is well structured and logically follows from the evidence."
+      },
+      "overall": 4.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Failed-trace content, rather than added tokens alone, predicts contextual drag",
+        "description": "When failed reasoning traces are included in a prompt, replacing neutral filler with a greater proportion of those traces will reduce subsequent reasoning accuracy and increase similarity between the new reasoning errors and the prior traces. This prediction concerns error-bearing content, not a claim that adding arbitrary tokens or increasing total context length alone necessarily causes contextual drag.",
+        "reasoning": "The supplied study, \u201cContextual Drag: How Errors in the Context Affect LLM Reasoning\u201d (2026; DOI: 10.48550/arxiv.2602.04288), reports that failed attempts can bias subsequent generations toward structurally similar errors and reports performance drops across its evaluations. Its abstract does not establish a monotonic effect of trace count or total token length. A controlled test should cross total context length (short/long) with failed-trace dose (low/high), holding total tokens fixed within each length condition by substituting trace tokens for neutral filler. Use distinct, length-matched traces from a fixed library, rotate trace identities across conditions, and match trace placement and distance from the question where feasible. Include neutral-filler and successful-trace controls. Score answer accuracy separately from error inheritance: use exact-answer accuracy or a predefined task rubric for the former, and blinded tree-edit-distance comparisons between generated and supplied error trees for the latter, calibrated against unrelated generated errors.",
+        "supporting_evidence": [
+          "The supplied 2026 study abstract reports that failed attempts in context bias subsequent generations toward structurally similar errors across evaluations of 11 models and 8 reasoning tasks.",
+          "The same abstract reports 10\u201320% performance drops in its evaluations and describes structural analysis using tree edit distance; these are findings reported by the supplied study, not independently established effect sizes for the proposed dose manipulation."
+        ],
+        "contradictory_evidence": [
+          "The supplied study abstract does not establish that contextual drag increases monotonically with failed-trace count, trace-token proportion, or total context length.",
+          "Trace content, semantic priming, repetition, placement, and recency could affect outcomes independently of context length.",
+          "Accuracy may change without increased structural similarity to prior errors, or vice versa; the outcomes need separate analyses."
+        ],
+        "testable_prediction": "In a preregistered factorial experiment, measure answer accuracy and error-tree similarity separately across short and long total contexts and low and high failed-trace doses. At each fixed total length, the high-dose condition is predicted to have lower accuracy and greater similarity to the supplied error trees than the neutral-filler condition. Compare both outcomes with successful-trace controls and unrelated-error baselines. Treat any total-length-by-dose interaction as exploratory unless separately powered; do not infer a pure length effect from a trace-dose effect.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 5,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "The hypothesis is clearly supported by the Contextual Drag study's results about failed-trace content impacting errors. The proposed factorial design is detailed and carefully controls variables, making it highly testable and feasible. Reasoning aligns precisely with reported findings."
+      },
+      "overall": 5
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Distractor-driven context dilution disproportionately harms multi-hop reasoning",
+        "description": "At a fixed model and task, increasing the amount of irrelevant text in the context will reduce reasoning accuracy more for questions requiring multiple linked facts than for questions answerable from one fact, even when the relevant evidence remains present.",
+        "reasoning": "Long-context reasoning requires locating and combining evidence, so additional irrelevant material may compete with task-relevant information. BABILong reports sharp performance declines as context length and reasoning complexity increase, while its reported RAG result for single-fact questions is comparatively insensitive to context length. This motivates a testable interaction between context length and the number of reasoning steps, rather than a uniform length penalty.",
+        "supporting_evidence": [
+          "BABILong reports that models effectively use only 10\u201320% of the context and that performance declines sharply with increased reasoning complexity.",
+          "BABILong reports modest single-fact RAG accuracy that is independent of context length, suggesting that context-length effects may depend on the reasoning setup and task."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not establish that irrelevant tokens, rather than evidence placement, task difficulty, or model-specific context limits, cause the observed decline.",
+          "The reported context-length-independent single-fact RAG result cautions against assuming that longer contexts always reduce accuracy."
+        ],
+        "testable_prediction": "For the same model, construct matched-length contexts with relevant facts held constant and distractor text varied, and evaluate single-fact and multi-hop questions. Accuracy will decrease more steeply with added distractors on multi-hop questions; the interaction will remain when evidence position and question difficulty are controlled.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 4,
+        "explanation": "The hypothesis draws on BABILong findings of performance drop with context length and complexity, which partly supports the claim about distractors affecting multi-hop more. Testability and feasibility are well addressed with controlled designs. Reasoning is reasonable but slightly less direct since the literature does not isolate distractor effects fully."
+      },
+      "overall": 4.5
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Irrelevant context length can reduce reasoning accuracy even when evidence placement is controlled",
+        "description": "Within a model\u2019s supported context window, increasing the amount of semantically irrelevant text while keeping the question and all required evidence unchanged will reduce accuracy over at least part of the tested length range. The effect may vary with evidence position and task type; a monotonic decline across all lengths is not assumed.",
+        "reasoning": "Comparisons across naturally short and long documents mix token count with evidence placement, dispersion, and task difficulty. Adding controlled distractor blocks to otherwise identical items better isolates the effect of context length. The supplied BABILong abstract motivates testing long-context reasoning, but does not show that irrelevant tokens alone cause a decline. Evidence position and truncation therefore need to be controlled rather than treated as consequences of length.",
+        "supporting_evidence": [
+          "The supplied BABILong abstract reports that evaluated models effectively use only 10\u201320% of context and that performance declines sharply with increased reasoning complexity.",
+          "BABILong tests reasoning with relevant facts distributed in long documents, motivating controlled investigation of context length and evidence placement."
+        ],
+        "contradictory_evidence": [
+          "The supplied BABILong abstract does not isolate irrelevant-token volume from evidence position, evidence dispersion, or task composition.",
+          "The supplied literature does not establish that irrelevant padding causes a monotonic accuracy decline."
+        ],
+        "testable_prediction": "For the same items, create several context lengths by adding semantically unrelated, token-count-matched distractor blocks. Keep the question and required facts identical, balance their absolute and relative positions across length conditions, and verify that no prompt is truncated. Test single- and multi-fact items separately or include task type as a prespecified factor. Hold model, prompt template, and decoding settings constant; evaluate repeated runs and report item-level uncertainty. The hypothesis predicts lower accuracy at one or more longer lengths, while allowing plateaus or position-dependent effects.",
+        "elo_rating": 1200.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "This hypothesis focuses on irrelevant text effects beyond evidence placement, motivated by BABILong but acknowledging gaps. The methods and prediction are clear and feasible. Reasoning is clear that prior work motivates but doesn't confirm this effect."
+      },
+      "overall": 4.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Failed-attempt text produces a content-specific accuracy cost as context is lengthened",
+        "description": "For a fixed follow-up reasoning problem, lengthening the preceding context with failed-attempt text will reduce answer accuracy more than lengthening it with neutral text matched for token count, placement, and format. This difference may be larger when the follow-up problem has a structurally similar reasoning pattern; that interaction is a secondary prediction, not assumed to occur universally.",
+        "reasoning": "This separates a content-specific contextual-drag effect from a generic cost of adding tokens. Comparing failed-attempt and neutral contexts at the same lengths, and varying the number of added blocks, can test whether longer context is harmful because of its content rather than length alone. The supplied contextual-drag abstract motivates this comparison, but does not establish a dose-response relationship or that its reported effect generalizes to every model and task.",
+        "supporting_evidence": [
+          "The supplied contextual-drag abstract reports 10\u201320% performance drops when failed attempts are present in context across the evaluated models and reasoning tasks.",
+          "The abstract reports that later reasoning trajectories can inherit structurally similar error patterns from prior attempts."
+        ],
+        "contradictory_evidence": [
+          "The supplied abstract does not establish that failed-attempt text has a greater effect than neutral text matched for length, placement, and format.",
+          "The abstract does not establish that adding more failed-attempt text progressively increases the penalty or that the penalty is larger for experimentally matched similar problems."
+        ],
+        "testable_prediction": "Use fixed follow-up items and compare multiple context lengths containing either failed-attempt blocks or neutral blocks matched for token count, placement, and formatting. Include a no-added-block baseline, keep the current problem and required evidence unchanged, prevent truncation, and hold model and decoding settings constant. Prespecify how structural similarity between the prior attempt and follow-up problem will be classified. Measure accuracy across items and repeated runs, testing context type, length, and their interaction; test similarity as a secondary interaction. The hypothesis predicts a larger accuracy loss with increasing length in the failed-attempt condition than in the token-matched neutral condition, potentially strongest for structurally similar follow-ups.",
+        "elo_rating": 1200.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 5,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "The hypothesis is well grounded in reported 10\u201320% accuracy drops and error pattern inheritance from failed attempts, and it explicitly distinguishes content-specific effects from token count alone. The design is precise and practical. Reasoning is strong and directly follows from the evidence."
+      },
+      "overall": 5
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Failed reasoning traces create an additional length-dependent accuracy penalty",
+        "description": "When added context consists of prior incorrect reasoning attempts, increasing the number or length of those attempts will reduce subsequent reasoning accuracy more than adding an equal number of neutral tokens, particularly in iterative self-refinement settings.",
+        "reasoning": "Contextual Drag reports that failed attempts bias later generations toward structurally similar errors and can produce self-deterioration during iterative refinement. Thus, context length may affect accuracy not only through evidence dilution but also through the semantic content of accumulated context. A matched-token comparison can distinguish this mechanism from a generic long-context penalty.",
+        "supporting_evidence": [
+          "Contextual Drag reports 10\u201320% performance drops associated with failed attempts in context across evaluated models and reasoning tasks.",
+          "Contextual Drag reports that later reasoning trajectories inherit structurally similar error patterns and that self-refinement can collapse into self-deterioration in models with severe contextual drag."
+        ],
+        "contradictory_evidence": [
+          "Contextual Drag reports only partial mitigation from context denoising, so removing failed traces may not fully eliminate the effect.",
+          "The retrieved abstract does not establish how the effect scales with the number of failed attempts or with total token length independently of their content."
+        ],
+        "testable_prediction": "Give models the same reasoning problems with contexts matched for total token count and relevant evidence, varying only whether the extra tokens are neutral text or prior incorrect solution attempts. Subsequent accuracy will be lower with failed attempts, and will decline further as their number increases; the penalty will be smaller when those attempts are removed or replaced with neutral text.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 5,
+        "testability": 4,
+        "feasibility": 5,
+        "reasoning": 5,
+        "explanation": "The hypothesis aligns well with Contextual Drag findings on structural error inheritance and performance drops with failed attempts, but scaling with number/length is not established, slightly lowering testability. The design is otherwise feasible and reasoning is clear and sound."
+      },
+      "overall": 4.75
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1687,
+    "output_tokens": 1096,
+    "elapsed_seconds": 9.22
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 14296,
+    "output_tokens": 8619,
+    "elapsed_seconds": 79.34
+  },
+  "iterative_usage": {
+    "calls": 6,
+    "input_tokens": 14321,
+    "output_tokens": 7141,
+    "elapsed_seconds": 58.88
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4091,
+    "output_tokens": 521,
+    "elapsed_seconds": 7.47
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H3",
+          "title": "Longer contexts containing failed reasoning traces amplify contextual drag",
+          "description": "Increasing the amount of prior failed reasoning in a prompt will reduce subsequent reasoning accuracy and increase the likelihood that the model repeats structurally similar errors.",
+          "reasoning": "The retrieved contextual-drag study reports that failed attempts can bias later generations toward structurally similar errors, with reported performance drops of 10\u201320% across its evaluations. If longer contexts contain more failed attempts, they may strengthen this effect. This claim concerns error-bearing context, rather than context length alone.",
+          "supporting_evidence": [
+            "The 2026 study \"Contextual Drag: How Errors in the Context Affect LLM Reasoning\" reports structurally similar errors after failed attempts and 10\u201320% performance drops.",
+            "The study reports that iterative self-refinement can deteriorate for models with severe contextual drag."
+          ],
+          "contradictory_evidence": [
+            "The retrieved abstract does not establish that the effect grows monotonically with the number of tokens or failed attempts.",
+            "Contextual drag may depend on the content and structure of prior attempts rather than their length."
+          ],
+          "testable_prediction": "Compare prompts containing a fixed task and increasing numbers of failed solution traces against equal-length prompts containing neutral text. Accuracy and structural similarity to the prior errors should worsen as failed-trace content increases, beyond any effect of token count alone.",
+          "elo_rating": 1031.2976013366472,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Distribution of relevant facts moderates the effect of context length",
+          "description": "For a fixed set of relevant facts and a fixed total context length, reasoning accuracy will be higher when facts needed for a solution are locally clustered than when they are widely dispersed through the context.",
+          "reasoning": "Long-context reasoning may depend not only on the number of tokens but also on how far apart the necessary facts are. BABILong specifically evaluates reasoning over facts scattered across long documents and reports limitations in effective context use. The prediction that clustering helps is a testable mechanism, not a result established by the retrieved literature.",
+          "supporting_evidence": [
+            "BABILong is designed around facts distributed across long documents and reports that popular models effectively use only 10\u201320% of the context."
+          ],
+          "contradictory_evidence": [
+            "The retrieved BABILong abstract does not report a controlled comparison between clustered and dispersed versions of the same evidence.",
+            "A model with effective retrieval or memory mechanisms might perform similarly regardless of fact spacing."
+          ],
+          "testable_prediction": "Create matched prompts with the same relevant facts, distractors, and total token count, varying only the spacing between facts required for the answer. Accuracy should be lower when those facts are dispersed, especially as total context length increases.",
+          "elo_rating": 999.9660918698308,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Irrelevant context reduces reasoning accuracy through information dilution",
+          "description": "When the task-relevant evidence is held constant, increasing context length by adding irrelevant material will reduce LLM reasoning accuracy, with a larger reduction on multi-step tasks than on single-step tasks.",
+          "reasoning": "A longer prompt can require the model to identify useful information among more competing material. BABILong reports that models effectively use only 10\u201320% of context and that performance declines as reasoning complexity increases. This is consistent with, but does not establish, a distractor-dilution mechanism.",
+          "supporting_evidence": [
+            "BABILong reports sharply declining performance with increased reasoning complexity and estimates that popular models effectively utilize only 10\u201320% of context."
+          ],
+          "contradictory_evidence": [
+            "BABILong does not isolate irrelevant-token load from other factors such as fact distribution and reasoning complexity.",
+            "Longer contexts could improve accuracy when the added material supplies useful evidence or examples."
+          ],
+          "testable_prediction": "Give models identical questions and identical relevant facts, then increase context length only with irrelevant passages. Accuracy should decline with distractor length, and the decline should be larger for multi-hop than single-hop questions.",
+          "elo_rating": 968.736306793522,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H3",
+        "H2"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The prediction isolates irrelevant material while holding relevant evidence constant, making the proposed effect experimentally tractable.",
+            "The reasoning appropriately notes that the cited benchmark is consistent with distractor dilution but does not establish that mechanism.",
+            "The comparison between single-step and multi-step tasks yields a specific, measurable interaction prediction."
+          ],
+          "weaknesses": [
+            "The effect may depend on distractor content, placement, similarity to the task, and model context-handling strategy; a single average effect may obscure this variation.",
+            "Accuracy loss would not by itself demonstrate information dilution: position effects, attention limits, prompt-format changes, or interference could also explain it.",
+            "The cited estimate that models use only 10\u201320% of context is underspecified here and should not be treated as a general measure of context utilization."
+          ],
+          "plausibility_score": 7.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The proposed experiment needs controls for distractor placement and content, as well as prompt length and truncation, or those factors could drive the result.",
+            "A larger decline on multi-step tasks is plausible but not entailed by the stated mechanism; task difficulty and baseline accuracy could produce or mask the interaction.",
+            "The supporting benchmark evidence does not isolate irrelevant-token load, as the hypothesis itself acknowledges."
+          ],
+          "recommendation": "Plausible and readily testable, but the benchmark evidence supports only a broad motivation, not the specific causal mechanism or the predicted multi-step interaction."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The hypothesis makes a clear comparison while specifying that relevant facts and total context length remain fixed.",
+            "The spacing manipulation can be tested using matched prompt variants and objective accuracy measures.",
+            "The reasoning explicitly distinguishes a proposed mechanism from a result established by the cited benchmark."
+          ],
+          "weaknesses": [
+            "Clustering can change fact order, distance from the question, local coherence, and exposure to intervening distractors; the description does not specify how these will be controlled.",
+            "The claim may depend strongly on whether the model can retrieve separated facts, and on context length, task type, and prompt format.",
+            "The supplied evidence establishes neither a clustering advantage nor a general inability to use dispersed facts."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 4.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "A controlled test must separate spacing from position and recency effects; otherwise, a clustering advantage would not specifically support the proposed distribution mechanism.",
+            "The prediction that the effect is especially pronounced as total context grows is an additional interaction claim without direct support in the reasoning.",
+            "Models with retrieval or attention behaviors that are insensitive to distance could show no effect, limiting generalization."
+          ],
+          "recommendation": "A testable and plausible hypothesis, but the evidence is indirect and the key manipulation risks confounding spacing with position, recency, and local coherence."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The hypothesis distinguishes error-bearing prior attempts from context length alone and proposes an equal-length neutral-text comparison.",
+            "It identifies both task accuracy and similarity to prior errors as observable outcomes.",
+            "The reasoning acknowledges that the cited study does not establish a monotonic dose-response with trace count or token length."
+          ],
+          "weaknesses": [
+            "The cited 2026 study and its reported 10\u201320% performance drops are not verifiable from the information provided; the numerical claim should not be treated as established evidence without a traceable source and methods.",
+            "More failed traces can alter recency, repetition, semantic priming, and the amount of misleading content, so a worsening result would not establish that longer context itself amplifies contextual drag.",
+            "The description does not define how structural similarity between errors would be measured or how similarity to the prior trace would be distinguished from generic error patterns."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 5.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The central supporting study and effect-size claim are insufficiently documented and potentially unverifiable.",
+            "The proposed comparison does not isolate number of failed attempts from their content, repetition, recency, and token-level properties.",
+            "The hypothesis predicts both reduced accuracy and structurally similar errors, but these outcomes may dissociate and require separately specified analyses."
+          ],
+          "recommendation": "The mechanism is plausible enough to test, but the evidential basis is weak as presented, and the experiment needs tighter controls before a result could support the claimed amplification effect."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.48,
+          "explanation": "Both examine how context composition affects reasoning accuracy while controlling the underlying relevant information. H1 focuses on adding irrelevant material and information dilution; H2 focuses on the spatial distribution of relevant facts, so their mechanisms differ."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.57,
+          "explanation": "Both predict that adding material to a prompt can impair subsequent reasoning. H1 attributes the effect to irrelevant-context dilution, whereas H3 specifically tests failed reasoning traces and predicts repetition of similar errors."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.24,
+          "explanation": "Both concern context structure and its effect on reasoning, but H2 tests whether relevant facts are clustered or dispersed, while H3 tests the impact of adding prior failed reasoning and the resulting error repetition."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Separating inter-fact spacing from position effects in long-context reasoning",
+          "description": "On multi-hop reasoning tasks that require combining two or more facts, increasing the token distance between required facts will reduce answer accuracy when total context length, fact order, fact positions relative to the question, and distractor content are controlled. The prediction is limited to tasks requiring cross-fact integration; it does not assume a general clustering advantage across all reasoning tasks.",
+          "reasoning": "BABILong evaluates reasoning over facts distributed across long documents and reports limitations in effective context use, but it does not establish that clustering facts improves performance. The proposed spacing effect is therefore a testable prediction, not a reported result. To test it, construct matched prompt variants with identical facts, total token count, filler, and question. Vary only the distance between required facts by relocating fixed filler blocks; counterbalance fact order and absolute locations across variants so that spacing is not confounded with recency or position. Use a preregistered set of multi-hop tasks and report exact-answer accuracy, with confidence intervals, by spacing condition. Include single-fact questions as a task control and test spacing effects separately by model and context length rather than assuming they generalize.",
+          "supporting_evidence": [
+            "BABILong (2024; DOI: 10.52202/079017-3381) evaluates reasoning over facts distributed across long documents and reports limitations in effective context use.",
+            "The BABILong abstract reports that popular models effectively utilize only 10\u201320% of context; it does not report a controlled clustered-versus-dispersed comparison."
+          ],
+          "contradictory_evidence": [
+            "The supplied BABILong evidence does not establish that spacing itself reduces accuracy or that clustering improves it.",
+            "Models with retrieval or attention behaviors insensitive to fact distance may show little or no spacing effect.",
+            "Any observed effect may vary with task type, model, prompt format, and context length."
+          ],
+          "testable_prediction": "For each model and context-length condition, compare matched prompts with short versus long token distances between required facts. The primary outcome is exact-answer accuracy; the prediction is lower accuracy at greater inter-fact distance on multi-hop tasks, after counterbalancing absolute positions and fact order. Test the same manipulation on single-fact controls and estimate, rather than presume, any interaction with total context length.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Failed-trace content, rather than added tokens alone, predicts contextual drag",
+          "description": "When failed reasoning traces are included in a prompt, replacing neutral filler with a greater proportion of those traces will reduce subsequent reasoning accuracy and increase similarity between the new reasoning errors and the prior traces. This prediction concerns error-bearing content, not a claim that adding arbitrary tokens or increasing total context length alone necessarily causes contextual drag.",
+          "reasoning": "The supplied study, \u201cContextual Drag: How Errors in the Context Affect LLM Reasoning\u201d (2026; DOI: 10.48550/arxiv.2602.04288), reports that failed attempts can bias subsequent generations toward structurally similar errors and reports performance drops across its evaluations. Its abstract does not establish a monotonic effect of trace count or total token length. A controlled test should cross total context length (short/long) with failed-trace dose (low/high), holding total tokens fixed within each length condition by substituting trace tokens for neutral filler. Use distinct, length-matched traces from a fixed library, rotate trace identities across conditions, and match trace placement and distance from the question where feasible. Include neutral-filler and successful-trace controls. Score answer accuracy separately from error inheritance: use exact-answer accuracy or a predefined task rubric for the former, and blinded tree-edit-distance comparisons between generated and supplied error trees for the latter, calibrated against unrelated generated errors.",
+          "supporting_evidence": [
+            "The supplied 2026 study abstract reports that failed attempts in context bias subsequent generations toward structurally similar errors across evaluations of 11 models and 8 reasoning tasks.",
+            "The same abstract reports 10\u201320% performance drops in its evaluations and describes structural analysis using tree edit distance; these are findings reported by the supplied study, not independently established effect sizes for the proposed dose manipulation."
+          ],
+          "contradictory_evidence": [
+            "The supplied study abstract does not establish that contextual drag increases monotonically with failed-trace count, trace-token proportion, or total context length.",
+            "Trace content, semantic priming, repetition, placement, and recency could affect outcomes independently of context length.",
+            "Accuracy may change without increased structural similarity to prior errors, or vice versa; the outcomes need separate analyses."
+          ],
+          "testable_prediction": "In a preregistered factorial experiment, measure answer accuracy and error-tree similarity separately across short and long total contexts and low and high failed-trace doses. At each fixed total length, the high-dose condition is predicted to have lower accuracy and greater similarity to the supplied error trees than the neutral-filler condition. Compare both outcomes with successful-trace controls and unrelated-error baselines. Treat any total-length-by-dose interaction as exploratory unless separately powered; do not infer a pure length effect from a trace-dose effect.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How does context length affect LLM reasoning accuracy?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Failed-trace content, rather than added tokens alone, predicts contextual drag",
+        "description": "When failed reasoning traces are included in a prompt, replacing neutral filler with a greater proportion of those traces will reduce subsequent reasoning accuracy and increase similarity between the new reasoning errors and the prior traces. This prediction concerns error-bearing content, not a claim that adding arbitrary tokens or increasing total context length alone necessarily causes contextual drag.",
+        "reasoning": "The supplied study, \u201cContextual Drag: How Errors in the Context Affect LLM Reasoning\u201d (2026; DOI: 10.48550/arxiv.2602.04288), reports that failed attempts can bias subsequent generations toward structurally similar errors and reports performance drops across its evaluations. Its abstract does not establish a monotonic effect of trace count or total token length. A controlled test should cross total context length (short/long) with failed-trace dose (low/high), holding total tokens fixed within each length condition by substituting trace tokens for neutral filler. Use distinct, length-matched traces from a fixed library, rotate trace identities across conditions, and match trace placement and distance from the question where feasible. Include neutral-filler and successful-trace controls. Score answer accuracy separately from error inheritance: use exact-answer accuracy or a predefined task rubric for the former, and blinded tree-edit-distance comparisons between generated and supplied error trees for the latter, calibrated against unrelated generated errors.",
+        "supporting_evidence": [
+          "The supplied 2026 study abstract reports that failed attempts in context bias subsequent generations toward structurally similar errors across evaluations of 11 models and 8 reasoning tasks.",
+          "The same abstract reports 10\u201320% performance drops in its evaluations and describes structural analysis using tree edit distance; these are findings reported by the supplied study, not independently established effect sizes for the proposed dose manipulation."
+        ],
+        "contradictory_evidence": [
+          "The supplied study abstract does not establish that contextual drag increases monotonically with failed-trace count, trace-token proportion, or total context length.",
+          "Trace content, semantic priming, repetition, placement, and recency could affect outcomes independently of context length.",
+          "Accuracy may change without increased structural similarity to prior errors, or vice versa; the outcomes need separate analyses."
+        ],
+        "testable_prediction": "In a preregistered factorial experiment, measure answer accuracy and error-tree similarity separately across short and long total contexts and low and high failed-trace doses. At each fixed total length, the high-dose condition is predicted to have lower accuracy and greater similarity to the supplied error trees than the neutral-filler condition. Compare both outcomes with successful-trace controls and unrelated-error baselines. Treat any total-length-by-dose interaction as exploratory unless separately powered; do not infer a pure length effect from a trace-dose effect.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Separating inter-fact spacing from position effects in long-context reasoning",
+        "description": "On multi-hop reasoning tasks that require combining two or more facts, increasing the token distance between required facts will reduce answer accuracy when total context length, fact order, fact positions relative to the question, and distractor content are controlled. The prediction is limited to tasks requiring cross-fact integration; it does not assume a general clustering advantage across all reasoning tasks.",
+        "reasoning": "BABILong evaluates reasoning over facts distributed across long documents and reports limitations in effective context use, but it does not establish that clustering facts improves performance. The proposed spacing effect is therefore a testable prediction, not a reported result. To test it, construct matched prompt variants with identical facts, total token count, filler, and question. Vary only the distance between required facts by relocating fixed filler blocks; counterbalance fact order and absolute locations across variants so that spacing is not confounded with recency or position. Use a preregistered set of multi-hop tasks and report exact-answer accuracy, with confidence intervals, by spacing condition. Include single-fact questions as a task control and test spacing effects separately by model and context length rather than assuming they generalize.",
+        "supporting_evidence": [
+          "BABILong (2024; DOI: 10.52202/079017-3381) evaluates reasoning over facts distributed across long documents and reports limitations in effective context use.",
+          "The BABILong abstract reports that popular models effectively utilize only 10\u201320% of context; it does not report a controlled clustered-versus-dispersed comparison."
+        ],
+        "contradictory_evidence": [
+          "The supplied BABILong evidence does not establish that spacing itself reduces accuracy or that clustering improves it.",
+          "Models with retrieval or attention behaviors insensitive to fact distance may show little or no spacing effect.",
+          "Any observed effect may vary with task type, model, prompt format, and context length."
+        ],
+        "testable_prediction": "For each model and context-length condition, compare matched prompts with short versus long token distances between required facts. The primary outcome is exact-answer accuracy; the prediction is lower accuracy at greater inter-fact distance on multi-hop tasks, after counterbalancing absolute positions and fact order. Test the same manipulation on single-fact controls and estimate, rather than presume, any interaction with total context length.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The prediction isolates irrelevant material while holding relevant evidence constant, making the proposed effect experimentally tractable.",
+          "The reasoning appropriately notes that the cited benchmark is consistent with distractor dilution but does not establish that mechanism.",
+          "The comparison between single-step and multi-step tasks yields a specific, measurable interaction prediction."
+        ],
+        "weaknesses": [
+          "The effect may depend on distractor content, placement, similarity to the task, and model context-handling strategy; a single average effect may obscure this variation.",
+          "Accuracy loss would not by itself demonstrate information dilution: position effects, attention limits, prompt-format changes, or interference could also explain it.",
+          "The cited estimate that models use only 10\u201320% of context is underspecified here and should not be treated as a general measure of context utilization."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The proposed experiment needs controls for distractor placement and content, as well as prompt length and truncation, or those factors could drive the result.",
+          "A larger decline on multi-step tasks is plausible but not entailed by the stated mechanism; task difficulty and baseline accuracy could produce or mask the interaction.",
+          "The supporting benchmark evidence does not isolate irrelevant-token load, as the hypothesis itself acknowledges."
+        ],
+        "recommendation": "Plausible and readily testable, but the benchmark evidence supports only a broad motivation, not the specific causal mechanism or the predicted multi-step interaction."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The hypothesis makes a clear comparison while specifying that relevant facts and total context length remain fixed.",
+          "The spacing manipulation can be tested using matched prompt variants and objective accuracy measures.",
+          "The reasoning explicitly distinguishes a proposed mechanism from a result established by the cited benchmark."
+        ],
+        "weaknesses": [
+          "Clustering can change fact order, distance from the question, local coherence, and exposure to intervening distractors; the description does not specify how these will be controlled.",
+          "The claim may depend strongly on whether the model can retrieve separated facts, and on context length, task type, and prompt format.",
+          "The supplied evidence establishes neither a clustering advantage nor a general inability to use dispersed facts."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A controlled test must separate spacing from position and recency effects; otherwise, a clustering advantage would not specifically support the proposed distribution mechanism.",
+          "The prediction that the effect is especially pronounced as total context grows is an additional interaction claim without direct support in the reasoning.",
+          "Models with retrieval or attention behaviors that are insensitive to distance could show no effect, limiting generalization."
+        ],
+        "recommendation": "A testable and plausible hypothesis, but the evidence is indirect and the key manipulation risks confounding spacing with position, recency, and local coherence."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The hypothesis distinguishes error-bearing prior attempts from context length alone and proposes an equal-length neutral-text comparison.",
+          "It identifies both task accuracy and similarity to prior errors as observable outcomes.",
+          "The reasoning acknowledges that the cited study does not establish a monotonic dose-response with trace count or token length."
+        ],
+        "weaknesses": [
+          "The cited 2026 study and its reported 10\u201320% performance drops are not verifiable from the information provided; the numerical claim should not be treated as established evidence without a traceable source and methods.",
+          "More failed traces can alter recency, repetition, semantic priming, and the amount of misleading content, so a worsening result would not establish that longer context itself amplifies contextual drag.",
+          "The description does not define how structural similarity between errors would be measured or how similarity to the prior trace would be distinguished from generic error patterns."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 5.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The central supporting study and effect-size claim are insufficiently documented and potentially unverifiable.",
+          "The proposed comparison does not isolate number of failed attempts from their content, repetition, recency, and token-level properties.",
+          "The hypothesis predicts both reduced accuracy and structurally similar errors, but these outcomes may dissociate and require separately specified analyses."
+        ],
+        "recommendation": "The mechanism is plausible enough to test, but the evidential basis is weak as presented, and the experiment needs tighter controls before a result could support the claimed amplification effect."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "Clearly limits the claim to multi-fact integration rather than asserting a general long-context or clustering effect.",
+          "The proposed matched-prompt design and single-fact controls directly address several important confounds, including recency, absolute position, and task type.",
+          "Accuracy is an appropriate primary outcome, and the plan to estimate effects separately by model and context length avoids assuming broad generalization."
+        ],
+        "weaknesses": [
+          "The supporting BABILong evidence establishes a long-context challenge, not an inter-fact spacing effect; it offers little direct evidence for the predicted direction.",
+          "Relocating filler can change local context, interference, or attention patterns even if total length and fact positions are counterbalanced, so a measured effect may not isolate spacing alone.",
+          "The hypothesis does not specify a minimum effect size or how task items will be selected to ensure that both facts are genuinely necessary."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The central causal claim is not supported by the cited benchmark result and could plausibly be absent or task-dependent.",
+          "The manipulation may introduce content-placement and interference effects that are difficult to distinguish from distance itself.",
+          "The claimed controls require careful stimulus construction; matching absolute positions, fact order, total length, and question-relative positions across spacing conditions may constrain the available manipulations."
+        ],
+        "recommendation": "Worth testing as a controlled empirical question, but treat the expected direction as uncertain and interpret any observed effect cautiously because the cited evidence does not establish a spacing mechanism."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "Distinguishes failed-trace content from arbitrary context length and proposes holding total token count fixed within length conditions.",
+          "Separates answer accuracy from error inheritance rather than treating them as interchangeable outcomes.",
+          "Includes neutral-filler, successful-trace, and unrelated-error comparisons, which could help identify whether effects are specific to failed traces."
+        ],
+        "weaknesses": [
+          "The cited study and its reported effect sizes are not independently verified by the information provided; the specific DOI/year and numerical claims should be checked before being treated as evidence.",
+          "A high proportion of failed-trace tokens changes semantic content, repetition, and potentially task-relevant cues, so lower accuracy would not uniquely demonstrate contextual drag.",
+          "Tree-edit similarity may be sensitive to how errors are represented and may not capture meaningful inheritance; unrelated-error calibration alone may not resolve this measurement problem.",
+          "The hypothesis combines two predicted outcomes that need not co-occur, and it does not state what pattern would count as evidence for a dose response."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The key evidence is a supplied study abstract rather than independently substantiated evidence, and its reported performance drops do not validate the proposed trace-dose manipulation.",
+          "Trace identity, trace quality, semantic overlap, repetition, and placement may explain changes attributed to failed-trace proportion.",
+          "The proposed similarity metric risks measuring superficial structural resemblance rather than causal reuse of a prior error."
+        ],
+        "recommendation": "Testable, but the evidential basis and operational definition of error inheritance require scrutiny; results should not be interpreted as a pure dose effect without ruling out trace-content and measurement artifacts."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W7127906478",
+        "title": "Contextual Drag: How Errors in the Context Affect LLM Reasoning",
+        "abstract": "Central to many self-improvement pipelines for large language models (LLMs) is the assumption that models can improve by reflecting on past mistakes. We study a phenomenon termed contextual drag: the presence of failed attempts in the context biases subsequent generations toward structurally similar errors. Across evaluations of 11 proprietary and open-weight models on 8 reasoning tasks, contextual drag induces 10-20% performance drops, and iterative self-refinement in models with severe contextual drag can collapse into self-deterioration. Structural analysis using tree edit distance reveals that subsequent reasoning trajectories inherit structurally similar error patterns from the context. We demonstrate that neither external feedback nor successful self-verification suffices to eliminate this effect. While mitigation strategies such as fallback-behavior fine-tuning and context denoising yield partial improvements, they fail to fully restore baseline performance, positioning contextual drag as a persistent failure mode in current reasoning architectures.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2602.04288",
+        "cited_by_count": 9
+      },
+      {
+        "id": "https://openalex.org/W4415795958",
+        "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
+        "abstract": "In recent years, the input context sizes of large language models (LLMs) have increased dramatically. However, existing evaluation methods have not kept pace, failing to comprehensively assess the efficiency of models in handling long contexts. To bridge this gap, we introduce the BABILong benchmark, designed to test language models' ability to reason across facts distributed in extremely long documents. BABILong includes a diverse set of 20 reasoning tasks, including fact chaining, simple induction, deduction, counting, and handling lists/sets. These tasks are challenging on their own, and even more demanding when the required facts are scattered across long natural text. Our evaluations show that popular LLMs effectively utilize only 10-20\\% of the context and their performance declines sharply with increased reasoning complexity. Among alternatives to in-context reasoning, Retrieval-Augmented Generation methods achieve a modest 60\\% accuracy on single-fact question answering, independent of context length. Among context extension methods, the highest performance is demonstrated by recurrent memory transformers after fine-tuning, enabling the processing of lengths up to 50 million tokens. The BABILong benchmark is extendable to any length to support the evaluation of new upcoming models with increased capabilities, and we provide splits up to 10 million token lengths.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.52202/079017-3381",
+        "cited_by_count": 370
+      },
+      {
+        "id": "https://openalex.org/W4416525378",
+        "title": "Does Math Reasoning Improve General LLM Capabilities? Understanding Transferability of LLM Reasoning",
+        "abstract": "Math reasoning has become the poster child of progress in large language models (LLMs), with new models rapidly surpassing human-level performance on benchmarks like MATH and AIME. But as math leaderboards improve week by week, it is worth asking: do these gains reflect broader problem-solving ability or just narrow overfitting? To answer this question, we evaluate over 20 open-weight reasoning-tuned models across a broad suite of tasks, including math, scientific QA, agent planning, coding, and standard instruction-following. We surprisingly find that most models that succeed in math fail to transfer their gains to other domains. To rigorously study this phenomenon, we conduct controlled experiments on Qwen3-14B models using math-only data but different tuning methods. We find that reinforcement learning (RL)-tuned models generalize well across domains, while supervised fine-tuning (SFT)-tuned models often forget general capabilities. Latent-space representation and token-space distribution shift analyses reveal that SFT induces substantial representation and output drift, while RL preserves general-domain structure. Our results suggest a need to rethink standard post-training recipes, particularly the reliance on SFT-distilled data for advancing reasoning models.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2507.00432",
+        "cited_by_count": 132
+      },
+      {
+        "id": "https://openalex.org/W4392224187",
+        "title": "How Likely Do LLMs with CoT Mimic Human Reasoning?",
+        "abstract": "Chain-of-thought emerges as a promising technique for eliciting reasoning capabilities from Large Language Models (LLMs). However, it does not always improve task performance or accurately represent reasoning processes, leaving unresolved questions about its usage. In this paper, we diagnose the underlying mechanism by comparing the reasoning process of LLMs with humans, using causal analysis to understand the relationships between the problem instruction, reasoning, and the answer in LLMs. Our empirical study reveals that LLMs often deviate from the ideal causal chain, resulting in spurious correlations and potential consistency errors (inconsistent reasoning and answers). We also examine various factors influencing the causal structure, finding that in-context learning with examples strengthens it, while post-training techniques like supervised fine-tuning and reinforcement learning on human feedback weaken it. To our surprise, the causal structure cannot be strengthened by enlarging the model size only, urging research on new techniques. We hope that this preliminary study will shed light on understanding and improving the reasoning process in LLM.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2402.16048",
+        "cited_by_count": 78
+      },
+      {
+        "id": "https://openalex.org/W4412888970",
+        "title": "How Numerical Precision Affects Arithmetical Reasoning Capabilities of LLMs",
+        "abstract": "Despite the remarkable success of transformer-based large language models (LLMs) across various domains, understanding and enhancing their mathematical capabilities remains a significant challenge. In this paper, we conduct a rigorous theoretical analysis of LLMs\u2019 mathematical abilities, with a specific focus on their arithmetic performances. We identify numerical precision as a key factor that influences their effectiveness in arithmetical tasks. Our results show that Transformers operating with low numerical precision fail to address arithmetic tasks, such as iterated addition and integer multiplication, unless the model size grows super-polynomially with respect to the input length. In contrast, Transformers with standard numerical precision can efficiently handle these tasks with significantly smaller model sizes. We further support our theoretical findings through empirical experiments that explore the impact of varying numerical precision on arithmetic tasks, providing valuable insights for improving the mathematical reasoning capabilities of LLMs.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.18653/v1/2025.findings-acl.3",
+        "cited_by_count": 40
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.48,
+        "explanation": "Both examine how context composition affects reasoning accuracy while controlling the underlying relevant information. H1 focuses on adding irrelevant material and information dilution; H2 focuses on the spatial distribution of relevant facts, so their mechanisms differ."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.57,
+        "explanation": "Both predict that adding material to a prompt can impair subsequent reasoning. H1 attributes the effect to irrelevant-context dilution, whereas H3 specifically tests failed reasoning traces and predicts repetition of similar errors."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.24,
+        "explanation": "Both concern context structure and its effect on reasoning, but H2 tests whether relevant facts are clustered or dispersed, while H3 tests the impact of adding prior failed reasoning and the resulting error repetition."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.25,
+        "explanation": "Both concern how prompt context affects reasoning accuracy, but they test distinct mechanisms: E1_1 isolates the spacing between task-relevant facts, whereas E1_2 tests whether error-bearing traces impair reasoning relative to neutral filler and induce similar errors."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how context length and the content and distribution of context affect LLM reasoning accuracy, while separating a pure length effect from effects caused by misleading or dispersed information.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "Failed reasoning traces may impair subsequent reasoning because of their error-bearing content, rather than merely because they add tokens. At a fixed total context length, replacing neutral filler with more failed-trace content is predicted to reduce answer accuracy and increase meaningful reuse of the supplied errors. This hypothesis does not by itself predict that arbitrary increases in context length reduce accuracy.",
+      "why_it_is_promising": [
+        "It makes a controlled comparison between failed-trace content and neutral filler, and explicitly distinguishes that contrast from a claim about context length alone.",
+        "Its proposed factorial design can estimate the effects of total context length and failed-trace dose separately, as well as whether those effects interact.",
+        "It treats answer accuracy and similarity to prior errors as distinct outcomes, avoiding the assumption that an incorrect answer necessarily reflects error inheritance.",
+        "The supplied review regards the mechanism as plausible and testable, while emphasizing that the proposed effect remains a hypothesis rather than an established result."
+      ],
+      "major_remaining_concerns": [
+        "The cited study and its reported performance drops are not independently substantiated by the information provided. They should not be treated as verified evidence or as confirmation of this specific dose-response prediction.",
+        "Increasing failed-trace content also changes its semantics, repetition, possible task relevance, and placement. A performance change would not uniquely establish contextual drag unless these features are controlled or measured.",
+        "Structural error similarity could reflect superficial resemblance or common error patterns rather than reuse of a supplied trace. The similarity measure needs validation, ideally alongside blinded human or otherwise independently specified judgments of meaningful error inheritance.",
+        "Accuracy and error inheritance may dissociate. The experiment should specify and analyze them as separate outcomes rather than requiring both to change together.",
+        "The proposed total-length contrast may depend on task type, model, prompt format, and whether the context approaches truncation or other system limits. Results should be reported by these conditions rather than assumed to generalize."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: On tasks requiring integration of multiple facts, greater token distance between necessary facts may reduce accuracy even when total context length is held fixed. This is a distinct distribution-of-evidence hypothesis, and its expected direction is not established by the cited benchmark motivation.",
+        "The reviewed broad distractor-load hypothesis proposes that irrelevant material can reduce accuracy, potentially more on multi-step tasks. Such an effect would not, on its own, show that total length is causal: content, placement, interference, and task difficulty are possible explanations.",
+        "A null or heterogeneous account remains plausible: total length, trace content, and fact spacing may have little effect for some models or tasks, while effects emerge only under particular prompt formats or context regimes."
+      ],
+      "unresolved_questions": [
+        "Does increasing total context length with neutral, task-irrelevant filler reduce accuracy when relevant evidence, its positions, and the question are controlled?",
+        "At fixed length, does failed-trace dose reduce accuracy compared with neutral filler, successful traces, or other carefully matched text?",
+        "If accuracy changes, is the cause misleading semantic content, repetition, recency, placement, or an interaction among them?",
+        "Can error inheritance be measured reliably and distinguished from generic structural similarity between reasoning errors?",
+        "Do effects vary by model, task type, context regime, and the distance or distribution of relevant facts?"
+      ],
+      "recommended_experiment": "Run a preregistered factorial study crossing short versus long total contexts with low versus high failed-trace dose. At each total length, substitute trace tokens for neutral filler so the dose contrast is length-matched; include successful-trace controls. Use a fixed trace library with trace identities rotated across conditions, and match or counterbalance trace quality, semantic overlap, repetition, placement, and distance from the question as far as feasible. Ensure prompts are not truncated. Use matched reasoning items with objective answer scoring, and assess error inheritance separately using a predefined, blinded coding procedure validated against unrelated-error baselines. Estimate length, trace-dose, and interaction effects separately by model and task, with uncertainty intervals. Include a neutral-filler length contrast to test total-length effects directly; do not infer such an effect from a failed-trace dose effect. Treat fact-spacing as a separate follow-up manipulation rather than conflating it with this experiment.",
+      "overall_assessment": "E1_2 is the strongest lead for a first experiment because it offers a direct way to distinguish error-bearing content from token count and proposes separate outcomes for accuracy and error inheritance. This selection reflects experimental tractability and scope, not proof that the mechanism is correct. The supplied evidence is insufficient to establish the effect, and the key measurement and content-matching challenges require careful validation. A well-controlled null result would also be informative: it could show that the proposed effect is absent, small, or limited to particular models or tasks."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H3",
+            "title": "Longer contexts containing failed reasoning traces amplify contextual drag",
+            "description": "Increasing the amount of prior failed reasoning in a prompt will reduce subsequent reasoning accuracy and increase the likelihood that the model repeats structurally similar errors.",
+            "reasoning": "The retrieved contextual-drag study reports that failed attempts can bias later generations toward structurally similar errors, with reported performance drops of 10\u201320% across its evaluations. If longer contexts contain more failed attempts, they may strengthen this effect. This claim concerns error-bearing context, rather than context length alone.",
+            "supporting_evidence": [
+              "The 2026 study \"Contextual Drag: How Errors in the Context Affect LLM Reasoning\" reports structurally similar errors after failed attempts and 10\u201320% performance drops.",
+              "The study reports that iterative self-refinement can deteriorate for models with severe contextual drag."
+            ],
+            "contradictory_evidence": [
+              "The retrieved abstract does not establish that the effect grows monotonically with the number of tokens or failed attempts.",
+              "Contextual drag may depend on the content and structure of prior attempts rather than their length."
+            ],
+            "testable_prediction": "Compare prompts containing a fixed task and increasing numbers of failed solution traces against equal-length prompts containing neutral text. Accuracy and structural similarity to the prior errors should worsen as failed-trace content increases, beyond any effect of token count alone.",
+            "elo_rating": 1031.2976013366472,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Distribution of relevant facts moderates the effect of context length",
+            "description": "For a fixed set of relevant facts and a fixed total context length, reasoning accuracy will be higher when facts needed for a solution are locally clustered than when they are widely dispersed through the context.",
+            "reasoning": "Long-context reasoning may depend not only on the number of tokens but also on how far apart the necessary facts are. BABILong specifically evaluates reasoning over facts scattered across long documents and reports limitations in effective context use. The prediction that clustering helps is a testable mechanism, not a result established by the retrieved literature.",
+            "supporting_evidence": [
+              "BABILong is designed around facts distributed across long documents and reports that popular models effectively use only 10\u201320% of the context."
+            ],
+            "contradictory_evidence": [
+              "The retrieved BABILong abstract does not report a controlled comparison between clustered and dispersed versions of the same evidence.",
+              "A model with effective retrieval or memory mechanisms might perform similarly regardless of fact spacing."
+            ],
+            "testable_prediction": "Create matched prompts with the same relevant facts, distractors, and total token count, varying only the spacing between facts required for the answer. Accuracy should be lower when those facts are dispersed, especially as total context length increases.",
+            "elo_rating": 999.9660918698308,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Irrelevant context reduces reasoning accuracy through information dilution",
+            "description": "When the task-relevant evidence is held constant, increasing context length by adding irrelevant material will reduce LLM reasoning accuracy, with a larger reduction on multi-step tasks than on single-step tasks.",
+            "reasoning": "A longer prompt can require the model to identify useful information among more competing material. BABILong reports that models effectively use only 10\u201320% of context and that performance declines as reasoning complexity increases. This is consistent with, but does not establish, a distractor-dilution mechanism.",
+            "supporting_evidence": [
+              "BABILong reports sharply declining performance with increased reasoning complexity and estimates that popular models effectively utilize only 10\u201320% of context."
+            ],
+            "contradictory_evidence": [
+              "BABILong does not isolate irrelevant-token load from other factors such as fact distribution and reasoning complexity.",
+              "Longer contexts could improve accuracy when the added material supplies useful evidence or examples."
+            ],
+            "testable_prediction": "Give models identical questions and identical relevant facts, then increase context length only with irrelevant passages. Accuracy should decline with distractor length, and the decline should be larger for multi-hop than single-hop questions.",
+            "elo_rating": 968.736306793522,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H3",
+          "H2"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The prediction isolates irrelevant material while holding relevant evidence constant, making the proposed effect experimentally tractable.",
+              "The reasoning appropriately notes that the cited benchmark is consistent with distractor dilution but does not establish that mechanism.",
+              "The comparison between single-step and multi-step tasks yields a specific, measurable interaction prediction."
+            ],
+            "weaknesses": [
+              "The effect may depend on distractor content, placement, similarity to the task, and model context-handling strategy; a single average effect may obscure this variation.",
+              "Accuracy loss would not by itself demonstrate information dilution: position effects, attention limits, prompt-format changes, or interference could also explain it.",
+              "The cited estimate that models use only 10\u201320% of context is underspecified here and should not be treated as a general measure of context utilization."
+            ],
+            "plausibility_score": 7.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The proposed experiment needs controls for distractor placement and content, as well as prompt length and truncation, or those factors could drive the result.",
+              "A larger decline on multi-step tasks is plausible but not entailed by the stated mechanism; task difficulty and baseline accuracy could produce or mask the interaction.",
+              "The supporting benchmark evidence does not isolate irrelevant-token load, as the hypothesis itself acknowledges."
+            ],
+            "recommendation": "Plausible and readily testable, but the benchmark evidence supports only a broad motivation, not the specific causal mechanism or the predicted multi-step interaction."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The hypothesis makes a clear comparison while specifying that relevant facts and total context length remain fixed.",
+              "The spacing manipulation can be tested using matched prompt variants and objective accuracy measures.",
+              "The reasoning explicitly distinguishes a proposed mechanism from a result established by the cited benchmark."
+            ],
+            "weaknesses": [
+              "Clustering can change fact order, distance from the question, local coherence, and exposure to intervening distractors; the description does not specify how these will be controlled.",
+              "The claim may depend strongly on whether the model can retrieve separated facts, and on context length, task type, and prompt format.",
+              "The supplied evidence establishes neither a clustering advantage nor a general inability to use dispersed facts."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 4.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "A controlled test must separate spacing from position and recency effects; otherwise, a clustering advantage would not specifically support the proposed distribution mechanism.",
+              "The prediction that the effect is especially pronounced as total context grows is an additional interaction claim without direct support in the reasoning.",
+              "Models with retrieval or attention behaviors that are insensitive to distance could show no effect, limiting generalization."
+            ],
+            "recommendation": "A testable and plausible hypothesis, but the evidence is indirect and the key manipulation risks confounding spacing with position, recency, and local coherence."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The hypothesis distinguishes error-bearing prior attempts from context length alone and proposes an equal-length neutral-text comparison.",
+              "It identifies both task accuracy and similarity to prior errors as observable outcomes.",
+              "The reasoning acknowledges that the cited study does not establish a monotonic dose-response with trace count or token length."
+            ],
+            "weaknesses": [
+              "The cited 2026 study and its reported 10\u201320% performance drops are not verifiable from the information provided; the numerical claim should not be treated as established evidence without a traceable source and methods.",
+              "More failed traces can alter recency, repetition, semantic priming, and the amount of misleading content, so a worsening result would not establish that longer context itself amplifies contextual drag.",
+              "The description does not define how structural similarity between errors would be measured or how similarity to the prior trace would be distinguished from generic error patterns."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 5.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The central supporting study and effect-size claim are insufficiently documented and potentially unverifiable.",
+              "The proposed comparison does not isolate number of failed attempts from their content, repetition, recency, and token-level properties.",
+              "The hypothesis predicts both reduced accuracy and structurally similar errors, but these outcomes may dissociate and require separately specified analyses."
+            ],
+            "recommendation": "The mechanism is plausible enough to test, but the evidential basis is weak as presented, and the experiment needs tighter controls before a result could support the claimed amplification effect."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.48,
+            "explanation": "Both examine how context composition affects reasoning accuracy while controlling the underlying relevant information. H1 focuses on adding irrelevant material and information dilution; H2 focuses on the spatial distribution of relevant facts, so their mechanisms differ."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.57,
+            "explanation": "Both predict that adding material to a prompt can impair subsequent reasoning. H1 attributes the effect to irrelevant-context dilution, whereas H3 specifically tests failed reasoning traces and predicts repetition of similar errors."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.24,
+            "explanation": "Both concern context structure and its effect on reasoning, but H2 tests whether relevant facts are clustered or dispersed, while H3 tests the impact of adding prior failed reasoning and the resulting error repetition."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Separating inter-fact spacing from position effects in long-context reasoning",
+            "description": "On multi-hop reasoning tasks that require combining two or more facts, increasing the token distance between required facts will reduce answer accuracy when total context length, fact order, fact positions relative to the question, and distractor content are controlled. The prediction is limited to tasks requiring cross-fact integration; it does not assume a general clustering advantage across all reasoning tasks.",
+            "reasoning": "BABILong evaluates reasoning over facts distributed across long documents and reports limitations in effective context use, but it does not establish that clustering facts improves performance. The proposed spacing effect is therefore a testable prediction, not a reported result. To test it, construct matched prompt variants with identical facts, total token count, filler, and question. Vary only the distance between required facts by relocating fixed filler blocks; counterbalance fact order and absolute locations across variants so that spacing is not confounded with recency or position. Use a preregistered set of multi-hop tasks and report exact-answer accuracy, with confidence intervals, by spacing condition. Include single-fact questions as a task control and test spacing effects separately by model and context length rather than assuming they generalize.",
+            "supporting_evidence": [
+              "BABILong (2024; DOI: 10.52202/079017-3381) evaluates reasoning over facts distributed across long documents and reports limitations in effective context use.",
+              "The BABILong abstract reports that popular models effectively utilize only 10\u201320% of context; it does not report a controlled clustered-versus-dispersed comparison."
+            ],
+            "contradictory_evidence": [
+              "The supplied BABILong evidence does not establish that spacing itself reduces accuracy or that clustering improves it.",
+              "Models with retrieval or attention behaviors insensitive to fact distance may show little or no spacing effect.",
+              "Any observed effect may vary with task type, model, prompt format, and context length."
+            ],
+            "testable_prediction": "For each model and context-length condition, compare matched prompts with short versus long token distances between required facts. The primary outcome is exact-answer accuracy; the prediction is lower accuracy at greater inter-fact distance on multi-hop tasks, after counterbalancing absolute positions and fact order. Test the same manipulation on single-fact controls and estimate, rather than presume, any interaction with total context length.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Failed-trace content, rather than added tokens alone, predicts contextual drag",
+            "description": "When failed reasoning traces are included in a prompt, replacing neutral filler with a greater proportion of those traces will reduce subsequent reasoning accuracy and increase similarity between the new reasoning errors and the prior traces. This prediction concerns error-bearing content, not a claim that adding arbitrary tokens or increasing total context length alone necessarily causes contextual drag.",
+            "reasoning": "The supplied study, \u201cContextual Drag: How Errors in the Context Affect LLM Reasoning\u201d (2026; DOI: 10.48550/arxiv.2602.04288), reports that failed attempts can bias subsequent generations toward structurally similar errors and reports performance drops across its evaluations. Its abstract does not establish a monotonic effect of trace count or total token length. A controlled test should cross total context length (short/long) with failed-trace dose (low/high), holding total tokens fixed within each length condition by substituting trace tokens for neutral filler. Use distinct, length-matched traces from a fixed library, rotate trace identities across conditions, and match trace placement and distance from the question where feasible. Include neutral-filler and successful-trace controls. Score answer accuracy separately from error inheritance: use exact-answer accuracy or a predefined task rubric for the former, and blinded tree-edit-distance comparisons between generated and supplied error trees for the latter, calibrated against unrelated generated errors.",
+            "supporting_evidence": [
+              "The supplied 2026 study abstract reports that failed attempts in context bias subsequent generations toward structurally similar errors across evaluations of 11 models and 8 reasoning tasks.",
+              "The same abstract reports 10\u201320% performance drops in its evaluations and describes structural analysis using tree edit distance; these are findings reported by the supplied study, not independently established effect sizes for the proposed dose manipulation."
+            ],
+            "contradictory_evidence": [
+              "The supplied study abstract does not establish that contextual drag increases monotonically with failed-trace count, trace-token proportion, or total context length.",
+              "Trace content, semantic priming, repetition, placement, and recency could affect outcomes independently of context length.",
+              "Accuracy may change without increased structural similarity to prior errors, or vice versa; the outcomes need separate analyses."
+            ],
+            "testable_prediction": "In a preregistered factorial experiment, measure answer accuracy and error-tree similarity separately across short and long total contexts and low and high failed-trace doses. At each fixed total length, the high-dose condition is predicted to have lower accuracy and greater similarity to the supplied error trees than the neutral-filler condition. Compare both outcomes with successful-trace controls and unrelated-error baselines. Treat any total-length-by-dose interaction as exploratory unless separately powered; do not infer a pure length effect from a trace-dose effect.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

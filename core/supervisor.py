@@ -5,6 +5,7 @@ from agents.evolution import evolve_hypotheses
 from tools.literature import search_literature
 from agents.proximity import analyze_proximity
 from agents.meta_review import create_research_roadmap
+from core.selection import select_diverse
 
 from core.state import ScientistState
 
@@ -29,7 +30,7 @@ class Supervisor:
 
         batch = generate_hypotheses(
             research_goal=self.state.research_goal,
-            count=self.population_size,
+            count=max(3, self.population_size),
             papers=self.state.papers,
         )
 
@@ -54,16 +55,41 @@ class Supervisor:
     def evolve(self) -> None:
         """Create a new generation from the strongest hypotheses."""
 
-        strongest = self.state.hypotheses[:2]
+        strongest = select_diverse(
+            self.state.hypotheses,
+            self.state.similarities,
+            count=2,
+        )
 
         self.state.current_generation += 1
 
+        
         evolved = evolve_hypotheses(
             hypotheses=strongest,
             count=self.population_size,
             generation=self.state.current_generation,
+            reviews=self.state.reviews,
+            papers=self.state.papers,
+            research_goal=self.state.research_goal,
         )
 
+
+        self.state.revision_trace.append({
+            "generation": self.state.current_generation,
+            "original_hypotheses": [
+                h.model_dump() for h in self.state.hypotheses
+            ],
+            "selected_parent_ids": [h.id for h in strongest],
+            "reviews": [
+                r.model_dump() for r in self.state.reviews
+            ],
+            "similarities": [
+                s.model_dump() for s in self.state.similarities
+            ],
+            "revised_hypotheses": [
+                h.model_dump() for h in evolved.hypotheses
+            ],
+        })
         self.state.hypotheses = evolved.hypotheses
 
     def run(

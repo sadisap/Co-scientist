@@ -23,3 +23,4 @@ class ScientistState(BaseModel):
     roadmap: ResearchRoadmap | None = None
 
     current_generation: int = 0
+    revision_trace: list[dict] = Field(default_factory=list)

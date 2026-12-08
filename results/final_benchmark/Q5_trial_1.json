@@ -1,0 +1,882 @@
+{
+  "question_id": "Q5",
+  "research_goal": "How can LLM confidence calibration improve reliability?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4405562067",
+      "title": "Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge",
+      "abstract": "Large Language Models (LLMs) have become increasingly powerful and ubiquitous, but their stochastic nature poses challenges to the reliability of their outputs. While deterministic settings can improve consistency, they do not guarantee reliability, as a single sample from the model's probability distribution can still be misleading. Building upon the concept of LLM-as-a-judge, we introduce a novel framework for rigorously evaluating the reliability of LLM judgments, leveraging McDonald's omega. We evaluate the reliability of LLMs when judging the outputs of other LLMs on standard single-turn and multi-turn benchmarks, simultaneously investigating the impact of temperature on reliability. By analyzing these results, we demonstrate the limitations of fixed randomness and the importance of considering multiple samples, which we show has significant implications for downstream applications. Our findings highlight the need for a nuanced understanding of LLM reliability and the potential risks associated with over-reliance on single-shot evaluations. This work provides a crucial step towards building more trustworthy and reliable LLM-based systems and applications.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.12509",
+      "cited_by_count": 116
+    },
+    {
+      "id": "https://openalex.org/W7163013643",
+      "title": "Counterfactual Graph for Multi-Agent LLM Calibration",
+      "abstract": "Multi-agent LLM systems often treat agreement as evidence: when many agents in a panel give the same answer, that answer is assumed to be more reliable. We show that this assumption can fail after agents communicate. Communication can induce correlated failures and false consensus, so the same vote share may reflect reliable agreement in one topology but over-confidence in another. We propose CAGE-CAL, a counterfactual agent-graph calibration framework for multi-agent LLMs. For each query, CAGE-CAL compares an observed post-communication agent graph with a matched counterfactual no-communication graph, capturing both pairwise failure correlations and group-level dependencies. Rather than simply counting how many agents agree, CAGE-CAL estimates the counterfactual shift between observed and no-communication dependence, and calibrates confidence accordingly. Across five benchmarks, CAGE-CAL improves reliability discrimination with competitive ECE, and its calibrated confidence further improves topology selection over the best fixed-topology strategy.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2605.30653",
+      "cited_by_count": 15
+    },
+    {
+      "id": "https://openalex.org/W4402672057",
+      "title": "Factual Confidence of LLMs: on Reliability and Robustness of Current Estimators",
+      "abstract": "Large Language Models (LLMs) tend to be unreliable on fact-based answers. To address this problem, NLP researchers have proposed a range of techniques to estimate LLM\u2019s confidence over facts. However, due to the lack of a systematic comparison, it is not clear how the different methods compare to one other. To fill this gap, we present a rigorous survey and empirical comparison of estimators of factual confidence. We define an experimental framework allowing for fair comparison, covering both fact-verification and QA. Our experiments across a series of LLMs indicate that trained hidden-state probes provide the most reliable confidence estimates; albeit at the expense of requiring access to weights and supervision data. We also conduct a deeper assessment of the methods, in which we measure the consistency of model behavior under meaning-preserving variations in the input. We find that the factual confidence of LLMs is often unstable across semantically equivalent inputs, suggesting there is much room for improvement for the stability of models\u2019 parametric knowledge.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.acl-long.250",
+      "cited_by_count": 106
+    },
+    {
+      "id": "https://openalex.org/W4394906844",
+      "title": "Confidence Calibration and Rationalization for LLMs via Multi-Agent Deliberation",
+      "abstract": "Uncertainty estimation is a significant issue for current large language models (LLMs) that are generally poorly calibrated and over-confident, especially with reinforcement learning from human feedback (RLHF). Unlike humans, whose decisions and confidences not only stem from intrinsic beliefs but can also be adjusted through daily observations, existing calibration methods for LLMs focus on estimating or eliciting individual confidence without taking full advantage of the \"Collective Wisdom\": the interaction among multiple LLMs that can collectively improve both accuracy and calibration. In this work, we propose Collaborative Calibration, a post-hoc training-free calibration strategy that leverages the collaborative and expressive capabilities of multiple tool-augmented LLM agents in a simulated group deliberation process. We demonstrate the effectiveness of Collaborative Calibration on generative QA tasks across various domains, showing its potential in harnessing the rationalization of collectively calibrated confidence assessments and improving the reliability of model predictions.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2404.09127",
+      "cited_by_count": 44
+    },
+    {
+      "id": "https://openalex.org/W4405630972",
+      "title": "On Verbalized Confidence Scores for LLMs",
+      "abstract": "The rise of large language models (LLMs) and their tight integration into our daily life make it essential to dedicate efforts towards their trustworthiness. Uncertainty quantification for LLMs can establish more human trust into their responses, but also allows LLM agents to make more informed decisions based on each other's uncertainty. To estimate the uncertainty in a response, internal token logits, task-specific proxy models, or sampling of multiple responses are commonly used. This work focuses on asking the LLM itself to verbalize its uncertainty with a confidence score as part of its output tokens, which is a promising way for prompt- and model-agnostic uncertainty quantification with low overhead. Using an extensive benchmark, we assess the reliability of verbalized confidence scores with respect to different datasets, models, and prompt methods. Our results reveal that the reliability of these scores strongly depends on how the model is asked, but also that it is possible to extract well-calibrated confidence scores with certain prompt methods. We argue that verbalized confidence scores can become a simple but effective and versatile uncertainty quantification method in the future. Our code is available at https://github.com/danielyxyang/llm-verbalized-uq.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.14737",
+      "cited_by_count": 132
+    }
+  ],
+  "records": [
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Task-aligned confidence questions improve confidence ranking beyond equally calibrated generic verbal reports",
+        "description": "For a prespecified task, eliciting confidence against that task's explicit correctness criterion and evidence requirements will yield more informative verbalized confidence rankings than a generic confidence request, even when both scores receive the same post-hoc calibration method. The task alignment is defined in advance from the outcome rubric, rather than selected through unrestricted prompt search.",
+        "reasoning": "Verbalized confidence is inexpensive, but the supplied literature says its reliability depends strongly on prompting, while factual confidence can be unstable under meaning-preserving input variation. A useful test must distinguish information in the elicited score from gains due merely to fitting a calibration map. Defining a task-aligned prompt from the adjudication rubric, then comparing it with a generic prompt under identical calibration capacity and fully separated data splits, tests whether elicitation changes the ordering of more- and less-reliable answers. This narrows the claim to ranking and decision utility, while also measuring calibration rather than treating lower ECE alone as proof of better uncertainty estimates.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cOn Verbalized Confidence Scores for LLMs\u201d reports that reliability varies with prompt method and that some methods can produce well-calibrated scores.",
+          "The supplied abstract for \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs, motivating explicit evaluation of robustness rather than assuming confidence is stable."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that rubric-aligned confidence elicitation improves ranking over generic verbalized confidence after equivalent post-hoc calibration.",
+          "Task-aligned wording may encourage a model to follow a response convention without adding information about correctness, and gains may fail to transfer to changed task wording or domains.",
+          "Even separated data splits can yield uncertain estimates when the number of labeled examples is small; ECE in particular can be sensitive to sample size and binning."
+        ],
+        "testable_prediction": "For each prespecified QA task, construct one rubric-aligned confidence prompt that asks for the probability that the submitted answer satisfies the task's stated correctness criterion, and a generic prompt requesting the same numerical probability. On separate data, select among a small preregistered set of rubric-aligned variants; fit the same low-capacity calibration mapping for both prompt conditions on a second split; evaluate once on a third, disjoint split. Keep model, answer-generation prompt, decoding settings, score scale, and calibration method fixed. The primary prediction is higher AUROC and lower risk at matched coverage for the rubric-aligned scores than for calibrated generic scores; also report Brier score, log loss, calibration slope/intercept, and adaptive-bin ECE with confidence intervals. Test robustness on meaning-preserving paraphrases of held-out questions and report results separately rather than pooling them. Include uncalibrated generic and rubric-aligned scores as controls; if calibration improves ECE but not ranking or risk-coverage performance relative to the calibrated generic control, that does not support the task-alignment claim.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is partly supported by evidence that verbalized confidence depends on prompt and that factual confidence can be unstable, but no direct evidence that task-aligned prompts improve ranking beyond generic ones especially after same calibration. The experimental design is clear and testable, with defined metrics and controls, and feasible with current LLMs and data. Reasoning carefully acknowledges limitations and designs an informative test."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Independent evidence improves confidence calibration for frozen factual answers",
+        "description": "For factual QA with independently adjudicated source evidence, a separate confidence assessment of a frozen answer that receives the relevant evidence\u2014but not the initial confidence or rationale\u2014will yield lower Brier score than both the initial confidence and a separate evidence-free reassessment.",
+        "reasoning": "The supplied work on verbalized confidence finds that reliability depends on elicitation method, and the work on collaborative calibration motivates reassessing confidence after an answer is produced. Neither directly tests evidence-informed reassessment of a frozen answer. Comparing against an evidence-free second pass separates the effect of evidence from the effect of asking again; freezing the answer ensures that differences in Brier score reflect confidence estimates rather than changed answers. Independent evidence preparation and adjudication reduce, but cannot eliminate, risks from incomplete or misleading evidence.",
+        "supporting_evidence": [
+          "\u201cOn Verbalized Confidence Scores for LLMs\u201d reports that verbalized-confidence reliability depends strongly on elicitation prompts and that some methods can produce well-calibrated scores.",
+          "\u201cConfidence Calibration and Rationalization for LLMs via Multi-Agent Deliberation\u201d reports a post-hoc strategy for improving confidence calibration, motivating evaluation of confidence reassessment after answer generation."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly establish that a single-model, evidence-informed reassessment improves calibration of frozen answers.",
+          "Evidence may be incomplete, misleading, or insufficiently relevant; a second pass may also reproduce the model\u2019s initial error."
+        ],
+        "testable_prediction": "Use factual-QA items with source packets prepared independently of the model answers and adjudicated for relevance and factual support. Freeze each model answer, then randomize items to confidence from the initial answer-generation pass, a separate pass given the frozen answer without the initial confidence or rationale and without evidence, or the same separate pass with the source packet. Use the same probability scale and elicitation template in all conditions, and prohibit answer revision. On held-out questions, the evidence-informed condition will have lower Brier score than both controls; report calibration curves and accuracy separately, with question-level uncertainty intervals. Because answers are frozen, accuracy should be identical across confidence-assessment conditions.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Partly supported by literature that confidence depends on elicitation and that collaborative recalibration can help, but no direct evidence that evidence-informed reassessment of a frozen answer improves calibration. The hypothesis is testable by freezing answers and comparing confidence assessments with and without evidence, which is feasible with factual QA datasets. Reasoning is logical, separating effects of evidence from asking again."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Dependence-adjusted multi-sample confidence will outperform raw agreement",
+        "description": "In multi-agent or repeated-sampling LLM systems, calibrating confidence using the dependence among answer samples, rather than raw agreement or vote share, will improve reliability estimates.",
+        "reasoning": "Multiple samples can reveal uncertainty, but repeated outputs are not necessarily independent evidence. The retrieved LLM-as-a-judge study highlights the limitations of single samples and the value of multiple samples, while the counterfactual agent-graph work describes how communication can induce correlated failures and false consensus. Thus, confidence should account for how samples were generated and how dependent their errors are, not just how many agree. This hypothesis extends that principle to calibration of answer confidence.",
+        "supporting_evidence": [
+          "\u201cCan You Trust LLM Judgments? Reliability of LLM-as-a-Judge\u201d emphasizes limitations of single-shot judgments and the relevance of multiple samples.",
+          "\u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d reports that communication can induce correlated failures and false consensus, making identical vote shares differ in reliability across topologies."
+        ],
+        "contradictory_evidence": [
+          "The retrieved abstracts do not establish that a dependence-adjusted estimator generalizes beyond the specific multi-agent settings studied.",
+          "Collecting additional samples or estimating dependence adds computation and may not improve calibration when samples are already diverse or when the base model is systematically wrong."
+        ],
+        "testable_prediction": "Across QA tasks, compare confidence based on raw vote share with confidence calibrated using a dependence estimate from repeated runs or agent interactions, evaluated separately for independent and communicating-agent conditions. The dependence-adjusted method will have lower Brier score and expected calibration error than raw vote share, with the largest improvement in communicating-agent conditions where errors are more correlated.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 4,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 5,
+        "explanation": "Strongly grounded in literature highlighting risks of correlated errors and value of multiple samples, especially in multi-agent settings, but no direct evidence on generalized dependence-adjusted calibration beyond studied settings. Prediction and reasoning clearly tie theory to practical evaluation. Testing is straightforward with multiple samples or agents; some complexity in measuring dependence. Reasoning is excellent in linking error dependence with confidence improvements."
+      },
+      "overall": 4.5
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Paraphrase sensitivity improves factual confidence prediction beyond repeated-run variability",
+        "description": "When an answer is held fixed, variation in confidence elicited across validated, meaning-preserving question paraphrases will improve held-out prediction of whether that answer is correct beyond mean confidence and variation across repeated runs of the original wording.",
+        "reasoning": "The supplied comparison of factual-confidence estimators reports instability across semantically equivalent inputs, but does not establish that the instability predicts correctness. Holding the answer fixed makes correctness the same across elicitation conditions, while repeated original-wording runs provide a baseline for ordinary sampling variability. The hypothesis tests whether paraphrase-related variation carries additional predictive information, rather than assuming that instability itself is evidence of error.",
+        "supporting_evidence": [
+          "\u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports that factual confidence is often unstable across meaning-preserving input variations."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not show that paraphrase-induced variation predicts correctness beyond mean confidence or repeated-run variability.",
+          "Confidence changes may result from wording artifacts or stochasticity, and the additional elicitation calls incur cost."
+        ],
+        "testable_prediction": "For a factual-QA benchmark, obtain a model probability that a frozen candidate answer is correct using a fixed confidence-elicitation template. For each item, use several independently checked meaning-preserving paraphrases and repeated runs of the original wording under the same decoding settings. Fit two prespecified calibrators on question-disjoint training data using the same elicitation observations: one with mean confidence alone, and one with mean confidence plus paraphrase-level dispersion and original-wording run dispersion. On held-out questions, the augmented calibrator will have lower Brier score; report calibration error and discrimination as secondary outcomes, with question-level bootstrap intervals. Keep model, call budget, and data splits fixed, and report results by dataset and model.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Supported by literature reporting instability of factual confidence across paraphrases, but no direct evidence that this variation predicts correctness beyond repeated-run variability. The hypothesis is clearly testable and feasible using paraphrase datasets. Reasoning logically proposes that paraphrase sensitivity may carry additional predictive information beyond mean confidence."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Randomized communication interventions can support more stable out-of-sample calibration of multi-agent confidence",
+        "description": "For multi-agent LLM systems, confidence calibrated using error-dependence estimates from randomized communication-versus-isolation experiments will be more reliable on held-out queries than confidence calibrated from vote share alone, provided the dependence estimates are pooled and regularized. The estimand is the change in joint error dependence under a specified communication protocol, not a per-query counterfactual graph comparison.",
+        "reasoning": "Communication may make agents' errors dependent, so identical vote shares need not imply identical reliability. The supplied CAGE-CAL abstract describes this problem and reports improved reliability discrimination with competitive ECE, but does not establish that its counterfactual dependence estimates identify communication's effect or remain stable with limited data. A more testable approach is to randomize communication exposure across repeated instances of calibration queries, hold agent configuration and communication protocol fixed, estimate dependence changes at the protocol level, and assess their value on disjoint queries. Shrinkage toward zero and uncertainty-aware use of dependence features address noisy estimates. Discrimination and calibration must be evaluated separately because improvement in one does not establish improvement in the other.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d states that communication can induce correlated failures and false consensus, and reports improved reliability discrimination with competitive ECE; these are abstract-level claims, not independently verified results here.",
+          "The supplied abstract for \u201cCan You Trust LLM Judgments? Reliability of LLM-as-a-Judge\u201d highlights the importance of multiple samples when evaluating stochastic LLM judgments, supporting repeated measurements rather than reliance on a single run."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that dependence estimates are accurate at realistic calibration-set sizes or transfer across models, tasks, or communication protocols.",
+          "Randomized communication may alter answer distributions and task performance as well as dependence; the proposed estimate is therefore the total effect of the specified communication intervention, not a mechanism-specific causal effect.",
+          "Pooling and shrinkage can reduce variance but may also obscure genuine dependence differences between tasks or topologies."
+        ],
+        "testable_prediction": "Randomly assign repeated runs of calibration queries to a prespecified communication protocol or an isolation condition, keeping model versions, agent count, prompts, decoding settings, and task inputs fixed; use separate query sets for estimating protocol-level dependence, fitting the confidence calibrator, and final evaluation. Compare a vote-share-only calibrator with an otherwise identical calibrator that adds regularized dependence features. On held-out queries under the communication protocol, the dependence-feature model is predicted to improve Brier score and log loss and to improve or preserve calibration slope/intercept; report adaptive-bin ECE with uncertainty intervals as a secondary calibration metric and AUROC for correctness discrimination separately. Use bootstrap intervals over queries and report gains by calibration-set size and protocol. The prediction is that gains are largest when the randomized experiment shows a reproducible increase in joint error dependence, and are absent or uncertain when dependence estimates are noisy.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 3,
+        "reasoning": 4,
+        "explanation": "Moderately grounded by literature showing communication induces correlated errors and improves calibration discrimination, but no direct evidence that randomized experiments can reliably estimate and transfer dependence effects. The design is testable but requires complex randomized communication interventions and large data for stable estimates. Reasoning carefully addresses variance issues and the necessity of uncertainty-aware models."
+      },
+      "overall": 3.5
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Paraphrase stability can improve factual confidence calibration",
+        "description": "For factual question answering, a confidence estimate that incorporates answer and confidence stability across meaning-preserving paraphrases will be better calibrated than a confidence estimate from a single prompt.",
+        "reasoning": "The retrieved comparison of factual-confidence estimators reports that confidence is often unstable across semantically equivalent inputs. This suggests that prompt sensitivity contains information about epistemic uncertainty: a model that gives a correct answer confidently across paraphrases may be more trustworthy than one whose answer or confidence changes sharply. Aggregating this signal is a plausible, testable post-hoc calibration strategy, though the literature provided does not establish that it improves calibration.",
+        "supporting_evidence": [
+          "\u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence under meaning-preserving input variations.",
+          "\u201cOn Verbalized Confidence Scores for LLMs\u201d reports that verbalized confidence reliability depends on prompting, consistent with prompt sensitivity being relevant to confidence quality."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not directly test whether paraphrase stability improves calibration; variation could reflect harmless linguistic sensitivity rather than uncertainty.",
+          "The factual-confidence comparison finds trained hidden-state probes most reliable among evaluated methods, so a prompt-based stability signal may not outperform stronger estimators."
+        ],
+        "testable_prediction": "On a held-out factual QA set, generate several meaning-preserving paraphrases per question and calibrate confidence using both the mean confidence and its across-paraphrase variance. Compared with single-prompt confidence and mean confidence alone, the stability-augmented estimate will yield lower Brier score and expected calibration error, and lower error among answers retained at the same coverage.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Supported by reported instability of confidence across paraphrases and prompt sensitivity, but no direct proof that incorporating paraphrase stability improves calibration. The hypothesis is testable by comparing calibration metrics with and without stability features; feasible with paraphrase datasets. Reasoning is plausible and consistent with cited findings, but notes alternative explanations and stronger methods exist."
+      },
+      "overall": 4
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1642,
+    "output_tokens": 890,
+    "elapsed_seconds": 8.09
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 15523,
+    "output_tokens": 8660,
+    "elapsed_seconds": 73.73
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 11664,
+    "output_tokens": 7715,
+    "elapsed_seconds": 59.08
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4309,
+    "output_tokens": 610,
+    "elapsed_seconds": 10.23
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H2",
+          "title": "Correcting for communication-induced error dependence improves multi-agent confidence",
+          "description": "In multi-agent LLM systems, calibrate confidence using estimated dependence between agents\u2019 errors\u2014including the change in dependence associated with communication\u2014instead of treating agent agreement as independent evidence.",
+          "reasoning": "Agreement can be misleading when agents share information and consequently make correlated errors. The retrieved CAGE-CAL abstract describes comparing observed communication graphs with matched no-communication counterfactuals to estimate dependence shifts, and reports improved reliability discrimination with competitive calibration error across its benchmarks. This motivates the testable claim that explicitly accounting for dependence will make confidence better reflect correctness than vote share alone.",
+          "supporting_evidence": [
+            "The retrieved \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d abstract states that communication can induce correlated failures and false consensus, making identical vote shares differ in reliability across topologies.",
+            "The same abstract reports that CAGE-CAL estimates dependence changes against a counterfactual no-communication graph and improves reliability discrimination with competitive ECE."
+          ],
+          "contradictory_evidence": [
+            "The benefit may depend on having enough repeated queries or other data to estimate pairwise and group-level error dependencies accurately.",
+            "The retrieved abstract does not establish that the method generalizes to every agent architecture, task, or communication protocol."
+          ],
+          "testable_prediction": "Across tasks and communication topologies, compare confidence based on vote share alone with confidence calibrated using observed-versus-no-communication dependence features. The hypothesis predicts better discrimination of correct from incorrect group answers and lower or comparable ECE, particularly in settings where communication increases correlated errors.",
+          "elo_rating": 1031.9660918698307,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Task-matched verbalized confidence prompts improve low-cost calibration",
+          "description": "A task-matched prompt for eliciting numerical verbalized confidence, followed by calibration on held-out examples, will yield more reliable confidence estimates than a generic request for a confidence score.",
+          "reasoning": "Verbalized confidence is an inexpensive, model-agnostic alternative to methods that use internal logits or repeated sampling. However, the retrieved evaluation reports that its reliability depends strongly on how the model is prompted, while also finding that some prompting methods can produce well-calibrated scores. This supports testing whether selecting and calibrating an elicitation prompt for a particular task improves the usefulness of verbalized confidence.",
+          "supporting_evidence": [
+            "The retrieved \u201cOn Verbalized Confidence Scores for LLMs\u201d abstract reports that reliability varies strongly with prompting and that certain prompt methods can elicit well-calibrated scores.",
+            "The retrieved \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d abstract notes that some strong confidence estimators, such as hidden-state probes, require access to model weights and supervision, making lower-overhead alternatives worth evaluating."
+          ],
+          "contradictory_evidence": [
+            "Prompt-level gains may not transfer across models, datasets, or task types, so task-matched calibration may need frequent revalidation.",
+            "Verbalized confidence may reflect learned response conventions or prompt compliance rather than a stable estimate of correctness."
+          ],
+          "testable_prediction": "For each of several held-out QA tasks, compare generic verbalized confidence with confidence elicited by a prompt selected on separate calibration data and then calibrated on that data. The hypothesis predicts lower expected calibration error and better risk-versus-coverage performance on the corresponding held-out task, with gains diminishing when the prompt is transferred to a different task.",
+          "elo_rating": 999.2976013366472,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Semantic-invariance calibration detects fragile factual confidence",
+          "description": "Calibrate factual-answer confidence using its stability across meaning-preserving paraphrases: answers whose confidence or content varies substantially across paraphrases should receive lower calibrated confidence.",
+          "reasoning": "A model that is confident in a fact should, in principle, retain similar confidence when the question is rephrased without changing its meaning. The retrieved comparison of factual-confidence estimators reports that confidence can be unstable under meaning-preserving input variations. Using this instability as a calibration signal could identify answers whose apparent confidence depends on wording rather than robust knowledge.",
+          "supporting_evidence": [
+            "The retrieved study \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs.",
+            "That study also reports that trained hidden-state probes were the most reliable estimators in its comparison, though they require model-weight access and supervision; paraphrase stability offers a distinct signal that can be tested without assuming those probes are available."
+          ],
+          "contradictory_evidence": [
+            "Paraphrase-induced changes may reflect genuine ambiguity or differences in question difficulty rather than unreliable knowledge.",
+            "Generating and evaluating multiple paraphrases adds inference cost, and paraphrase sets may fail to represent the range of meaningful rewordings."
+          ],
+          "testable_prediction": "On held-out factual QA, compare confidence calibrated with paraphrase-instability features against the same model\u2019s unadjusted confidence. The hypothesis predicts lower calibration error and lower error rates among high-confidence answers, especially on questions where paraphrased versions produce variable confidence or answers.",
+          "elo_rating": 968.736306793522,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H2",
+        "H3"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The core claim is plausible: sensitivity to meaning-preserving rephrasings can reveal wording dependence that a single confidence score hides.",
+            "The prediction can be evaluated on held-out factual QA using standard calibration and selective-prediction metrics.",
+            "The description acknowledges important confounds, including ambiguity, difficulty changes, and paraphrase coverage."
+          ],
+          "weaknesses": [
+            "Paraphrase instability is not specific to factual uncertainty; it can reflect changes in linguistic difficulty, implied scope, or answer format even when paraphrases are intended to preserve meaning.",
+            "The hypothesis does not establish that reducing confidence for unstable answers improves calibration rather than merely reducing confidence indiscriminately.",
+            "Results may depend heavily on how paraphrases are generated, verified, and aggregated; a narrow paraphrase set could miss relevant variation or introduce artifacts.",
+            "The supporting study's claims are not independently substantiated in the supplied material, and no quantitative evidence is provided for the proposed signal."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 4.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "A lower error rate among high-confidence answers can be obtained trivially by lowering confidence or abstaining more often; evaluation must control for coverage and compare calibration at matched coverage.",
+            "The study must distinguish semantic paraphrase instability from difficulty and ambiguity effects, or the proposed signal may measure question sensitivity rather than fragile factual knowledge."
+          ],
+          "recommendation": "Worth testing as an auxiliary calibration feature, but the claim that it adds useful information beyond difficulty and ambiguity controls remains unestablished."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The concern that communication can make agent errors correlated is reasonable, and vote share alone does not encode dependence.",
+            "The proposal identifies a measurable comparison\u2014dependence under communication versus a no-communication condition\u2014and specifies relevant outcome metrics.",
+            "The description recognizes sample-size and generalization limitations."
+          ],
+          "weaknesses": [
+            "The cited abstract is the main evidential basis, but its claims and reported benchmark results cannot be verified from the supplied description; the hypothesis may largely restate an existing method rather than establish a new contribution.",
+            "Estimating counterfactual no-communication dependence is difficult: removing communication may also change answer distributions, reasoning, and task difficulty, so the resulting difference need not isolate communication-induced dependence.",
+            "Pairwise or group-level dependence estimates can be noisy and unstable with limited repeated tasks, and the proposal does not specify how these estimates avoid overfitting.",
+            "Better reliability discrimination does not necessarily imply lower calibration error; these are distinct properties and may trade off."
+          ],
+          "plausibility_score": 7.0,
+          "novelty_score": 3.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The causal interpretation of observed-versus-counterfactual dependence is underdetermined unless communication and no-communication conditions are carefully matched and randomized.",
+            "The predicted benefit is conditional on dependence estimates being accurate and transferable; the hypothesis does not establish that this is feasible at realistic sample sizes or across changing tasks."
+          ],
+          "recommendation": "The underlying problem is credible, but the claimed solution appears close to the cited existing method and its counterfactual dependence estimates require stronger identification and validation."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "Prompting and verbalized confidence are inexpensive to test and can be compared against task-specific held-out outcomes.",
+            "The hypothesis recognizes prompt sensitivity and the risk that confidence language reflects response conventions rather than correctness.",
+            "Risk-versus-coverage is a useful complement to calibration error for evaluating confidence estimates."
+          ],
+          "weaknesses": [
+            "The claim is broad and close to a routine calibration procedure: selecting a prompt and calibrating scores on labeled examples can improve in-distribution calibration without showing that verbalized confidence itself is informative.",
+            "Prompt selection and calibration on the same examples would create selection bias and overfitting; the description's reference to calibration data and held-out tasks leaves the data splits insufficiently specified.",
+            "Expected calibration error is sensitive to binning and sample size, and improvement in ECE alone would not demonstrate better ranking or useful uncertainty estimates.",
+            "No specific task-matching mechanism or evidence is supplied to distinguish the proposal from ordinary prompt search and post-hoc calibration."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 2.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "A fair test requires separate data for prompt selection, calibration fitting, and final evaluation; otherwise the predicted gains may be artifacts of reuse.",
+            "The comparison must include calibrated generic confidence and control for calibration method and capacity, or any gain cannot be attributed to task-matched elicitation."
+          ],
+          "recommendation": "Straightforward to test, but as stated it is mostly an empirical prompt-selection and post-hoc calibration claim, with limited novelty and substantial risk of overstating gains from in-sample tuning."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.22,
+          "explanation": "Both aim to improve confidence calibration, but H1 uses an individual answer\u2019s stability across paraphrases, whereas H2 adjusts for dependence among multiple agents\u2019 errors and communication."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.35,
+          "explanation": "Both seek better-calibrated factual confidence, but H1 derives evidence from confidence or answer consistency under paraphrase, while H3 improves confidence elicitation through task-matched prompts and held-out calibration."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.2,
+          "explanation": "Both concern confidence calibration in LLM settings, but H2 addresses correlated evidence from multiple agents, whereas H3 addresses how a single model is prompted to report confidence and how that report is calibrated."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Randomized communication interventions can support more stable out-of-sample calibration of multi-agent confidence",
+          "description": "For multi-agent LLM systems, confidence calibrated using error-dependence estimates from randomized communication-versus-isolation experiments will be more reliable on held-out queries than confidence calibrated from vote share alone, provided the dependence estimates are pooled and regularized. The estimand is the change in joint error dependence under a specified communication protocol, not a per-query counterfactual graph comparison.",
+          "reasoning": "Communication may make agents' errors dependent, so identical vote shares need not imply identical reliability. The supplied CAGE-CAL abstract describes this problem and reports improved reliability discrimination with competitive ECE, but does not establish that its counterfactual dependence estimates identify communication's effect or remain stable with limited data. A more testable approach is to randomize communication exposure across repeated instances of calibration queries, hold agent configuration and communication protocol fixed, estimate dependence changes at the protocol level, and assess their value on disjoint queries. Shrinkage toward zero and uncertainty-aware use of dependence features address noisy estimates. Discrimination and calibration must be evaluated separately because improvement in one does not establish improvement in the other.",
+          "supporting_evidence": [
+            "The supplied abstract for \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d states that communication can induce correlated failures and false consensus, and reports improved reliability discrimination with competitive ECE; these are abstract-level claims, not independently verified results here.",
+            "The supplied abstract for \u201cCan You Trust LLM Judgments? Reliability of LLM-as-a-Judge\u201d highlights the importance of multiple samples when evaluating stochastic LLM judgments, supporting repeated measurements rather than reliance on a single run."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not establish that dependence estimates are accurate at realistic calibration-set sizes or transfer across models, tasks, or communication protocols.",
+            "Randomized communication may alter answer distributions and task performance as well as dependence; the proposed estimate is therefore the total effect of the specified communication intervention, not a mechanism-specific causal effect.",
+            "Pooling and shrinkage can reduce variance but may also obscure genuine dependence differences between tasks or topologies."
+          ],
+          "testable_prediction": "Randomly assign repeated runs of calibration queries to a prespecified communication protocol or an isolation condition, keeping model versions, agent count, prompts, decoding settings, and task inputs fixed; use separate query sets for estimating protocol-level dependence, fitting the confidence calibrator, and final evaluation. Compare a vote-share-only calibrator with an otherwise identical calibrator that adds regularized dependence features. On held-out queries under the communication protocol, the dependence-feature model is predicted to improve Brier score and log loss and to improve or preserve calibration slope/intercept; report adaptive-bin ECE with uncertainty intervals as a secondary calibration metric and AUROC for correctness discrimination separately. Use bootstrap intervals over queries and report gains by calibration-set size and protocol. The prediction is that gains are largest when the randomized experiment shows a reproducible increase in joint error dependence, and are absent or uncertain when dependence estimates are noisy.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Task-aligned confidence questions improve confidence ranking beyond equally calibrated generic verbal reports",
+          "description": "For a prespecified task, eliciting confidence against that task's explicit correctness criterion and evidence requirements will yield more informative verbalized confidence rankings than a generic confidence request, even when both scores receive the same post-hoc calibration method. The task alignment is defined in advance from the outcome rubric, rather than selected through unrestricted prompt search.",
+          "reasoning": "Verbalized confidence is inexpensive, but the supplied literature says its reliability depends strongly on prompting, while factual confidence can be unstable under meaning-preserving input variation. A useful test must distinguish information in the elicited score from gains due merely to fitting a calibration map. Defining a task-aligned prompt from the adjudication rubric, then comparing it with a generic prompt under identical calibration capacity and fully separated data splits, tests whether elicitation changes the ordering of more- and less-reliable answers. This narrows the claim to ranking and decision utility, while also measuring calibration rather than treating lower ECE alone as proof of better uncertainty estimates.",
+          "supporting_evidence": [
+            "The supplied abstract for \u201cOn Verbalized Confidence Scores for LLMs\u201d reports that reliability varies with prompt method and that some methods can produce well-calibrated scores.",
+            "The supplied abstract for \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs, motivating explicit evaluation of robustness rather than assuming confidence is stable."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not establish that rubric-aligned confidence elicitation improves ranking over generic verbalized confidence after equivalent post-hoc calibration.",
+            "Task-aligned wording may encourage a model to follow a response convention without adding information about correctness, and gains may fail to transfer to changed task wording or domains.",
+            "Even separated data splits can yield uncertain estimates when the number of labeled examples is small; ECE in particular can be sensitive to sample size and binning."
+          ],
+          "testable_prediction": "For each prespecified QA task, construct one rubric-aligned confidence prompt that asks for the probability that the submitted answer satisfies the task's stated correctness criterion, and a generic prompt requesting the same numerical probability. On separate data, select among a small preregistered set of rubric-aligned variants; fit the same low-capacity calibration mapping for both prompt conditions on a second split; evaluate once on a third, disjoint split. Keep model, answer-generation prompt, decoding settings, score scale, and calibration method fixed. The primary prediction is higher AUROC and lower risk at matched coverage for the rubric-aligned scores than for calibrated generic scores; also report Brier score, log loss, calibration slope/intercept, and adaptive-bin ECE with confidence intervals. Test robustness on meaning-preserving paraphrases of held-out questions and report results separately rather than pooling them. Include uncalibrated generic and rubric-aligned scores as controls; if calibration improves ECE but not ranking or risk-coverage performance relative to the calibrated generic control, that does not support the task-alignment claim.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How can LLM confidence calibration improve reliability?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Task-aligned confidence questions improve confidence ranking beyond equally calibrated generic verbal reports",
+        "description": "For a prespecified task, eliciting confidence against that task's explicit correctness criterion and evidence requirements will yield more informative verbalized confidence rankings than a generic confidence request, even when both scores receive the same post-hoc calibration method. The task alignment is defined in advance from the outcome rubric, rather than selected through unrestricted prompt search.",
+        "reasoning": "Verbalized confidence is inexpensive, but the supplied literature says its reliability depends strongly on prompting, while factual confidence can be unstable under meaning-preserving input variation. A useful test must distinguish information in the elicited score from gains due merely to fitting a calibration map. Defining a task-aligned prompt from the adjudication rubric, then comparing it with a generic prompt under identical calibration capacity and fully separated data splits, tests whether elicitation changes the ordering of more- and less-reliable answers. This narrows the claim to ranking and decision utility, while also measuring calibration rather than treating lower ECE alone as proof of better uncertainty estimates.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cOn Verbalized Confidence Scores for LLMs\u201d reports that reliability varies with prompt method and that some methods can produce well-calibrated scores.",
+          "The supplied abstract for \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs, motivating explicit evaluation of robustness rather than assuming confidence is stable."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that rubric-aligned confidence elicitation improves ranking over generic verbalized confidence after equivalent post-hoc calibration.",
+          "Task-aligned wording may encourage a model to follow a response convention without adding information about correctness, and gains may fail to transfer to changed task wording or domains.",
+          "Even separated data splits can yield uncertain estimates when the number of labeled examples is small; ECE in particular can be sensitive to sample size and binning."
+        ],
+        "testable_prediction": "For each prespecified QA task, construct one rubric-aligned confidence prompt that asks for the probability that the submitted answer satisfies the task's stated correctness criterion, and a generic prompt requesting the same numerical probability. On separate data, select among a small preregistered set of rubric-aligned variants; fit the same low-capacity calibration mapping for both prompt conditions on a second split; evaluate once on a third, disjoint split. Keep model, answer-generation prompt, decoding settings, score scale, and calibration method fixed. The primary prediction is higher AUROC and lower risk at matched coverage for the rubric-aligned scores than for calibrated generic scores; also report Brier score, log loss, calibration slope/intercept, and adaptive-bin ECE with confidence intervals. Test robustness on meaning-preserving paraphrases of held-out questions and report results separately rather than pooling them. Include uncalibrated generic and rubric-aligned scores as controls; if calibration improves ECE but not ranking or risk-coverage performance relative to the calibrated generic control, that does not support the task-alignment claim.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Randomized communication interventions can support more stable out-of-sample calibration of multi-agent confidence",
+        "description": "For multi-agent LLM systems, confidence calibrated using error-dependence estimates from randomized communication-versus-isolation experiments will be more reliable on held-out queries than confidence calibrated from vote share alone, provided the dependence estimates are pooled and regularized. The estimand is the change in joint error dependence under a specified communication protocol, not a per-query counterfactual graph comparison.",
+        "reasoning": "Communication may make agents' errors dependent, so identical vote shares need not imply identical reliability. The supplied CAGE-CAL abstract describes this problem and reports improved reliability discrimination with competitive ECE, but does not establish that its counterfactual dependence estimates identify communication's effect or remain stable with limited data. A more testable approach is to randomize communication exposure across repeated instances of calibration queries, hold agent configuration and communication protocol fixed, estimate dependence changes at the protocol level, and assess their value on disjoint queries. Shrinkage toward zero and uncertainty-aware use of dependence features address noisy estimates. Discrimination and calibration must be evaluated separately because improvement in one does not establish improvement in the other.",
+        "supporting_evidence": [
+          "The supplied abstract for \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d states that communication can induce correlated failures and false consensus, and reports improved reliability discrimination with competitive ECE; these are abstract-level claims, not independently verified results here.",
+          "The supplied abstract for \u201cCan You Trust LLM Judgments? Reliability of LLM-as-a-Judge\u201d highlights the importance of multiple samples when evaluating stochastic LLM judgments, supporting repeated measurements rather than reliance on a single run."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that dependence estimates are accurate at realistic calibration-set sizes or transfer across models, tasks, or communication protocols.",
+          "Randomized communication may alter answer distributions and task performance as well as dependence; the proposed estimate is therefore the total effect of the specified communication intervention, not a mechanism-specific causal effect.",
+          "Pooling and shrinkage can reduce variance but may also obscure genuine dependence differences between tasks or topologies."
+        ],
+        "testable_prediction": "Randomly assign repeated runs of calibration queries to a prespecified communication protocol or an isolation condition, keeping model versions, agent count, prompts, decoding settings, and task inputs fixed; use separate query sets for estimating protocol-level dependence, fitting the confidence calibrator, and final evaluation. Compare a vote-share-only calibrator with an otherwise identical calibrator that adds regularized dependence features. On held-out queries under the communication protocol, the dependence-feature model is predicted to improve Brier score and log loss and to improve or preserve calibration slope/intercept; report adaptive-bin ECE with uncertainty intervals as a secondary calibration metric and AUROC for correctness discrimination separately. Use bootstrap intervals over queries and report gains by calibration-set size and protocol. The prediction is that gains are largest when the randomized experiment shows a reproducible increase in joint error dependence, and are absent or uncertain when dependence estimates are noisy.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The core claim is plausible: sensitivity to meaning-preserving rephrasings can reveal wording dependence that a single confidence score hides.",
+          "The prediction can be evaluated on held-out factual QA using standard calibration and selective-prediction metrics.",
+          "The description acknowledges important confounds, including ambiguity, difficulty changes, and paraphrase coverage."
+        ],
+        "weaknesses": [
+          "Paraphrase instability is not specific to factual uncertainty; it can reflect changes in linguistic difficulty, implied scope, or answer format even when paraphrases are intended to preserve meaning.",
+          "The hypothesis does not establish that reducing confidence for unstable answers improves calibration rather than merely reducing confidence indiscriminately.",
+          "Results may depend heavily on how paraphrases are generated, verified, and aggregated; a narrow paraphrase set could miss relevant variation or introduce artifacts.",
+          "The supporting study's claims are not independently substantiated in the supplied material, and no quantitative evidence is provided for the proposed signal."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A lower error rate among high-confidence answers can be obtained trivially by lowering confidence or abstaining more often; evaluation must control for coverage and compare calibration at matched coverage.",
+          "The study must distinguish semantic paraphrase instability from difficulty and ambiguity effects, or the proposed signal may measure question sensitivity rather than fragile factual knowledge."
+        ],
+        "recommendation": "Worth testing as an auxiliary calibration feature, but the claim that it adds useful information beyond difficulty and ambiguity controls remains unestablished."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The concern that communication can make agent errors correlated is reasonable, and vote share alone does not encode dependence.",
+          "The proposal identifies a measurable comparison\u2014dependence under communication versus a no-communication condition\u2014and specifies relevant outcome metrics.",
+          "The description recognizes sample-size and generalization limitations."
+        ],
+        "weaknesses": [
+          "The cited abstract is the main evidential basis, but its claims and reported benchmark results cannot be verified from the supplied description; the hypothesis may largely restate an existing method rather than establish a new contribution.",
+          "Estimating counterfactual no-communication dependence is difficult: removing communication may also change answer distributions, reasoning, and task difficulty, so the resulting difference need not isolate communication-induced dependence.",
+          "Pairwise or group-level dependence estimates can be noisy and unstable with limited repeated tasks, and the proposal does not specify how these estimates avoid overfitting.",
+          "Better reliability discrimination does not necessarily imply lower calibration error; these are distinct properties and may trade off."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 3.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The causal interpretation of observed-versus-counterfactual dependence is underdetermined unless communication and no-communication conditions are carefully matched and randomized.",
+          "The predicted benefit is conditional on dependence estimates being accurate and transferable; the hypothesis does not establish that this is feasible at realistic sample sizes or across changing tasks."
+        ],
+        "recommendation": "The underlying problem is credible, but the claimed solution appears close to the cited existing method and its counterfactual dependence estimates require stronger identification and validation."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "Prompting and verbalized confidence are inexpensive to test and can be compared against task-specific held-out outcomes.",
+          "The hypothesis recognizes prompt sensitivity and the risk that confidence language reflects response conventions rather than correctness.",
+          "Risk-versus-coverage is a useful complement to calibration error for evaluating confidence estimates."
+        ],
+        "weaknesses": [
+          "The claim is broad and close to a routine calibration procedure: selecting a prompt and calibrating scores on labeled examples can improve in-distribution calibration without showing that verbalized confidence itself is informative.",
+          "Prompt selection and calibration on the same examples would create selection bias and overfitting; the description's reference to calibration data and held-out tasks leaves the data splits insufficiently specified.",
+          "Expected calibration error is sensitive to binning and sample size, and improvement in ECE alone would not demonstrate better ranking or useful uncertainty estimates.",
+          "No specific task-matching mechanism or evidence is supplied to distinguish the proposal from ordinary prompt search and post-hoc calibration."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 2.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A fair test requires separate data for prompt selection, calibration fitting, and final evaluation; otherwise the predicted gains may be artifacts of reuse.",
+          "The comparison must include calibrated generic confidence and control for calibration method and capacity, or any gain cannot be attributed to task-matched elicitation."
+        ],
+        "recommendation": "Straightforward to test, but as stated it is mostly an empirical prompt-selection and post-hoc calibration claim, with limited novelty and substantial risk of overstating gains from in-sample tuning."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The hypothesis defines a protocol-level estimand and avoids claiming identification of per-query counterfactual dependence.",
+          "Randomized communication exposure, fixed agent settings, and disjoint estimation, fitting, and evaluation sets make the proposed comparison substantially more rigorous than observational comparisons.",
+          "It appropriately distinguishes calibration from discrimination and proposes proper scoring rules alongside calibration and ranking metrics.",
+          "The limitations acknowledge that communication can change answer distributions and task performance, and that pooling may conceal heterogeneity."
+        ],
+        "weaknesses": [
+          "The central predicted benefit is not entailed by detecting changed joint error dependence: dependence estimates may add little conditional information about correctness beyond vote share, or may be too noisy to improve held-out predictions.",
+          "Pooling and shrinkage are plausible variance-control choices but are not specified sufficiently to determine how task and protocol heterogeneity will be handled.",
+          "The evidence cited is abstract-level and does not independently substantiate performance or establish that the proposed dependence features generalize.",
+          "A single communication protocol and model configuration would support only a narrow protocol-specific conclusion, not broad claims about multi-agent systems."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The predicted improvement in Brier score and log loss is stronger than the mechanism warrants; reproducible increased dependence does not guarantee incremental predictive value.",
+          "Repeated runs on the same queries are not independent observations. Splits and uncertainty estimates must account for query-level clustering and stochastic run variation to avoid overstated precision.",
+          "The proposal should distinguish performance under the communication condition from transport to other conditions; evaluation only under the communication protocol cannot establish general transfer."
+        ],
+        "recommendation": "Testable and reasonably motivated, but the expected predictive gain remains speculative. Treat it as a protocol-specific empirical hypothesis and interpret null or heterogeneous results as plausible, not anomalous."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The hypothesis operationalizes task alignment using a prespecified outcome rubric rather than unrestricted prompt search.",
+          "It correctly separates ranking and decision utility from calibration, and recognizes that improved ECE alone would not establish better confidence information.",
+          "The proposed controls and separate prompt-selection, calibration, and evaluation data reduce several common sources of overfitting.",
+          "Testing paraphrase robustness separately is relevant given the stated concern about confidence instability."
+        ],
+        "weaknesses": [
+          "The proposed mechanism is uncertain: asking about rubric criteria may change a score's wording or scale without adding information about answer correctness.",
+          "The cited evidence supports prompt sensitivity and instability, but does not directly support the claim that rubric-aligned elicitation improves ranking after equal post-hoc calibration.",
+          "Task-specific rubric alignment may improve performance only where the rubric is clear and faithfully represented in the prompt; the hypothesis does not establish transfer across tasks or domains.",
+          "The claimed comparison can be sensitive to calibration-map specification and finite labeled data, even when both conditions receive the same nominal calibration method."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A better AUROC or risk-coverage result could arise from prompt-induced changes in response behavior or score variance, rather than improved assessment of correctness; the design should not interpret such gains as evidence of a particular internal confidence mechanism.",
+          "Prompt selection and calibration on distinct splits are sensible, but uncertainty may remain substantial if each task has few labeled examples; multiple tasks and adequate query-level sample sizes are needed for a reliable conclusion.",
+          "The broad wording 'for a prespecified task' risks overgeneralization from one rubric and one task, while the proposed evidence is inherently task-specific."
+        ],
+        "recommendation": "A clear and feasible comparison, but the expected ranking improvement is uncertain and the novelty is modest. Results would support only the tested task, rubric, and prompt conditions unless replicated across independently specified tasks."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4405562067",
+        "title": "Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge",
+        "abstract": "Large Language Models (LLMs) have become increasingly powerful and ubiquitous, but their stochastic nature poses challenges to the reliability of their outputs. While deterministic settings can improve consistency, they do not guarantee reliability, as a single sample from the model's probability distribution can still be misleading. Building upon the concept of LLM-as-a-judge, we introduce a novel framework for rigorously evaluating the reliability of LLM judgments, leveraging McDonald's omega. We evaluate the reliability of LLMs when judging the outputs of other LLMs on standard single-turn and multi-turn benchmarks, simultaneously investigating the impact of temperature on reliability. By analyzing these results, we demonstrate the limitations of fixed randomness and the importance of considering multiple samples, which we show has significant implications for downstream applications. Our findings highlight the need for a nuanced understanding of LLM reliability and the potential risks associated with over-reliance on single-shot evaluations. This work provides a crucial step towards building more trustworthy and reliable LLM-based systems and applications.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2412.12509",
+        "cited_by_count": 116
+      },
+      {
+        "id": "https://openalex.org/W7163013643",
+        "title": "Counterfactual Graph for Multi-Agent LLM Calibration",
+        "abstract": "Multi-agent LLM systems often treat agreement as evidence: when many agents in a panel give the same answer, that answer is assumed to be more reliable. We show that this assumption can fail after agents communicate. Communication can induce correlated failures and false consensus, so the same vote share may reflect reliable agreement in one topology but over-confidence in another. We propose CAGE-CAL, a counterfactual agent-graph calibration framework for multi-agent LLMs. For each query, CAGE-CAL compares an observed post-communication agent graph with a matched counterfactual no-communication graph, capturing both pairwise failure correlations and group-level dependencies. Rather than simply counting how many agents agree, CAGE-CAL estimates the counterfactual shift between observed and no-communication dependence, and calibrates confidence accordingly. Across five benchmarks, CAGE-CAL improves reliability discrimination with competitive ECE, and its calibrated confidence further improves topology selection over the best fixed-topology strategy.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2605.30653",
+        "cited_by_count": 15
+      },
+      {
+        "id": "https://openalex.org/W4402672057",
+        "title": "Factual Confidence of LLMs: on Reliability and Robustness of Current Estimators",
+        "abstract": "Large Language Models (LLMs) tend to be unreliable on fact-based answers. To address this problem, NLP researchers have proposed a range of techniques to estimate LLM\u2019s confidence over facts. However, due to the lack of a systematic comparison, it is not clear how the different methods compare to one other. To fill this gap, we present a rigorous survey and empirical comparison of estimators of factual confidence. We define an experimental framework allowing for fair comparison, covering both fact-verification and QA. Our experiments across a series of LLMs indicate that trained hidden-state probes provide the most reliable confidence estimates; albeit at the expense of requiring access to weights and supervision data. We also conduct a deeper assessment of the methods, in which we measure the consistency of model behavior under meaning-preserving variations in the input. We find that the factual confidence of LLMs is often unstable across semantically equivalent inputs, suggesting there is much room for improvement for the stability of models\u2019 parametric knowledge.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.18653/v1/2024.acl-long.250",
+        "cited_by_count": 106
+      },
+      {
+        "id": "https://openalex.org/W4394906844",
+        "title": "Confidence Calibration and Rationalization for LLMs via Multi-Agent Deliberation",
+        "abstract": "Uncertainty estimation is a significant issue for current large language models (LLMs) that are generally poorly calibrated and over-confident, especially with reinforcement learning from human feedback (RLHF). Unlike humans, whose decisions and confidences not only stem from intrinsic beliefs but can also be adjusted through daily observations, existing calibration methods for LLMs focus on estimating or eliciting individual confidence without taking full advantage of the \"Collective Wisdom\": the interaction among multiple LLMs that can collectively improve both accuracy and calibration. In this work, we propose Collaborative Calibration, a post-hoc training-free calibration strategy that leverages the collaborative and expressive capabilities of multiple tool-augmented LLM agents in a simulated group deliberation process. We demonstrate the effectiveness of Collaborative Calibration on generative QA tasks across various domains, showing its potential in harnessing the rationalization of collectively calibrated confidence assessments and improving the reliability of model predictions.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2404.09127",
+        "cited_by_count": 44
+      },
+      {
+        "id": "https://openalex.org/W4405630972",
+        "title": "On Verbalized Confidence Scores for LLMs",
+        "abstract": "The rise of large language models (LLMs) and their tight integration into our daily life make it essential to dedicate efforts towards their trustworthiness. Uncertainty quantification for LLMs can establish more human trust into their responses, but also allows LLM agents to make more informed decisions based on each other's uncertainty. To estimate the uncertainty in a response, internal token logits, task-specific proxy models, or sampling of multiple responses are commonly used. This work focuses on asking the LLM itself to verbalize its uncertainty with a confidence score as part of its output tokens, which is a promising way for prompt- and model-agnostic uncertainty quantification with low overhead. Using an extensive benchmark, we assess the reliability of verbalized confidence scores with respect to different datasets, models, and prompt methods. Our results reveal that the reliability of these scores strongly depends on how the model is asked, but also that it is possible to extract well-calibrated confidence scores with certain prompt methods. We argue that verbalized confidence scores can become a simple but effective and versatile uncertainty quantification method in the future. Our code is available at https://github.com/danielyxyang/llm-verbalized-uq.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2412.14737",
+        "cited_by_count": 132
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.22,
+        "explanation": "Both aim to improve confidence calibration, but H1 uses an individual answer\u2019s stability across paraphrases, whereas H2 adjusts for dependence among multiple agents\u2019 errors and communication."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.35,
+        "explanation": "Both seek better-calibrated factual confidence, but H1 derives evidence from confidence or answer consistency under paraphrase, while H3 improves confidence elicitation through task-matched prompts and held-out calibration."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.2,
+        "explanation": "Both concern confidence calibration in LLM settings, but H2 addresses correlated evidence from multiple agents, whereas H3 addresses how a single model is prompted to report confidence and how that report is calibrated."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.25,
+        "explanation": "Both concern improving confidence estimates in LLM systems, but they target different mechanisms and outcomes. E1_1 uses randomized communication-versus-isolation experiments to estimate dependence among agents\u2019 errors and improve out-of-sample calibration; E1_2 compares task-aligned with generic confidence elicitation to improve confidence ranking under equal calibration. Their shared focus on confidence is broad rather than a shared core hypothesis."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how LLM confidence calibration can improve reliability, distinguishing better probability calibration from better identification of which answers are likely to be correct.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "For a prespecified task, eliciting confidence against that task's explicit correctness rubric may produce more useful confidence rankings than a generic confidence request, even when both are calibrated using the same method and separate data.",
+      "why_it_is_promising": [
+        "It isolates a specific, inexpensive intervention\u2014how confidence is elicited\u2014and proposes a controlled comparison with calibrated generic confidence, rather than attributing gains to calibration alone.",
+        "The rubric is specified before prompt selection, and separate selection, calibration, and evaluation splits help limit prompt-search and fitting bias.",
+        "It evaluates ranking and selective-prediction utility as well as calibration, avoiding the mistake of treating a lower ECE by itself as evidence of more useful confidence.",
+        "It is directly testable and can produce a meaningful null result: task-aligned elicitation may fail to add information once both scores receive equivalent calibration."
+      ],
+      "major_remaining_concerns": [
+        "The supplied evidence supports the general concern that confidence reports can be prompt-sensitive, but does not directly establish that rubric alignment improves correctness ranking after equal post-hoc calibration. The predicted benefit remains speculative.",
+        "A gain could reflect changes in score scale, variance, or response conventions rather than improved assessment of correctness. Such a result would support the practical prompt comparison, not a particular claim about the model's internal confidence.",
+        "Results may depend on how clear and faithfully represented the rubric is. A result on one task would not establish transfer to other tasks, domains, or rubrics.",
+        "Calibration-map choice and limited labeled data can affect the comparison; adequate evaluation sample sizes and uncertainty estimates are necessary.",
+        "Meaning-preserving paraphrases can alter perceived difficulty, scope, or answer format. Paraphrase robustness should be evaluated separately and should not be treated as a clean measure of factual uncertainty without those caveats."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: In multi-agent systems, protocol-level estimates of error dependence from randomized communication-versus-isolation comparisons may improve held-out confidence estimates beyond vote share alone. This is a credible alternative, but its incremental predictive value is uncertain, and the result may be specific to the tested protocol and configuration.",
+        "The reviewed paraphrase-instability hypothesis: confidence variation across meaning-preserving rephrasings may provide an auxiliary signal for selective prediction. It remains unclear whether that signal adds value beyond ambiguity and difficulty controls or improves performance at matched coverage."
+      ],
+      "unresolved_questions": [
+        "Does rubric-aligned elicitation improve ranking or risk at matched coverage across multiple independently specified tasks, or only for particular prompts and rubrics?",
+        "If it helps, does the improvement persist with small calibration sets and under different reasonable calibration-map specifications?",
+        "Do any gains survive meaning-preserving paraphrases, and can they be separated from effects of linguistic difficulty or ambiguity?",
+        "For multi-agent systems, do randomized communication-derived dependence features add predictive information beyond vote share at realistic sample sizes, and do they transfer beyond the communication protocol used to estimate them?",
+        "Which metric best captures the intended reliability benefit in practice: probability accuracy, discrimination, or decision utility under a specified abstention cost?"
+      ],
+      "recommended_experiment": "Run a preregistered, multi-task comparison using several tasks with independently written, explicit adjudication rubrics. For each task, hold answer generation, model, decoding, and scoring scale constant while eliciting confidence with either a generic prompt or a rubric-aligned prompt. Select among only a small, preregistered set of aligned variants on one split; fit the same low-capacity calibration method separately for each condition on a second split; and evaluate once on a disjoint third split. Keep question families and any paraphrase variants grouped across splits to avoid leakage. Compare calibrated aligned and calibrated generic scores on AUROC and risk at matched coverage as primary ranking and decision measures; report Brier score, log loss, calibration slope/intercept, and adaptive-bin ECE with query-clustered uncertainty intervals as complementary measures. Include uncalibrated controls. Evaluate paraphrase robustness separately, with paraphrases checked for semantic equivalence and results reported by task. Interpret improvements as evidence for the tested elicitation procedure only, not as proof of a specific internal confidence mechanism.",
+      "overall_assessment": "E1_2 is the strongest overall starting point because it makes a relatively narrow, fair, and falsifiable comparison with explicit controls; that judgment reflects experimental clarity and not proof that the hypothesis is correct. Its expected advantage is uncertain, and its novelty is modest. A positive result would support rubric-aligned confidence elicitation under the tested tasks and setup, not a general claim about LLM reliability. E1_1 addresses a consequential problem and offers a more system-level alternative, but its proposed benefit depends on noisy dependence estimates adding information beyond vote share. Both lines merit empirical testing, with conclusions kept specific to the conditions evaluated."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H2",
+            "title": "Correcting for communication-induced error dependence improves multi-agent confidence",
+            "description": "In multi-agent LLM systems, calibrate confidence using estimated dependence between agents\u2019 errors\u2014including the change in dependence associated with communication\u2014instead of treating agent agreement as independent evidence.",
+            "reasoning": "Agreement can be misleading when agents share information and consequently make correlated errors. The retrieved CAGE-CAL abstract describes comparing observed communication graphs with matched no-communication counterfactuals to estimate dependence shifts, and reports improved reliability discrimination with competitive calibration error across its benchmarks. This motivates the testable claim that explicitly accounting for dependence will make confidence better reflect correctness than vote share alone.",
+            "supporting_evidence": [
+              "The retrieved \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d abstract states that communication can induce correlated failures and false consensus, making identical vote shares differ in reliability across topologies.",
+              "The same abstract reports that CAGE-CAL estimates dependence changes against a counterfactual no-communication graph and improves reliability discrimination with competitive ECE."
+            ],
+            "contradictory_evidence": [
+              "The benefit may depend on having enough repeated queries or other data to estimate pairwise and group-level error dependencies accurately.",
+              "The retrieved abstract does not establish that the method generalizes to every agent architecture, task, or communication protocol."
+            ],
+            "testable_prediction": "Across tasks and communication topologies, compare confidence based on vote share alone with confidence calibrated using observed-versus-no-communication dependence features. The hypothesis predicts better discrimination of correct from incorrect group answers and lower or comparable ECE, particularly in settings where communication increases correlated errors.",
+            "elo_rating": 1031.9660918698307,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Task-matched verbalized confidence prompts improve low-cost calibration",
+            "description": "A task-matched prompt for eliciting numerical verbalized confidence, followed by calibration on held-out examples, will yield more reliable confidence estimates than a generic request for a confidence score.",
+            "reasoning": "Verbalized confidence is an inexpensive, model-agnostic alternative to methods that use internal logits or repeated sampling. However, the retrieved evaluation reports that its reliability depends strongly on how the model is prompted, while also finding that some prompting methods can produce well-calibrated scores. This supports testing whether selecting and calibrating an elicitation prompt for a particular task improves the usefulness of verbalized confidence.",
+            "supporting_evidence": [
+              "The retrieved \u201cOn Verbalized Confidence Scores for LLMs\u201d abstract reports that reliability varies strongly with prompting and that certain prompt methods can elicit well-calibrated scores.",
+              "The retrieved \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d abstract notes that some strong confidence estimators, such as hidden-state probes, require access to model weights and supervision, making lower-overhead alternatives worth evaluating."
+            ],
+            "contradictory_evidence": [
+              "Prompt-level gains may not transfer across models, datasets, or task types, so task-matched calibration may need frequent revalidation.",
+              "Verbalized confidence may reflect learned response conventions or prompt compliance rather than a stable estimate of correctness."
+            ],
+            "testable_prediction": "For each of several held-out QA tasks, compare generic verbalized confidence with confidence elicited by a prompt selected on separate calibration data and then calibrated on that data. The hypothesis predicts lower expected calibration error and better risk-versus-coverage performance on the corresponding held-out task, with gains diminishing when the prompt is transferred to a different task.",
+            "elo_rating": 999.2976013366472,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Semantic-invariance calibration detects fragile factual confidence",
+            "description": "Calibrate factual-answer confidence using its stability across meaning-preserving paraphrases: answers whose confidence or content varies substantially across paraphrases should receive lower calibrated confidence.",
+            "reasoning": "A model that is confident in a fact should, in principle, retain similar confidence when the question is rephrased without changing its meaning. The retrieved comparison of factual-confidence estimators reports that confidence can be unstable under meaning-preserving input variations. Using this instability as a calibration signal could identify answers whose apparent confidence depends on wording rather than robust knowledge.",
+            "supporting_evidence": [
+              "The retrieved study \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs.",
+              "That study also reports that trained hidden-state probes were the most reliable estimators in its comparison, though they require model-weight access and supervision; paraphrase stability offers a distinct signal that can be tested without assuming those probes are available."
+            ],
+            "contradictory_evidence": [
+              "Paraphrase-induced changes may reflect genuine ambiguity or differences in question difficulty rather than unreliable knowledge.",
+              "Generating and evaluating multiple paraphrases adds inference cost, and paraphrase sets may fail to represent the range of meaningful rewordings."
+            ],
+            "testable_prediction": "On held-out factual QA, compare confidence calibrated with paraphrase-instability features against the same model\u2019s unadjusted confidence. The hypothesis predicts lower calibration error and lower error rates among high-confidence answers, especially on questions where paraphrased versions produce variable confidence or answers.",
+            "elo_rating": 968.736306793522,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H2",
+          "H3"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The core claim is plausible: sensitivity to meaning-preserving rephrasings can reveal wording dependence that a single confidence score hides.",
+              "The prediction can be evaluated on held-out factual QA using standard calibration and selective-prediction metrics.",
+              "The description acknowledges important confounds, including ambiguity, difficulty changes, and paraphrase coverage."
+            ],
+            "weaknesses": [
+              "Paraphrase instability is not specific to factual uncertainty; it can reflect changes in linguistic difficulty, implied scope, or answer format even when paraphrases are intended to preserve meaning.",
+              "The hypothesis does not establish that reducing confidence for unstable answers improves calibration rather than merely reducing confidence indiscriminately.",
+              "Results may depend heavily on how paraphrases are generated, verified, and aggregated; a narrow paraphrase set could miss relevant variation or introduce artifacts.",
+              "The supporting study's claims are not independently substantiated in the supplied material, and no quantitative evidence is provided for the proposed signal."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 4.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "A lower error rate among high-confidence answers can be obtained trivially by lowering confidence or abstaining more often; evaluation must control for coverage and compare calibration at matched coverage.",
+              "The study must distinguish semantic paraphrase instability from difficulty and ambiguity effects, or the proposed signal may measure question sensitivity rather than fragile factual knowledge."
+            ],
+            "recommendation": "Worth testing as an auxiliary calibration feature, but the claim that it adds useful information beyond difficulty and ambiguity controls remains unestablished."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The concern that communication can make agent errors correlated is reasonable, and vote share alone does not encode dependence.",
+              "The proposal identifies a measurable comparison\u2014dependence under communication versus a no-communication condition\u2014and specifies relevant outcome metrics.",
+              "The description recognizes sample-size and generalization limitations."
+            ],
+            "weaknesses": [
+              "The cited abstract is the main evidential basis, but its claims and reported benchmark results cannot be verified from the supplied description; the hypothesis may largely restate an existing method rather than establish a new contribution.",
+              "Estimating counterfactual no-communication dependence is difficult: removing communication may also change answer distributions, reasoning, and task difficulty, so the resulting difference need not isolate communication-induced dependence.",
+              "Pairwise or group-level dependence estimates can be noisy and unstable with limited repeated tasks, and the proposal does not specify how these estimates avoid overfitting.",
+              "Better reliability discrimination does not necessarily imply lower calibration error; these are distinct properties and may trade off."
+            ],
+            "plausibility_score": 7.0,
+            "novelty_score": 3.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The causal interpretation of observed-versus-counterfactual dependence is underdetermined unless communication and no-communication conditions are carefully matched and randomized.",
+              "The predicted benefit is conditional on dependence estimates being accurate and transferable; the hypothesis does not establish that this is feasible at realistic sample sizes or across changing tasks."
+            ],
+            "recommendation": "The underlying problem is credible, but the claimed solution appears close to the cited existing method and its counterfactual dependence estimates require stronger identification and validation."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "Prompting and verbalized confidence are inexpensive to test and can be compared against task-specific held-out outcomes.",
+              "The hypothesis recognizes prompt sensitivity and the risk that confidence language reflects response conventions rather than correctness.",
+              "Risk-versus-coverage is a useful complement to calibration error for evaluating confidence estimates."
+            ],
+            "weaknesses": [
+              "The claim is broad and close to a routine calibration procedure: selecting a prompt and calibrating scores on labeled examples can improve in-distribution calibration without showing that verbalized confidence itself is informative.",
+              "Prompt selection and calibration on the same examples would create selection bias and overfitting; the description's reference to calibration data and held-out tasks leaves the data splits insufficiently specified.",
+              "Expected calibration error is sensitive to binning and sample size, and improvement in ECE alone would not demonstrate better ranking or useful uncertainty estimates.",
+              "No specific task-matching mechanism or evidence is supplied to distinguish the proposal from ordinary prompt search and post-hoc calibration."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 2.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "A fair test requires separate data for prompt selection, calibration fitting, and final evaluation; otherwise the predicted gains may be artifacts of reuse.",
+              "The comparison must include calibrated generic confidence and control for calibration method and capacity, or any gain cannot be attributed to task-matched elicitation."
+            ],
+            "recommendation": "Straightforward to test, but as stated it is mostly an empirical prompt-selection and post-hoc calibration claim, with limited novelty and substantial risk of overstating gains from in-sample tuning."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.22,
+            "explanation": "Both aim to improve confidence calibration, but H1 uses an individual answer\u2019s stability across paraphrases, whereas H2 adjusts for dependence among multiple agents\u2019 errors and communication."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.35,
+            "explanation": "Both seek better-calibrated factual confidence, but H1 derives evidence from confidence or answer consistency under paraphrase, while H3 improves confidence elicitation through task-matched prompts and held-out calibration."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.2,
+            "explanation": "Both concern confidence calibration in LLM settings, but H2 addresses correlated evidence from multiple agents, whereas H3 addresses how a single model is prompted to report confidence and how that report is calibrated."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Randomized communication interventions can support more stable out-of-sample calibration of multi-agent confidence",
+            "description": "For multi-agent LLM systems, confidence calibrated using error-dependence estimates from randomized communication-versus-isolation experiments will be more reliable on held-out queries than confidence calibrated from vote share alone, provided the dependence estimates are pooled and regularized. The estimand is the change in joint error dependence under a specified communication protocol, not a per-query counterfactual graph comparison.",
+            "reasoning": "Communication may make agents' errors dependent, so identical vote shares need not imply identical reliability. The supplied CAGE-CAL abstract describes this problem and reports improved reliability discrimination with competitive ECE, but does not establish that its counterfactual dependence estimates identify communication's effect or remain stable with limited data. A more testable approach is to randomize communication exposure across repeated instances of calibration queries, hold agent configuration and communication protocol fixed, estimate dependence changes at the protocol level, and assess their value on disjoint queries. Shrinkage toward zero and uncertainty-aware use of dependence features address noisy estimates. Discrimination and calibration must be evaluated separately because improvement in one does not establish improvement in the other.",
+            "supporting_evidence": [
+              "The supplied abstract for \u201cCounterfactual Graph for Multi-Agent LLM Calibration\u201d states that communication can induce correlated failures and false consensus, and reports improved reliability discrimination with competitive ECE; these are abstract-level claims, not independently verified results here.",
+              "The supplied abstract for \u201cCan You Trust LLM Judgments? Reliability of LLM-as-a-Judge\u201d highlights the importance of multiple samples when evaluating stochastic LLM judgments, supporting repeated measurements rather than reliance on a single run."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not establish that dependence estimates are accurate at realistic calibration-set sizes or transfer across models, tasks, or communication protocols.",
+              "Randomized communication may alter answer distributions and task performance as well as dependence; the proposed estimate is therefore the total effect of the specified communication intervention, not a mechanism-specific causal effect.",
+              "Pooling and shrinkage can reduce variance but may also obscure genuine dependence differences between tasks or topologies."
+            ],
+            "testable_prediction": "Randomly assign repeated runs of calibration queries to a prespecified communication protocol or an isolation condition, keeping model versions, agent count, prompts, decoding settings, and task inputs fixed; use separate query sets for estimating protocol-level dependence, fitting the confidence calibrator, and final evaluation. Compare a vote-share-only calibrator with an otherwise identical calibrator that adds regularized dependence features. On held-out queries under the communication protocol, the dependence-feature model is predicted to improve Brier score and log loss and to improve or preserve calibration slope/intercept; report adaptive-bin ECE with uncertainty intervals as a secondary calibration metric and AUROC for correctness discrimination separately. Use bootstrap intervals over queries and report gains by calibration-set size and protocol. The prediction is that gains are largest when the randomized experiment shows a reproducible increase in joint error dependence, and are absent or uncertain when dependence estimates are noisy.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Task-aligned confidence questions improve confidence ranking beyond equally calibrated generic verbal reports",
+            "description": "For a prespecified task, eliciting confidence against that task's explicit correctness criterion and evidence requirements will yield more informative verbalized confidence rankings than a generic confidence request, even when both scores receive the same post-hoc calibration method. The task alignment is defined in advance from the outcome rubric, rather than selected through unrestricted prompt search.",
+            "reasoning": "Verbalized confidence is inexpensive, but the supplied literature says its reliability depends strongly on prompting, while factual confidence can be unstable under meaning-preserving input variation. A useful test must distinguish information in the elicited score from gains due merely to fitting a calibration map. Defining a task-aligned prompt from the adjudication rubric, then comparing it with a generic prompt under identical calibration capacity and fully separated data splits, tests whether elicitation changes the ordering of more- and less-reliable answers. This narrows the claim to ranking and decision utility, while also measuring calibration rather than treating lower ECE alone as proof of better uncertainty estimates.",
+            "supporting_evidence": [
+              "The supplied abstract for \u201cOn Verbalized Confidence Scores for LLMs\u201d reports that reliability varies with prompt method and that some methods can produce well-calibrated scores.",
+              "The supplied abstract for \u201cFactual Confidence of LLMs: on Reliability and Robustness of Current Estimators\u201d reports instability of factual confidence across semantically equivalent inputs, motivating explicit evaluation of robustness rather than assuming confidence is stable."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not establish that rubric-aligned confidence elicitation improves ranking over generic verbalized confidence after equivalent post-hoc calibration.",
+              "Task-aligned wording may encourage a model to follow a response convention without adding information about correctness, and gains may fail to transfer to changed task wording or domains.",
+              "Even separated data splits can yield uncertain estimates when the number of labeled examples is small; ECE in particular can be sensitive to sample size and binning."
+            ],
+            "testable_prediction": "For each prespecified QA task, construct one rubric-aligned confidence prompt that asks for the probability that the submitted answer satisfies the task's stated correctness criterion, and a generic prompt requesting the same numerical probability. On separate data, select among a small preregistered set of rubric-aligned variants; fit the same low-capacity calibration mapping for both prompt conditions on a second split; evaluate once on a third, disjoint split. Keep model, answer-generation prompt, decoding settings, score scale, and calibration method fixed. The primary prediction is higher AUROC and lower risk at matched coverage for the rubric-aligned scores than for calibrated generic scores; also report Brier score, log loss, calibration slope/intercept, and adaptive-bin ECE with confidence intervals. Test robustness on meaning-preserving paraphrases of held-out questions and report results separately rather than pooling them. Include uncalibrated generic and rubric-aligned scores as controls; if calibration improves ECE but not ranking or risk-coverage performance relative to the calibrated generic control, that does not support the task-alignment claim.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

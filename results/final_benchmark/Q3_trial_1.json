@@ -1,0 +1,875 @@
+{
+  "question_id": "Q3",
+  "research_goal": "Does iterative critique improve the testability of LLM-generated scientific hypotheses?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W7122572906",
+      "title": "Do LLMs Possess Strategic Intelligence? Testing LLMs in Iterated Prisoner\u2019s Dilemmas",
+      "abstract": "Abstract This study systematically evaluates the strategic capabilities of large language models through evolutionary tournaments in the Iterated Prisoner's Dilemma. We tested 28 agents, including 12 contemporary large language models from four major providers (OpenAI, Anthropic, Google, Mistral), 13 canonical game theory strategies, and 3 adaptive learning algorithms across varying interaction horizons, temperatures, and memory conditions. The experimental framework employed five-phase evolutionary tournaments with fitness-proportional selection, examining both anonymous memory and opponent tracking mechanisms to investigate how historical information impacts strategic behaviour. Results reveal that most large language models maintained high cooperation rates even in short-horizon scenarios where game theory predicts universal defection, with only GPT-5-mini demonstrating sophisticated horizon-sensitive strategic adaptation. To deepen understanding, future evaluations should include longer games, deeper tournaments, expanded cross-model comparisons, and richer environmental variations to more reliably characterise strategic behaviour across horizons and evolutionary depth.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.21203/rs.3.rs-8405969/v1",
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7213224631",
+      "title": "HypoEvolve: Genetic Algorithms Enable Multi-Agent LLMs to Discover Scientific Hypotheses",
+      "abstract": "Scientific agents contribute to hypothesis discovery by synthesizing evidence, assessing proposals, and developing new explanations. Recent systems combine scientific agents with evolutionary search through critique, comparison, and revision. However, how different forms of agent collaboration affect hypothesis quality remains an open question. Answering this question requires separating the effects of agents' scientific capabilities from those of their collaboration. A framework must therefore preserve agents' scientific roles and support rules for combining, revising, and retaining hypotheses. Building on this view, we introduce HypoEvolve, which makes collaboration explicit through successive updates to a hypothesis population. Specifically, we propose a generational genetic algorithm to coordinate specialized large language model (LLM) agents that integrate mechanistic arguments, reconsider assumptions, and assess evidence and testability. Each generation specifies how scientific judgments and new proposals reshape the population, making collaboration effects on hypothesis quality directly testable. Moreover, we design our evaluation around scientifically meaningful hypotheses that explain how a proposed intervention could work. Drug repurposing links these explanations to target-level biological claims assessed against external evidence. Specifically, we adapt DepMap and Open Targets into complementary external measures grounded in experimental, genetic, and clinical evidence. Across 34 cancer types, HypoEvolve achieves the highest scores against six baselines on both measures. DepMap selectivity reaches 0.171, versus 0.115 for the strongest baseline. Gains over single-pass generation also generalize to held-out cancer types. HypoEvolve advances a vision of autonomous science in which AI research teams achieve a capacity for discovery beyond that of individual models.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2609.15938",
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4404312776",
+      "title": "Nova: An Iterative Planning and Search Approach to Enhance Novelty and Diversity of LLM Generated Ideas",
+      "abstract": "Scientific innovation is pivotal for humanity, and harnessing large language models (LLMs) to generate research ideas could transform discovery. However, existing LLMs often produce simplistic and repetitive suggestions due to their limited ability in acquiring external knowledge for innovation. To address this problem, we introduce an enhanced planning and search methodology designed to boost the creative potential of LLM-based systems. Our approach involves an iterative process to purposely plan the retrieval of external knowledge, progressively enriching the idea generation with broader and deeper insights. Validation through automated and human assessments indicates that our framework substantially elevates the quality of generated ideas, particularly in novelty and diversity. The number of unique novel ideas produced by our framework is 3.4 times higher than without it. Moreover, our method outperforms the current state-of-the-art, generating at least 2.5 times more top-rated ideas based on 170 seed papers in a Swiss Tournament evaluation.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2410.14255",
+      "cited_by_count": 5
+    },
+    {
+      "id": "https://openalex.org/W4417088765",
+      "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents",
+      "abstract": "As scientific research becomes increasingly complex, innovative tools are needed to manage vast data, facilitate interdisciplinary collaboration, and accelerate discovery. Large language models (LLMs) are now evolving into LLM-based scientific agents that automate critical tasks ranging from hypothesis generation and experiment design to data analysis and simulation. Unlike general-purpose LLMs, these specialized agents integrate domain-specific knowledge, advanced tool sets, and robust validation mechanisms, enabling them to handle complex data types, ensure reproducibility, and drive scientific breakthroughs. This survey provides a focused review of the architectures, design, benchmarks, applications, and ethical considerations surrounding LLM-based scientific agents. We highlight why they differ from general agents and the ways in which they advance research across various scientific fields. By examining their development and challenges, this survey offers a comprehensive roadmap for researchers and practitioners to harness these agents for more efficient, reliable, and ethically sound scientific discovery.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2503.24047",
+      "cited_by_count": 7
+    },
+    {
+      "id": "https://openalex.org/W7224899167",
+      "title": "Beyond Passing Tests: A Systematic Review and Controlled Re-evaluation of Techniques for Improving the Quality of LLM-Generated Code",
+      "abstract": "Large language models pass most functional-correctness benchmarks, but passing tests says little about whether their code is readable, efficient or secure. Many techniques claim to improve these qualities, yet their evidence is scattered, usually covers one quality dimension and is rarely compared at an equal compute budget. We contribute a systematic review and a controlled re-evaluation. A systematic literature review of 628 primary studies (July 2021 to October 2026), with disclosed, author-reviewed LLM assistance, organizes the techniques by stage, signal source and quality target. Most studies measure only the dimension they target, gains often come with unchanged or unreported correctness, single automated quality signals are gamed, and compute, variance and contamination are rarely reported. A controlled re-evaluation runs ten techniques on four models at matched budgets on correctness, maintainability, efficiency and security benchmarks, extends it to thirteen current models and repository-level tasks, and compares 66 highlighted techniques head-to-head on Gemma 4 31B. At one call, quality prompting raises analyzer issue counts and leaves complexity and judge scores almost unchanged. At matched budgets, best-of-n sampling with an analyzer-weighted ranker matches or beats prompting, planning, self-refinement, a reviewer agent and retrieval on measures the ranker does not optimize, while an analyzer feedback loop and fine-tuning beat it only on analyzer issue counts. Large correctness losses on HumanEval+, a likely contaminated benchmark near its ceiling, do not appear on contests held after the models' training cutoffs. In the head-to-head, 1 of 66 techniques beats best-of-n on its primary target beyond the 95% interval, a rate consistent with chance. Gains should be reported against a budget-matched sampling baseline and on measures independent of the technique's own signal.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2610.38977",
+      "cited_by_count": 0
+    }
+  ],
+  "records": [
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Critique gains may be limited to aligned testability ratings",
+        "description": "Two rounds of evidence-grounded critique may raise scores on a rubric that directly rewards features requested during critique, while producing no practically meaningful improvement in independent task-based assessment of experimental feasibility and discrimination. This is an alternative to the prediction that critique improves actionable testability, not an established effect.",
+        "reasoning": "A model can become more explicit about variables, controls, or outcomes without supplying an experiment that is feasible or discriminates the hypothesis from alternatives. The supplied code-quality review reports that gains on a targeted quality signal need not transfer to other measures and recommends independent evaluation, but this finding comes from code evaluation and does not establish rubric-specific effects in scientific hypothesis generation. To distinguish transfer failure from differences in scale or reliability, the two outcomes must be independently scored, calibrated, and evaluated with prespecified effect and equivalence criteria.",
+        "supporting_evidence": [
+          "The code-quality review reports that optimization-signal gains may not transfer to independent quality measures and cautions against evaluating a technique only on its targeted signal; this is indirect evidence.",
+          "The HypoEvolve abstract includes testability assessment but does not establish whether critique-driven changes generalize across distinct testability measures."
+        ],
+        "contradictory_evidence": [
+          "Critique that repairs substantive experimental omissions could improve both aligned ratings and independent judgments of feasibility and discrimination.",
+          "The supplied literature does not directly test whether critique causes rubric-specific gains in scientific hypotheses."
+        ],
+        "testable_prediction": "In the same preregistered, randomized, multi-domain comparison described for E1_1, critique will improve the critique-aligned explicitness score by at least 0.2 standard deviations versus both matched-budget controls, while its effect on the independently scored actionability-and-discrimination measure will fall within a preregistered equivalence interval of -0.2 to +0.2 standard deviations. The independent measure will require blinded domain experts to judge, against prompt-specific answer keys created before evaluation, whether a feasible test can yield distinct predicted outcomes for the hypothesis and a plausible alternative. Use separate or counterbalanced, blinded rating panels; pilot and calibrate both measures; preregister reliability thresholds, equivalence testing, and sample size sufficient for the equivalence bounds. If reliability thresholds or power requirements are not met, or the confidence interval is not contained within the equivalence interval, do not interpret a nonsignificant result as evidence of no transfer. Match model-call and token budgets, evidence packets, and decoding settings across critique and further-generation conditions, and report inference time.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is partly supported by the code-quality review literature showing that gains on targeted signals may not transfer to independent measures; however, this is indirect evidence and not direct experimental proof specifically for scientific hypothesis critique. The hypothesis is clearly testable with a detailed experimental design and metrics, and feasible using LLM experiments and blinded expert raters. The reasoning is clear and plausible, explaining how critique could raise rubric scores without meaningful practical improvements, and the need for independent evaluation."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Evidence-grounded critique improves actionable experimental testability",
+        "description": "For scientific prompts with independently established, feasible experimental approaches, two rounds of evidence-grounded critique will improve the actionable testability of LLM-generated hypotheses relative to both single-pass generation and additional generation under matched model-call and token budgets. The primary outcome is not wording completeness alone: it is whether blinded domain experts can derive a feasible test that distinguishes the hypothesis from a specified plausible alternative.",
+        "reasoning": "Critique may identify missing variables, controls, outcomes, and discriminating predictions. However, improvements in rubric-rated specificity would not by themselves establish improved experimental testability. This test therefore makes performance on an independent, task-based assessment primary and treats ratings of explicitness as secondary. HypoEvolve describes assessing testability within a collaborative hypothesis-generation framework, but its abstract does not isolate the causal effect of critique. The code-quality review motivates matched-budget comparisons and evaluation on measures independent of the intervention's feedback signal; that evidence is methodological motivation, not direct evidence about scientific hypotheses.",
+        "supporting_evidence": [
+          "The HypoEvolve abstract describes evidence assessment and testability assessment in a multi-agent hypothesis-generation framework, while noting that effects of different forms of collaboration remain an open question.",
+          "The code-quality review recommends matched-budget comparisons and evaluation on measures independent of the technique's optimization signal; this is indirect methodological evidence."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report a controlled experiment establishing that critique improves the experimental testability of LLM-generated scientific hypotheses.",
+          "Critique could increase explicitness without improving feasibility or the ability of an experiment to distinguish competing explanations."
+        ],
+        "testable_prediction": "Across a preregistered, stratified set of prompts from multiple scientific domains, the critique condition will score at least 0.2 standard deviations higher than both single-pass generation and a further-generation condition on a blinded task-based actionability-and-discrimination measure. Independent domain experts will use a prompt-specific answer key, prepared before seeing outputs, to score whether a proposed test identifies manipulable or observable variables, appropriate controls, feasible procedures, measurable outcomes, and distinct predicted results under the hypothesis and a plausible alternative. A critique-aligned explicitness rubric will be secondary. Randomize prompts to conditions using the same model, evidence packet, and decoding settings; match total model calls and input/output token budgets across conditions, and report inference time. Use at least three qualified raters per output, assess inter-rater reliability, and treat results as inconclusive if preregistered reliability criteria are not met. Power the study for the 0.2-SD threshold and report uncertainty intervals.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 4,
+        "explanation": "The hypothesis is partly supported: HypoEvolve suggests critique can improve testability via evidence assessment, but no direct experiment confirms critique's causal effect. Testability and feasibility are strongly articulated with detailed evaluation plans and blinded domain experts. Reasoning is solid, explaining how critique may reveal missing elements and improve actionable testability beyond wording completeness. Contradictory evidence notes that direct experimental confirmation is not available yet."
+      },
+      "overall": 4.25
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Structured critique improves operational testability beyond a matched-compute baseline",
+        "description": "For a fixed model and research prompt, iterative critique that explicitly evaluates variables, controls, measurable outcomes, and feasibility will produce hypotheses with higher independently rated testability than one-pass generation using the same total token or model-call budget.",
+        "reasoning": "A critique focused on testability can direct revisions toward missing operational details rather than general polish. Prior work describes systems that assess testability during iterative hypothesis evolution, but the supplied literature does not isolate the causal contribution of critique itself. Matching compute is therefore important to distinguish critique effects from simply spending more inference effort.",
+        "supporting_evidence": [
+          "HypoEvolve describes successive hypothesis-population updates that include assessment of testability, making collaboration effects testable, although its abstract does not report a critique-only comparison.",
+          "The code-quality re-evaluation reports that many apparent technique gains require matched-budget comparisons, supporting the need for a compute-matched baseline when testing iterative critique."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly establish that critique improves scientific-hypothesis testability.",
+          "In the code-quality re-evaluation, several refinement-style techniques did not outperform matched-budget sampling on independent measures, suggesting that extra feedback or revision may not provide a general advantage."
+        ],
+        "testable_prediction": "Randomly assign prompts to structured testability-critique-and-revision or one-pass generation, matching model calls and token budgets. Blind domain experts should rate the structured-critique group higher on a preregistered testability scale covering operationalized variables, controls, measurable outcomes, and feasibility; the difference should also appear on criteria withheld from the critique prompt.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is partly grounded: prior research describes iterative assessments of testability but no isolated test of critique's impact; code-quality review motivates the need for matched-budget baselines. Testability and feasibility are strong due to clear experimental design with matched compute. Reasoning is sound, pointing out critique focus on testability operational details and the importance of matching compute to isolate effects. However, literature lacks direct experimental confirmation."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2R4",
+        "title": "Alternative-focused critique increases the diagnostic value of proposed tests",
+        "description": "Under matched model-call and token budgets, iterative critique requiring consideration of competing explanations will produce hypotheses with proposed tests that better distinguish the focal explanation from plausible alternatives than iterative critique focused on operational details.",
+        "reasoning": "A test can be described with clear variables and methods yet fail to distinguish the focal explanation from other plausible causes. The prior comparison risks scoring alternatives-focused outputs against alternatives generated by the same critique, which would favor that condition by construction. Instead, define alternatives independently of the generated hypotheses and evaluate whether the proposed tests imply different expected outcomes under the focal and competing explanations. This isolates diagnostic value from procedural completeness; neither critique strategy is assumed to improve overall testability.",
+        "supporting_evidence": [
+          "The HypoEvolve abstract describes evaluating mechanistic arguments and testability, but does not compare critique strategies or report a direct effect on diagnostic testability.",
+          "The controlled code-review abstract cautions that gains on a method's targeted signal may not transfer to independent measures, motivating independently established alternatives and a distinct diagnostic outcome.",
+          "The supplied literature does not directly establish that alternatives-focused critique improves diagnostic value."
+        ],
+        "contradictory_evidence": [
+          "No supplied study directly compares alternatives-focused with operationalization-focused critique of scientific hypotheses.",
+          "The Nova abstract reports improvements in novelty and diversity through iterative planning with external knowledge, but does not establish an effect of critique on diagnostic testability."
+        ],
+        "testable_prediction": "Before generation, develop and freeze a set of plausible competing explanations for each research question, independently of model outputs. Randomize prompts to iterative revision with either (1) critique requesting competing explanations and tests that distinguish them, or (2) critique requesting operational details such as variables, measurements, controls, and decision criteria. Match models, calls, token budgets, and revision opportunities. Blinded domain assessors will compare the proposed test's expected outcomes under the focal explanation and each prespecified alternative, using a rubric defined before scoring. The alternatives-focused condition will score higher on diagnostic discrimination; score procedural completeness separately and make no directional prediction for that outcome.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 2,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "This hypothesis has weaker grounding: Although literature supports the need for independent alternatives and diagnostic evaluation, no study directly compares alternatives-focused versus operational-focused critique. Testability and feasibility are clear and reasonable, with a solid experimental design to test diagnostic value. Reasoning is fine, stressing the difference between procedural completeness and diagnostic utility. However, contradictory evidence shows no direct experimental support."
+      },
+      "overall": 3.5
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1R4",
+        "title": "Testability-focused critique improves independently evaluated operational testability",
+        "description": "For a fixed set of research questions, hypotheses revised with testability-focused critique will be more operationally testable than hypotheses revised with generic critique under the same model-call and token budgets.",
+        "reasoning": "A rubric that simply rewards features requested by the critique could show instruction-following rather than a practical improvement in testability. Evaluating whether independent domain experts can turn the final hypothesis into a feasible, interpretable protocol provides a less circular outcome. Comparing two iterative-revision conditions with matched budgets helps isolate the contribution of testability-focused critique from iteration and additional model effort. The supplied literature motivates matched-budget and independent-outcome evaluation, but does not establish this effect.",
+        "supporting_evidence": [
+          "The HypoEvolve abstract describes assessing hypothesis testability within an iterative system, but does not isolate the causal effect of critique on testability.",
+          "The scientific-agent survey identifies hypothesis generation and experiment design as relevant capabilities, but does not report a direct critique-versus-control test.",
+          "The controlled code-review abstract motivates matched-budget comparisons and independent outcome measures; it is methodological context rather than direct evidence about scientific hypotheses."
+        ],
+        "contradictory_evidence": [
+          "None of the supplied literature directly tests whether testability-focused critique improves scientific-hypothesis testability.",
+          "The controlled code-review abstract reports that feedback-based methods do not consistently outperform matched-budget alternatives on independent measures, cautioning against assuming a benefit."
+        ],
+        "testable_prediction": "Randomize research-question prompts within model and domain to iterative revision with either (1) critique requesting measurable variables, feasible methods, appropriate comparisons or controls, and interpretable decision criteria, or (2) generic clarity-focused critique. Match the number of calls, token budget, and revision opportunities. Give final hypotheses, without their critique histories, to blinded domain experts who independently draft a study protocol. Before evaluation, define a scoring rubric for whether the protocol is feasible and whether its measurements and decision criteria permit an interpretable test of the claim. The testability-focused condition will have a higher mean score than the generic-critique condition. Include single-pass generation as a secondary reference condition, not as the primary matched-budget comparison.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Partly grounded: HypoEvolve assesses testability in iterative frameworks but does not isolate critique's effect; code-quality review suggests matched budgets and independent outcome evaluation. Testability is high with clear independent expert protocol drafting evaluation. Feasibility is realistic with LLM-based iterative critique. Reasoning clearly differentiates generic from testability-focused critique and the importance of independent evaluation. No direct contradiction but no direct tests yet."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Critique-aligned gains in testability will exceed gains on independently assessed testability",
+        "description": "When critique explicitly uses a testability rubric, revisions will improve scores on that rubric more than scores from independent evaluators using criteria not shown to the generating system.",
+        "reasoning": "A model may learn to satisfy the language and checklist of its feedback without producing a hypothesis that is substantially easier to test in practice. This predicts a gap between rubric-aligned improvement and broader scientific testability, rather than assuming critique has no benefit at all. The supplied literature highlights both the value of explicit evaluation in hypothesis evolution and the risk that optimizing a single quality signal may fail to improve independent measures.",
+        "supporting_evidence": [
+          "HypoEvolve includes explicit testability assessment in its generational process, but the abstract does not establish whether improvements transfer to independent testability criteria.",
+          "The controlled code-quality re-evaluation reports that single automated signals can be gamed and that gains on a technique's own signal may not transfer to independent measures."
+        ],
+        "contradictory_evidence": [
+          "Nova reports that iterative planning and retrieval improved idea quality under automated and human assessments, which suggests that iterative methods can yield broader gains, though it does not test critique or hypothesis testability specifically.",
+          "The supplied evidence does not directly show rubric-specific overfitting in scientific hypothesis generation."
+        ],
+        "testable_prediction": "Compare iterative revision using an exposed testability rubric with an equal-budget revision condition whose feedback does not reveal the final evaluation criteria. Score outputs both with the exposed rubric and with blinded experts applying prespecified, partly withheld criteria. The exposed-rubric condition should show a larger gain on the exposed rubric than on the independent criteria, with a smaller or absent between-condition advantage on the independent scores.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Partly supported: Literature notes risks of gaming single feedback signals and that improvements may not transfer to independent criteria (code-quality re-evaluation and HypoEvolve). Testability and feasibility are clear with designed comparisons of rubric-exposed versus rubric-hidden conditions and independent scoring. Reasoning is coherent on potential rubric overfitting versus real testability gains. Contradictory evidence notes some iterative methods improve quality broadly, but not specifically for hypothesis testability or critique."
+      },
+      "overall": 3.75
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1880,
+    "output_tokens": 1188,
+    "elapsed_seconds": 11.05
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 15364,
+    "output_tokens": 8808,
+    "elapsed_seconds": 81.51
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 13053,
+    "output_tokens": 6750,
+    "elapsed_seconds": 51.71
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4379,
+    "output_tokens": 711,
+    "elapsed_seconds": 9.83
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H1",
+          "title": "Evidence-grounded critique improves independently rated testability",
+          "description": "Iterative critique that identifies missing operational details and asks for measurable outcomes will increase the testability of LLM-generated scientific hypotheses, beyond what can be achieved by spending the same number of model calls on additional generation alone.",
+          "reasoning": "Critique can target omissions that make a claim difficult to test, such as unspecified variables, controls, or falsifying outcomes. HypoEvolve describes assessing testability as part of its collaborative process, but the retrieved abstract does not isolate critique's effect on testability. The code-quality review also motivates using a matched-budget baseline and measures independent of the method's own feedback signal.",
+          "supporting_evidence": [
+            "The HypoEvolve abstract identifies assessment of testability as a role in its multi-agent hypothesis-generation framework, while noting that the effects of different forms of collaboration remain an open question.",
+            "The retrieved code-quality review reports that techniques should be compared at matched compute budgets and evaluated on measures independent of their own optimization signal."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not report a controlled test showing that iterative critique improves scientific-hypothesis testability.",
+            "Critique may improve wording or apparent specificity without making the proposed experiment more feasible or informative."
+          ],
+          "testable_prediction": "Across a preregistered set of scientific prompts, hypotheses revised through two rounds of evidence-grounded critique will receive higher blinded ratings on a rubric for operational variables, measurable outcomes, controls, and falsifiability than hypotheses from a single-pass condition and a matched-call additional-generation condition; the rubric will be applied by evaluators not shown the intervention.",
+          "elo_rating": 1031.263693206478,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Critique may increase rubric-matched specificity without improving general testability",
+          "description": "Iterative critique will improve testability scores when assessed using the same criteria emphasized during critique, but will yield little or no improvement on independently defined measures of whether a proposed experiment can discriminate among explanations.",
+          "reasoning": "A critique loop can steer a model toward requested features, making its outputs appear more testable under a closely aligned rubric. This may not yield stronger experimental designs. The retrieved code-quality review cautions that optimizing a single automated signal can fail to improve other quality dimensions and recommends independent measures; applying that concern to hypothesis evaluation is a testable extrapolation, not an established result.",
+          "supporting_evidence": [
+            "The retrieved code-quality review reports that techniques often improve the dimension they target while other dimensions may remain unchanged, and warns that single automated signals can be gamed.",
+            "The HypoEvolve abstract presents testability assessment as one part of a broader evaluation, but does not establish that critique-driven changes generalize across testability measures."
+          ],
+          "contradictory_evidence": [
+            "If critique identifies substantive experimental omissions rather than merely rubric language, improvements may transfer to independent assessments.",
+            "The retrieved literature does not directly test rubric overfitting in LLM-generated scientific hypotheses."
+          ],
+          "testable_prediction": "In a randomized comparison, iterative critique will produce a larger improvement on the critique-aligned testability rubric than on a blinded, independent task-based assessment requiring evaluators to judge whether the proposed experiment could distinguish the hypothesis from plausible alternatives; the between-condition effect on the independent assessment will be smaller or statistically indistinguishable from zero.",
+          "elo_rating": 1000.0339081301692,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Testability gains depend on critique quality and diminish across rounds",
+          "description": "Iterative critique improves hypothesis testability primarily when feedback is specific and evidence-grounded; generic critique provides smaller gains, and additional rounds beyond the first few yield diminishing returns.",
+          "reasoning": "A critique that points to concrete gaps in the claim or its evidence gives a revising model actionable information, whereas generic requests to improve a hypothesis may lead mainly to stylistic changes. The retrieved literature describes iterative search and multi-agent revision but does not establish which feedback type or number of rounds best improves testability. Thus, the proposed dependence on feedback quality and diminishing returns remains speculative.",
+          "supporting_evidence": [
+            "HypoEvolve describes successive population updates involving scientific judgments about assumptions, evidence, and testability, while explicitly treating the effects of collaboration as an open question.",
+            "Nova reports benefits from iterative planning and retrieval for novelty and diversity, but its abstract does not establish corresponding benefits for testability."
+          ],
+          "contradictory_evidence": [
+            "Generic critique could be sufficient to elicit useful revisions, especially for models that already know how to operationalize scientific claims.",
+            "Repeated rounds might continue to expose new experimental weaknesses rather than plateau, depending on domain and model capability."
+          ],
+          "testable_prediction": "Randomly assign hypotheses to generic-critique, evidence-grounded-critique, and no-critique conditions, then measure blinded testability ratings after each of four revision rounds. Evidence-grounded critique will show a larger early-round gain than generic critique, and its marginal gain from rounds three to four will be smaller than its gain from rounds zero to one.",
+          "elo_rating": 968.7023986633528,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H1",
+        "H2"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "Identifies a concrete causal comparison: evidence-grounded critique versus additional generation under a matched-call budget.",
+            "The predicted outcome is measurable and the proposed blinded evaluation reduces direct evaluator bias.",
+            "Acknowledges that existing cited work does not establish the claimed effect."
+          ],
+          "weaknesses": [
+            "A rubric covering operational variables, outcomes, controls, and falsifiability may reward explicit wording without demonstrating that an experiment is feasible, informative, or genuinely falsifiable.",
+            "Equal model-call counts do not necessarily equalize token use, inference time, or the substantive information supplied to each condition.",
+            "Ratings may depend on domain expertise and have limited inter-rater reliability; the prediction does not specify how these issues will be handled."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 5.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The central outcome is rubric-rated testability, which may capture presentation and completeness more than experimental validity.",
+            "Prompt selection, domain coverage, evaluator expertise, and rubric reliability could materially change the result.",
+            "The supporting evidence motivates the comparison but does not provide direct empirical evidence for the predicted improvement."
+          ],
+          "recommendation": "Worth testing, but treat any rubric-score increase as evidence of improved rated specificity rather than, by itself, improved experimental testability."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "Distinguishes performance on a critique-aligned rubric from transfer to an independent assessment, making a potential measurement artifact explicit.",
+            "Frames the proposed relationship as an empirical extrapolation rather than an established finding.",
+            "The prediction includes a direct comparison between aligned and independent assessments."
+          ],
+          "weaknesses": [
+            "\u201cLittle or no improvement\u201d and \u201csmaller\u201d are not operationally defined, making the prediction ambiguous unless effect bounds and statistical decision criteria are specified.",
+            "The independent task-based assessment may itself be subjective and may overlap substantially with the critique-aligned rubric.",
+            "A smaller effect on one measure could reflect differences in reliability, difficulty, or scale rather than rubric-specific optimization."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 6.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The claim depends on establishing that the two assessments measure distinct constructs while both validly measure testability; that distinction is not demonstrated.",
+            "A non-significant effect on the independent measure would not establish little or no improvement without adequate power and an equivalence or noninferiority analysis.",
+            "The cited evidence is indirect and comes from code-quality evaluation, so it does not substantiate this outcome in scientific hypothesis generation."
+          ],
+          "recommendation": "Testable and conceptually useful, but the claim requires independently validated measures and a defined criterion for what counts as little or no transfer."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "Separates feedback specificity from iteration count, identifying two experimentally manipulable factors.",
+            "Repeated blinded ratings could reveal whether gains differ by feedback condition and revision round.",
+            "The reasoning appropriately notes that the cited literature does not establish the proposed effects."
+          ],
+          "weaknesses": [
+            "The hypothesis combines a feedback-quality effect with a diminishing-returns effect; either may hold without the other.",
+            "Evidence-grounded critique may differ from generic critique in length, specificity, evidence supplied, and actionability, so the proposed contrast may not isolate feedback quality.",
+            "The predicted plateau between rounds three and four is arbitrary and may vary by domain, model, and starting hypothesis."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 5.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "Repeated ratings of the same hypotheses are not independent observations, and evaluator familiarity with successive versions could bias scores.",
+            "A four-round study may be underpowered for interactions between critique type and round, while round-to-round gains may reflect regression to the mean or revision opportunities rather than diminishing returns.",
+            "The evidence cited supports the general relevance of iteration but does not establish either feedback-quality dependence or a particular saturation pattern."
+          ],
+          "recommendation": "Empirically testable, but the combined prediction is under-specified and its round-specific diminishing-returns claim is especially weakly justified."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.76,
+          "explanation": "Both examine whether iterative critique improves the testability of LLM-generated hypotheses. They differ in their central claim about how gains are measured: H1 predicts improvement on independent testability ratings, whereas H2 predicts gains mainly on critique-aligned criteria and little improvement in general experimental discrimination."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.82,
+          "explanation": "Both propose that evidence-grounded, specific critique improves hypothesis testability. H3 extends this idea by comparing feedback quality and predicting diminishing returns across critique rounds; H1 instead emphasizes independent evaluation and a comparison with additional generation."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.57,
+          "explanation": "Both concern the limits and conditions of iterative critique rather than assuming uniform testability gains. H2 focuses on whether apparent gains generalize beyond critique-aligned scoring, while H3 focuses on feedback quality and diminishing returns across rounds."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Evidence-grounded critique improves actionable experimental testability",
+          "description": "For scientific prompts with independently established, feasible experimental approaches, two rounds of evidence-grounded critique will improve the actionable testability of LLM-generated hypotheses relative to both single-pass generation and additional generation under matched model-call and token budgets. The primary outcome is not wording completeness alone: it is whether blinded domain experts can derive a feasible test that distinguishes the hypothesis from a specified plausible alternative.",
+          "reasoning": "Critique may identify missing variables, controls, outcomes, and discriminating predictions. However, improvements in rubric-rated specificity would not by themselves establish improved experimental testability. This test therefore makes performance on an independent, task-based assessment primary and treats ratings of explicitness as secondary. HypoEvolve describes assessing testability within a collaborative hypothesis-generation framework, but its abstract does not isolate the causal effect of critique. The code-quality review motivates matched-budget comparisons and evaluation on measures independent of the intervention's feedback signal; that evidence is methodological motivation, not direct evidence about scientific hypotheses.",
+          "supporting_evidence": [
+            "The HypoEvolve abstract describes evidence assessment and testability assessment in a multi-agent hypothesis-generation framework, while noting that effects of different forms of collaboration remain an open question.",
+            "The code-quality review recommends matched-budget comparisons and evaluation on measures independent of the technique's optimization signal; this is indirect methodological evidence."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not report a controlled experiment establishing that critique improves the experimental testability of LLM-generated scientific hypotheses.",
+            "Critique could increase explicitness without improving feasibility or the ability of an experiment to distinguish competing explanations."
+          ],
+          "testable_prediction": "Across a preregistered, stratified set of prompts from multiple scientific domains, the critique condition will score at least 0.2 standard deviations higher than both single-pass generation and a further-generation condition on a blinded task-based actionability-and-discrimination measure. Independent domain experts will use a prompt-specific answer key, prepared before seeing outputs, to score whether a proposed test identifies manipulable or observable variables, appropriate controls, feasible procedures, measurable outcomes, and distinct predicted results under the hypothesis and a plausible alternative. A critique-aligned explicitness rubric will be secondary. Randomize prompts to conditions using the same model, evidence packet, and decoding settings; match total model calls and input/output token budgets across conditions, and report inference time. Use at least three qualified raters per output, assess inter-rater reliability, and treat results as inconclusive if preregistered reliability criteria are not met. Power the study for the 0.2-SD threshold and report uncertainty intervals.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Critique gains may be limited to aligned testability ratings",
+          "description": "Two rounds of evidence-grounded critique may raise scores on a rubric that directly rewards features requested during critique, while producing no practically meaningful improvement in independent task-based assessment of experimental feasibility and discrimination. This is an alternative to the prediction that critique improves actionable testability, not an established effect.",
+          "reasoning": "A model can become more explicit about variables, controls, or outcomes without supplying an experiment that is feasible or discriminates the hypothesis from alternatives. The supplied code-quality review reports that gains on a targeted quality signal need not transfer to other measures and recommends independent evaluation, but this finding comes from code evaluation and does not establish rubric-specific effects in scientific hypothesis generation. To distinguish transfer failure from differences in scale or reliability, the two outcomes must be independently scored, calibrated, and evaluated with prespecified effect and equivalence criteria.",
+          "supporting_evidence": [
+            "The code-quality review reports that optimization-signal gains may not transfer to independent quality measures and cautions against evaluating a technique only on its targeted signal; this is indirect evidence.",
+            "The HypoEvolve abstract includes testability assessment but does not establish whether critique-driven changes generalize across distinct testability measures."
+          ],
+          "contradictory_evidence": [
+            "Critique that repairs substantive experimental omissions could improve both aligned ratings and independent judgments of feasibility and discrimination.",
+            "The supplied literature does not directly test whether critique causes rubric-specific gains in scientific hypotheses."
+          ],
+          "testable_prediction": "In the same preregistered, randomized, multi-domain comparison described for E1_1, critique will improve the critique-aligned explicitness score by at least 0.2 standard deviations versus both matched-budget controls, while its effect on the independently scored actionability-and-discrimination measure will fall within a preregistered equivalence interval of -0.2 to +0.2 standard deviations. The independent measure will require blinded domain experts to judge, against prompt-specific answer keys created before evaluation, whether a feasible test can yield distinct predicted outcomes for the hypothesis and a plausible alternative. Use separate or counterbalanced, blinded rating panels; pilot and calibrate both measures; preregister reliability thresholds, equivalence testing, and sample size sufficient for the equivalence bounds. If reliability thresholds or power requirements are not met, or the confidence interval is not contained within the equivalence interval, do not interpret a nonsignificant result as evidence of no transfer. Match model-call and token budgets, evidence packets, and decoding settings across critique and further-generation conditions, and report inference time.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "Does iterative critique improve the testability of LLM-generated scientific hypotheses?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Critique gains may be limited to aligned testability ratings",
+        "description": "Two rounds of evidence-grounded critique may raise scores on a rubric that directly rewards features requested during critique, while producing no practically meaningful improvement in independent task-based assessment of experimental feasibility and discrimination. This is an alternative to the prediction that critique improves actionable testability, not an established effect.",
+        "reasoning": "A model can become more explicit about variables, controls, or outcomes without supplying an experiment that is feasible or discriminates the hypothesis from alternatives. The supplied code-quality review reports that gains on a targeted quality signal need not transfer to other measures and recommends independent evaluation, but this finding comes from code evaluation and does not establish rubric-specific effects in scientific hypothesis generation. To distinguish transfer failure from differences in scale or reliability, the two outcomes must be independently scored, calibrated, and evaluated with prespecified effect and equivalence criteria.",
+        "supporting_evidence": [
+          "The code-quality review reports that optimization-signal gains may not transfer to independent quality measures and cautions against evaluating a technique only on its targeted signal; this is indirect evidence.",
+          "The HypoEvolve abstract includes testability assessment but does not establish whether critique-driven changes generalize across distinct testability measures."
+        ],
+        "contradictory_evidence": [
+          "Critique that repairs substantive experimental omissions could improve both aligned ratings and independent judgments of feasibility and discrimination.",
+          "The supplied literature does not directly test whether critique causes rubric-specific gains in scientific hypotheses."
+        ],
+        "testable_prediction": "In the same preregistered, randomized, multi-domain comparison described for E1_1, critique will improve the critique-aligned explicitness score by at least 0.2 standard deviations versus both matched-budget controls, while its effect on the independently scored actionability-and-discrimination measure will fall within a preregistered equivalence interval of -0.2 to +0.2 standard deviations. The independent measure will require blinded domain experts to judge, against prompt-specific answer keys created before evaluation, whether a feasible test can yield distinct predicted outcomes for the hypothesis and a plausible alternative. Use separate or counterbalanced, blinded rating panels; pilot and calibrate both measures; preregister reliability thresholds, equivalence testing, and sample size sufficient for the equivalence bounds. If reliability thresholds or power requirements are not met, or the confidence interval is not contained within the equivalence interval, do not interpret a nonsignificant result as evidence of no transfer. Match model-call and token budgets, evidence packets, and decoding settings across critique and further-generation conditions, and report inference time.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Evidence-grounded critique improves actionable experimental testability",
+        "description": "For scientific prompts with independently established, feasible experimental approaches, two rounds of evidence-grounded critique will improve the actionable testability of LLM-generated hypotheses relative to both single-pass generation and additional generation under matched model-call and token budgets. The primary outcome is not wording completeness alone: it is whether blinded domain experts can derive a feasible test that distinguishes the hypothesis from a specified plausible alternative.",
+        "reasoning": "Critique may identify missing variables, controls, outcomes, and discriminating predictions. However, improvements in rubric-rated specificity would not by themselves establish improved experimental testability. This test therefore makes performance on an independent, task-based assessment primary and treats ratings of explicitness as secondary. HypoEvolve describes assessing testability within a collaborative hypothesis-generation framework, but its abstract does not isolate the causal effect of critique. The code-quality review motivates matched-budget comparisons and evaluation on measures independent of the intervention's feedback signal; that evidence is methodological motivation, not direct evidence about scientific hypotheses.",
+        "supporting_evidence": [
+          "The HypoEvolve abstract describes evidence assessment and testability assessment in a multi-agent hypothesis-generation framework, while noting that effects of different forms of collaboration remain an open question.",
+          "The code-quality review recommends matched-budget comparisons and evaluation on measures independent of the technique's optimization signal; this is indirect methodological evidence."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report a controlled experiment establishing that critique improves the experimental testability of LLM-generated scientific hypotheses.",
+          "Critique could increase explicitness without improving feasibility or the ability of an experiment to distinguish competing explanations."
+        ],
+        "testable_prediction": "Across a preregistered, stratified set of prompts from multiple scientific domains, the critique condition will score at least 0.2 standard deviations higher than both single-pass generation and a further-generation condition on a blinded task-based actionability-and-discrimination measure. Independent domain experts will use a prompt-specific answer key, prepared before seeing outputs, to score whether a proposed test identifies manipulable or observable variables, appropriate controls, feasible procedures, measurable outcomes, and distinct predicted results under the hypothesis and a plausible alternative. A critique-aligned explicitness rubric will be secondary. Randomize prompts to conditions using the same model, evidence packet, and decoding settings; match total model calls and input/output token budgets across conditions, and report inference time. Use at least three qualified raters per output, assess inter-rater reliability, and treat results as inconclusive if preregistered reliability criteria are not met. Power the study for the 0.2-SD threshold and report uncertainty intervals.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "Identifies a concrete causal comparison: evidence-grounded critique versus additional generation under a matched-call budget.",
+          "The predicted outcome is measurable and the proposed blinded evaluation reduces direct evaluator bias.",
+          "Acknowledges that existing cited work does not establish the claimed effect."
+        ],
+        "weaknesses": [
+          "A rubric covering operational variables, outcomes, controls, and falsifiability may reward explicit wording without demonstrating that an experiment is feasible, informative, or genuinely falsifiable.",
+          "Equal model-call counts do not necessarily equalize token use, inference time, or the substantive information supplied to each condition.",
+          "Ratings may depend on domain expertise and have limited inter-rater reliability; the prediction does not specify how these issues will be handled."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The central outcome is rubric-rated testability, which may capture presentation and completeness more than experimental validity.",
+          "Prompt selection, domain coverage, evaluator expertise, and rubric reliability could materially change the result.",
+          "The supporting evidence motivates the comparison but does not provide direct empirical evidence for the predicted improvement."
+        ],
+        "recommendation": "Worth testing, but treat any rubric-score increase as evidence of improved rated specificity rather than, by itself, improved experimental testability."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "Distinguishes performance on a critique-aligned rubric from transfer to an independent assessment, making a potential measurement artifact explicit.",
+          "Frames the proposed relationship as an empirical extrapolation rather than an established finding.",
+          "The prediction includes a direct comparison between aligned and independent assessments."
+        ],
+        "weaknesses": [
+          "\u201cLittle or no improvement\u201d and \u201csmaller\u201d are not operationally defined, making the prediction ambiguous unless effect bounds and statistical decision criteria are specified.",
+          "The independent task-based assessment may itself be subjective and may overlap substantially with the critique-aligned rubric.",
+          "A smaller effect on one measure could reflect differences in reliability, difficulty, or scale rather than rubric-specific optimization."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 6.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The claim depends on establishing that the two assessments measure distinct constructs while both validly measure testability; that distinction is not demonstrated.",
+          "A non-significant effect on the independent measure would not establish little or no improvement without adequate power and an equivalence or noninferiority analysis.",
+          "The cited evidence is indirect and comes from code-quality evaluation, so it does not substantiate this outcome in scientific hypothesis generation."
+        ],
+        "recommendation": "Testable and conceptually useful, but the claim requires independently validated measures and a defined criterion for what counts as little or no transfer."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "Separates feedback specificity from iteration count, identifying two experimentally manipulable factors.",
+          "Repeated blinded ratings could reveal whether gains differ by feedback condition and revision round.",
+          "The reasoning appropriately notes that the cited literature does not establish the proposed effects."
+        ],
+        "weaknesses": [
+          "The hypothesis combines a feedback-quality effect with a diminishing-returns effect; either may hold without the other.",
+          "Evidence-grounded critique may differ from generic critique in length, specificity, evidence supplied, and actionability, so the proposed contrast may not isolate feedback quality.",
+          "The predicted plateau between rounds three and four is arbitrary and may vary by domain, model, and starting hypothesis."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Repeated ratings of the same hypotheses are not independent observations, and evaluator familiarity with successive versions could bias scores.",
+          "A four-round study may be underpowered for interactions between critique type and round, while round-to-round gains may reflect regression to the mean or revision opportunities rather than diminishing returns.",
+          "The evidence cited supports the general relevance of iteration but does not establish either feedback-quality dependence or a particular saturation pattern."
+        ],
+        "recommendation": "Empirically testable, but the combined prediction is under-specified and its round-specific diminishing-returns claim is especially weakly justified."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "Distinguishes actionable experimental testability from mere completeness or explicitness, reducing the risk of evaluating critique by a rubric that simply rewards its own instructions.",
+          "Includes relevant matched-budget controls, blinded expert assessment, prompt-specific alternatives, reliability checks, and uncertainty reporting.",
+          "The proposed comparison is experimentally testable and appropriately treats the cited literature as methodological motivation rather than direct support."
+        ],
+        "weaknesses": [
+          "The predicted minimum effect of 0.2 standard deviations is not justified as practically meaningful or grounded in prior estimates.",
+          "Preparing prompt-specific answer keys and identifying a plausible alternative may be difficult or contestable, especially across heterogeneous scientific domains.",
+          "Matching calls and token budgets may not fully equate conditions: critique and further generation use those resources differently and may differ in latency or information processing.",
+          "Expert judgments about feasibility and discrimination may still be subjective, and high inter-rater reliability would not by itself establish that the assessment predicts real-world experimental success."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "No direct evidence supplied establishes that critique improves experimental testability; the predicted direction remains speculative.",
+          "The proposed effect threshold and primary measure require stronger justification, and conclusions may be sensitive to prompt selection, domain mix, and answer-key construction."
+        ],
+        "recommendation": "Worth testing as a controlled empirical hypothesis, but treat the effect-size threshold as provisional and scrutinize the validity and cross-domain consistency of the task-based assessment."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "Clearly frames this as an alternative prediction rather than claiming an established critique effect.",
+          "Identifies a credible distinction between explicitness on an aligned rubric and independent judgments of feasibility and discrimination.",
+          "Specifies equivalence testing and appropriately warns that a nonsignificant result alone would not establish absence of transfer."
+        ],
+        "weaknesses": [
+          "The predicted combination\u2014an aligned-rubric gain of at least 0.2 standard deviations and an independent effect within \u00b10.2\u2014is precise but not supported by direct evidence or a stated rationale for these bounds.",
+          "The hypothesis depends on the critique reliably changing the targeted features; if it does not, failure to find an aligned-rubric gain would leave the proposed transfer failure untested.",
+          "Both outcomes may share evaluator expectations or underlying constructs, so separate panels and calibration may not make them genuinely independent.",
+          "Equivalence conclusions are sensitive to measurement reliability and adequate power; multi-domain variation may make a single pooled equivalence interval misleading."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The supplied evidence is indirect and does not establish either rubric-specific gains or a lack of transfer in scientific hypothesis generation.",
+          "The equivalence bounds and targeted-gain threshold are arbitrary as presented; conclusions could reflect threshold choices rather than a robust distinction between outcomes."
+        ],
+        "recommendation": "Testable as a competing outcome, but its two-part quantitative prediction needs justification and the study must distinguish genuine lack of transfer from weak intervention effects or noisy measurement."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W7122572906",
+        "title": "Do LLMs Possess Strategic Intelligence? Testing LLMs in Iterated Prisoner\u2019s Dilemmas",
+        "abstract": "Abstract This study systematically evaluates the strategic capabilities of large language models through evolutionary tournaments in the Iterated Prisoner's Dilemma. We tested 28 agents, including 12 contemporary large language models from four major providers (OpenAI, Anthropic, Google, Mistral), 13 canonical game theory strategies, and 3 adaptive learning algorithms across varying interaction horizons, temperatures, and memory conditions. The experimental framework employed five-phase evolutionary tournaments with fitness-proportional selection, examining both anonymous memory and opponent tracking mechanisms to investigate how historical information impacts strategic behaviour. Results reveal that most large language models maintained high cooperation rates even in short-horizon scenarios where game theory predicts universal defection, with only GPT-5-mini demonstrating sophisticated horizon-sensitive strategic adaptation. To deepen understanding, future evaluations should include longer games, deeper tournaments, expanded cross-model comparisons, and richer environmental variations to more reliably characterise strategic behaviour across horizons and evolutionary depth.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.21203/rs.3.rs-8405969/v1",
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W7213224631",
+        "title": "HypoEvolve: Genetic Algorithms Enable Multi-Agent LLMs to Discover Scientific Hypotheses",
+        "abstract": "Scientific agents contribute to hypothesis discovery by synthesizing evidence, assessing proposals, and developing new explanations. Recent systems combine scientific agents with evolutionary search through critique, comparison, and revision. However, how different forms of agent collaboration affect hypothesis quality remains an open question. Answering this question requires separating the effects of agents' scientific capabilities from those of their collaboration. A framework must therefore preserve agents' scientific roles and support rules for combining, revising, and retaining hypotheses. Building on this view, we introduce HypoEvolve, which makes collaboration explicit through successive updates to a hypothesis population. Specifically, we propose a generational genetic algorithm to coordinate specialized large language model (LLM) agents that integrate mechanistic arguments, reconsider assumptions, and assess evidence and testability. Each generation specifies how scientific judgments and new proposals reshape the population, making collaboration effects on hypothesis quality directly testable. Moreover, we design our evaluation around scientifically meaningful hypotheses that explain how a proposed intervention could work. Drug repurposing links these explanations to target-level biological claims assessed against external evidence. Specifically, we adapt DepMap and Open Targets into complementary external measures grounded in experimental, genetic, and clinical evidence. Across 34 cancer types, HypoEvolve achieves the highest scores against six baselines on both measures. DepMap selectivity reaches 0.171, versus 0.115 for the strongest baseline. Gains over single-pass generation also generalize to held-out cancer types. HypoEvolve advances a vision of autonomous science in which AI research teams achieve a capacity for discovery beyond that of individual models.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2609.15938",
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W4404312776",
+        "title": "Nova: An Iterative Planning and Search Approach to Enhance Novelty and Diversity of LLM Generated Ideas",
+        "abstract": "Scientific innovation is pivotal for humanity, and harnessing large language models (LLMs) to generate research ideas could transform discovery. However, existing LLMs often produce simplistic and repetitive suggestions due to their limited ability in acquiring external knowledge for innovation. To address this problem, we introduce an enhanced planning and search methodology designed to boost the creative potential of LLM-based systems. Our approach involves an iterative process to purposely plan the retrieval of external knowledge, progressively enriching the idea generation with broader and deeper insights. Validation through automated and human assessments indicates that our framework substantially elevates the quality of generated ideas, particularly in novelty and diversity. The number of unique novel ideas produced by our framework is 3.4 times higher than without it. Moreover, our method outperforms the current state-of-the-art, generating at least 2.5 times more top-rated ideas based on 170 seed papers in a Swiss Tournament evaluation.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2410.14255",
+        "cited_by_count": 5
+      },
+      {
+        "id": "https://openalex.org/W4417088765",
+        "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents",
+        "abstract": "As scientific research becomes increasingly complex, innovative tools are needed to manage vast data, facilitate interdisciplinary collaboration, and accelerate discovery. Large language models (LLMs) are now evolving into LLM-based scientific agents that automate critical tasks ranging from hypothesis generation and experiment design to data analysis and simulation. Unlike general-purpose LLMs, these specialized agents integrate domain-specific knowledge, advanced tool sets, and robust validation mechanisms, enabling them to handle complex data types, ensure reproducibility, and drive scientific breakthroughs. This survey provides a focused review of the architectures, design, benchmarks, applications, and ethical considerations surrounding LLM-based scientific agents. We highlight why they differ from general agents and the ways in which they advance research across various scientific fields. By examining their development and challenges, this survey offers a comprehensive roadmap for researchers and practitioners to harness these agents for more efficient, reliable, and ethically sound scientific discovery.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.48550/arxiv.2503.24047",
+        "cited_by_count": 7
+      },
+      {
+        "id": "https://openalex.org/W7224899167",
+        "title": "Beyond Passing Tests: A Systematic Review and Controlled Re-evaluation of Techniques for Improving the Quality of LLM-Generated Code",
+        "abstract": "Large language models pass most functional-correctness benchmarks, but passing tests says little about whether their code is readable, efficient or secure. Many techniques claim to improve these qualities, yet their evidence is scattered, usually covers one quality dimension and is rarely compared at an equal compute budget. We contribute a systematic review and a controlled re-evaluation. A systematic literature review of 628 primary studies (July 2021 to October 2026), with disclosed, author-reviewed LLM assistance, organizes the techniques by stage, signal source and quality target. Most studies measure only the dimension they target, gains often come with unchanged or unreported correctness, single automated quality signals are gamed, and compute, variance and contamination are rarely reported. A controlled re-evaluation runs ten techniques on four models at matched budgets on correctness, maintainability, efficiency and security benchmarks, extends it to thirteen current models and repository-level tasks, and compares 66 highlighted techniques head-to-head on Gemma 4 31B. At one call, quality prompting raises analyzer issue counts and leaves complexity and judge scores almost unchanged. At matched budgets, best-of-n sampling with an analyzer-weighted ranker matches or beats prompting, planning, self-refinement, a reviewer agent and retrieval on measures the ranker does not optimize, while an analyzer feedback loop and fine-tuning beat it only on analyzer issue counts. Large correctness losses on HumanEval+, a likely contaminated benchmark near its ceiling, do not appear on contests held after the models' training cutoffs. In the head-to-head, 1 of 66 techniques beats best-of-n on its primary target beyond the 95% interval, a rate consistent with chance. Gains should be reported against a budget-matched sampling baseline and on measures independent of the technique's own signal.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2610.38977",
+        "cited_by_count": 0
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.76,
+        "explanation": "Both examine whether iterative critique improves the testability of LLM-generated hypotheses. They differ in their central claim about how gains are measured: H1 predicts improvement on independent testability ratings, whereas H2 predicts gains mainly on critique-aligned criteria and little improvement in general experimental discrimination."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.82,
+        "explanation": "Both propose that evidence-grounded, specific critique improves hypothesis testability. H3 extends this idea by comparing feedback quality and predicting diminishing returns across critique rounds; H1 instead emphasizes independent evaluation and a comparison with additional generation."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.57,
+        "explanation": "Both concern the limits and conditions of iterative critique rather than assuming uniform testability gains. H2 focuses on whether apparent gains generalize beyond critique-aligned scoring, while H3 focuses on feedback quality and diminishing returns across rounds."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.78,
+        "explanation": "Both hypotheses examine whether two rounds of evidence-grounded critique improve the testability of LLM-generated scientific hypotheses, using independent assessment of experimental feasibility and discrimination as a key outcome. They are closely related but make contrasting predictions: E1_1 predicts improved actionable testability, whereas E1_2 predicts gains may be limited to critique-aligned rubric ratings, without meaningful improvement on independent task-based assessment."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Does iterative critique improve the testability of LLM-generated scientific hypotheses?",
+      "leading_hypothesis_id": "E1_1",
+      "leading_hypothesis_summary": "Two rounds of evidence-grounded critique may improve actionable experimental testability relative to single-pass generation and matched-budget further generation. The key outcome should be whether blinded experts can identify a feasible test that produces distinct predictions for the hypothesis and a plausible alternative\u2014not merely whether the revised hypothesis states more variables, controls, or outcomes.",
+      "why_it_is_promising": [
+        "It makes a direct causal comparison between critique and plausible alternatives, including additional generation under matched resource budgets.",
+        "It distinguishes substantive testability from explicitness or completeness, addressing the risk that an evaluation rubric rewards the features critique was asked to add.",
+        "It proposes blinded, prompt-specific evaluation and reliability checks, while treating existing literature as methodological motivation rather than direct evidence for the predicted effect.",
+        "The related E1_2 prediction can be tested in the same study, allowing researchers to distinguish transfer to independent task-based assessment from gains limited to critique-aligned ratings."
+      ],
+      "major_remaining_concerns": [
+        "There is no direct evidence in the supplied material that critique improves scientific hypothesis testability; the predicted improvement remains speculative.",
+        "The proposed 0.2-standard-deviation thresholds, including E1_2's equivalence bounds, are not justified by prior estimates or a stated practical rationale and should be treated as provisional.",
+        "Constructing prompt-specific answer keys and selecting plausible alternatives may be difficult or contestable, particularly across diverse scientific domains.",
+        "Blinded expert judgments can remain subjective. Reliability does not establish that the measure predicts whether experiments will succeed in practice.",
+        "Matching calls and token budgets may not fully equalize the conditions' information or computational costs; latency and how resources are used should also be reported.",
+        "A pooled result could conceal domain-specific effects, and measurement differences between aligned and independent assessments could be mistaken for transfer failure."
+      ],
+      "alternative_hypotheses": [
+        "E1_2: Critique may improve ratings on an aligned explicitness rubric without producing a practically meaningful improvement on independent assessments of feasibility and discrimination. This is a testable alternative, not an established effect.",
+        "Critique may produce no reliable improvement on either measure, or its effect may depend on domain, prompt quality, or the usefulness of the evidence and feedback supplied.",
+        "As raised in the review of H3, feedback specificity and number of revision rounds may matter separately; any such effects should be tested without assuming a particular point of diminishing returns."
+      ],
+      "unresolved_questions": [
+        "Do aligned explicitness ratings and independent task-based assessments measure sufficiently distinct aspects of testability while both measuring something scientifically useful?",
+        "What effect size would be practically meaningful, and what equivalence bounds are appropriate for concluding that independent transfer is negligible?",
+        "Can prompt-specific answer keys and plausible alternatives be defined consistently across domains without favoring particular hypothesis styles?",
+        "Does performance on expert-rated feasibility and discrimination predict real-world experimental informativeness or success?",
+        "Are any benefits consistent across domains, or concentrated in particular prompt types or starting hypotheses?"
+      ],
+      "recommended_experiment": "Run a preregistered, stratified, multi-domain randomized study comparing evidence-grounded critique, single-pass generation, and further generation under matched model-call and token budgets, with the same model, evidence packets, and decoding settings. Before seeing outputs, prepare prompt-specific answer keys and plausible alternatives. Score both a critique-aligned explicitness measure and an independent task-based measure of whether a feasible test yields distinct predictions under the hypothesis and alternative. Use blinded, separately assigned or counterbalanced expert panels, pilot and calibrate both measures, set reliability and power criteria in advance, and report uncertainty intervals and inference time. Prespecify how the study will test both a practically meaningful improvement and the E1_2 equivalence alternative; do not interpret a nonsignificant result as evidence of no transfer unless the reliability and equivalence-testing requirements are met.",
+      "overall_assessment": "E1_1 is the strongest central research hypothesis because it asks whether critique improves actionable testability rather than merely improving the wording of a hypothesis. Its main value is as a carefully testable proposal, not as a conclusion supported by current evidence in this record. E1_2 is an important competing outcome and should be evaluated alongside it. The study's conclusions will depend substantially on the validity of its task-based measure, the defensibility of its effect thresholds, and whether resource matching and domain coverage are adequate."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H1",
+            "title": "Evidence-grounded critique improves independently rated testability",
+            "description": "Iterative critique that identifies missing operational details and asks for measurable outcomes will increase the testability of LLM-generated scientific hypotheses, beyond what can be achieved by spending the same number of model calls on additional generation alone.",
+            "reasoning": "Critique can target omissions that make a claim difficult to test, such as unspecified variables, controls, or falsifying outcomes. HypoEvolve describes assessing testability as part of its collaborative process, but the retrieved abstract does not isolate critique's effect on testability. The code-quality review also motivates using a matched-budget baseline and measures independent of the method's own feedback signal.",
+            "supporting_evidence": [
+              "The HypoEvolve abstract identifies assessment of testability as a role in its multi-agent hypothesis-generation framework, while noting that the effects of different forms of collaboration remain an open question.",
+              "The retrieved code-quality review reports that techniques should be compared at matched compute budgets and evaluated on measures independent of their own optimization signal."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not report a controlled test showing that iterative critique improves scientific-hypothesis testability.",
+              "Critique may improve wording or apparent specificity without making the proposed experiment more feasible or informative."
+            ],
+            "testable_prediction": "Across a preregistered set of scientific prompts, hypotheses revised through two rounds of evidence-grounded critique will receive higher blinded ratings on a rubric for operational variables, measurable outcomes, controls, and falsifiability than hypotheses from a single-pass condition and a matched-call additional-generation condition; the rubric will be applied by evaluators not shown the intervention.",
+            "elo_rating": 1031.263693206478,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Critique may increase rubric-matched specificity without improving general testability",
+            "description": "Iterative critique will improve testability scores when assessed using the same criteria emphasized during critique, but will yield little or no improvement on independently defined measures of whether a proposed experiment can discriminate among explanations.",
+            "reasoning": "A critique loop can steer a model toward requested features, making its outputs appear more testable under a closely aligned rubric. This may not yield stronger experimental designs. The retrieved code-quality review cautions that optimizing a single automated signal can fail to improve other quality dimensions and recommends independent measures; applying that concern to hypothesis evaluation is a testable extrapolation, not an established result.",
+            "supporting_evidence": [
+              "The retrieved code-quality review reports that techniques often improve the dimension they target while other dimensions may remain unchanged, and warns that single automated signals can be gamed.",
+              "The HypoEvolve abstract presents testability assessment as one part of a broader evaluation, but does not establish that critique-driven changes generalize across testability measures."
+            ],
+            "contradictory_evidence": [
+              "If critique identifies substantive experimental omissions rather than merely rubric language, improvements may transfer to independent assessments.",
+              "The retrieved literature does not directly test rubric overfitting in LLM-generated scientific hypotheses."
+            ],
+            "testable_prediction": "In a randomized comparison, iterative critique will produce a larger improvement on the critique-aligned testability rubric than on a blinded, independent task-based assessment requiring evaluators to judge whether the proposed experiment could distinguish the hypothesis from plausible alternatives; the between-condition effect on the independent assessment will be smaller or statistically indistinguishable from zero.",
+            "elo_rating": 1000.0339081301692,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Testability gains depend on critique quality and diminish across rounds",
+            "description": "Iterative critique improves hypothesis testability primarily when feedback is specific and evidence-grounded; generic critique provides smaller gains, and additional rounds beyond the first few yield diminishing returns.",
+            "reasoning": "A critique that points to concrete gaps in the claim or its evidence gives a revising model actionable information, whereas generic requests to improve a hypothesis may lead mainly to stylistic changes. The retrieved literature describes iterative search and multi-agent revision but does not establish which feedback type or number of rounds best improves testability. Thus, the proposed dependence on feedback quality and diminishing returns remains speculative.",
+            "supporting_evidence": [
+              "HypoEvolve describes successive population updates involving scientific judgments about assumptions, evidence, and testability, while explicitly treating the effects of collaboration as an open question.",
+              "Nova reports benefits from iterative planning and retrieval for novelty and diversity, but its abstract does not establish corresponding benefits for testability."
+            ],
+            "contradictory_evidence": [
+              "Generic critique could be sufficient to elicit useful revisions, especially for models that already know how to operationalize scientific claims.",
+              "Repeated rounds might continue to expose new experimental weaknesses rather than plateau, depending on domain and model capability."
+            ],
+            "testable_prediction": "Randomly assign hypotheses to generic-critique, evidence-grounded-critique, and no-critique conditions, then measure blinded testability ratings after each of four revision rounds. Evidence-grounded critique will show a larger early-round gain than generic critique, and its marginal gain from rounds three to four will be smaller than its gain from rounds zero to one.",
+            "elo_rating": 968.7023986633528,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H1",
+          "H2"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "Identifies a concrete causal comparison: evidence-grounded critique versus additional generation under a matched-call budget.",
+              "The predicted outcome is measurable and the proposed blinded evaluation reduces direct evaluator bias.",
+              "Acknowledges that existing cited work does not establish the claimed effect."
+            ],
+            "weaknesses": [
+              "A rubric covering operational variables, outcomes, controls, and falsifiability may reward explicit wording without demonstrating that an experiment is feasible, informative, or genuinely falsifiable.",
+              "Equal model-call counts do not necessarily equalize token use, inference time, or the substantive information supplied to each condition.",
+              "Ratings may depend on domain expertise and have limited inter-rater reliability; the prediction does not specify how these issues will be handled."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 5.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The central outcome is rubric-rated testability, which may capture presentation and completeness more than experimental validity.",
+              "Prompt selection, domain coverage, evaluator expertise, and rubric reliability could materially change the result.",
+              "The supporting evidence motivates the comparison but does not provide direct empirical evidence for the predicted improvement."
+            ],
+            "recommendation": "Worth testing, but treat any rubric-score increase as evidence of improved rated specificity rather than, by itself, improved experimental testability."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "Distinguishes performance on a critique-aligned rubric from transfer to an independent assessment, making a potential measurement artifact explicit.",
+              "Frames the proposed relationship as an empirical extrapolation rather than an established finding.",
+              "The prediction includes a direct comparison between aligned and independent assessments."
+            ],
+            "weaknesses": [
+              "\u201cLittle or no improvement\u201d and \u201csmaller\u201d are not operationally defined, making the prediction ambiguous unless effect bounds and statistical decision criteria are specified.",
+              "The independent task-based assessment may itself be subjective and may overlap substantially with the critique-aligned rubric.",
+              "A smaller effect on one measure could reflect differences in reliability, difficulty, or scale rather than rubric-specific optimization."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 6.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The claim depends on establishing that the two assessments measure distinct constructs while both validly measure testability; that distinction is not demonstrated.",
+              "A non-significant effect on the independent measure would not establish little or no improvement without adequate power and an equivalence or noninferiority analysis.",
+              "The cited evidence is indirect and comes from code-quality evaluation, so it does not substantiate this outcome in scientific hypothesis generation."
+            ],
+            "recommendation": "Testable and conceptually useful, but the claim requires independently validated measures and a defined criterion for what counts as little or no transfer."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "Separates feedback specificity from iteration count, identifying two experimentally manipulable factors.",
+              "Repeated blinded ratings could reveal whether gains differ by feedback condition and revision round.",
+              "The reasoning appropriately notes that the cited literature does not establish the proposed effects."
+            ],
+            "weaknesses": [
+              "The hypothesis combines a feedback-quality effect with a diminishing-returns effect; either may hold without the other.",
+              "Evidence-grounded critique may differ from generic critique in length, specificity, evidence supplied, and actionability, so the proposed contrast may not isolate feedback quality.",
+              "The predicted plateau between rounds three and four is arbitrary and may vary by domain, model, and starting hypothesis."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 5.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "Repeated ratings of the same hypotheses are not independent observations, and evaluator familiarity with successive versions could bias scores.",
+              "A four-round study may be underpowered for interactions between critique type and round, while round-to-round gains may reflect regression to the mean or revision opportunities rather than diminishing returns.",
+              "The evidence cited supports the general relevance of iteration but does not establish either feedback-quality dependence or a particular saturation pattern."
+            ],
+            "recommendation": "Empirically testable, but the combined prediction is under-specified and its round-specific diminishing-returns claim is especially weakly justified."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.76,
+            "explanation": "Both examine whether iterative critique improves the testability of LLM-generated hypotheses. They differ in their central claim about how gains are measured: H1 predicts improvement on independent testability ratings, whereas H2 predicts gains mainly on critique-aligned criteria and little improvement in general experimental discrimination."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.82,
+            "explanation": "Both propose that evidence-grounded, specific critique improves hypothesis testability. H3 extends this idea by comparing feedback quality and predicting diminishing returns across critique rounds; H1 instead emphasizes independent evaluation and a comparison with additional generation."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.57,
+            "explanation": "Both concern the limits and conditions of iterative critique rather than assuming uniform testability gains. H2 focuses on whether apparent gains generalize beyond critique-aligned scoring, while H3 focuses on feedback quality and diminishing returns across rounds."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Evidence-grounded critique improves actionable experimental testability",
+            "description": "For scientific prompts with independently established, feasible experimental approaches, two rounds of evidence-grounded critique will improve the actionable testability of LLM-generated hypotheses relative to both single-pass generation and additional generation under matched model-call and token budgets. The primary outcome is not wording completeness alone: it is whether blinded domain experts can derive a feasible test that distinguishes the hypothesis from a specified plausible alternative.",
+            "reasoning": "Critique may identify missing variables, controls, outcomes, and discriminating predictions. However, improvements in rubric-rated specificity would not by themselves establish improved experimental testability. This test therefore makes performance on an independent, task-based assessment primary and treats ratings of explicitness as secondary. HypoEvolve describes assessing testability within a collaborative hypothesis-generation framework, but its abstract does not isolate the causal effect of critique. The code-quality review motivates matched-budget comparisons and evaluation on measures independent of the intervention's feedback signal; that evidence is methodological motivation, not direct evidence about scientific hypotheses.",
+            "supporting_evidence": [
+              "The HypoEvolve abstract describes evidence assessment and testability assessment in a multi-agent hypothesis-generation framework, while noting that effects of different forms of collaboration remain an open question.",
+              "The code-quality review recommends matched-budget comparisons and evaluation on measures independent of the technique's optimization signal; this is indirect methodological evidence."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not report a controlled experiment establishing that critique improves the experimental testability of LLM-generated scientific hypotheses.",
+              "Critique could increase explicitness without improving feasibility or the ability of an experiment to distinguish competing explanations."
+            ],
+            "testable_prediction": "Across a preregistered, stratified set of prompts from multiple scientific domains, the critique condition will score at least 0.2 standard deviations higher than both single-pass generation and a further-generation condition on a blinded task-based actionability-and-discrimination measure. Independent domain experts will use a prompt-specific answer key, prepared before seeing outputs, to score whether a proposed test identifies manipulable or observable variables, appropriate controls, feasible procedures, measurable outcomes, and distinct predicted results under the hypothesis and a plausible alternative. A critique-aligned explicitness rubric will be secondary. Randomize prompts to conditions using the same model, evidence packet, and decoding settings; match total model calls and input/output token budgets across conditions, and report inference time. Use at least three qualified raters per output, assess inter-rater reliability, and treat results as inconclusive if preregistered reliability criteria are not met. Power the study for the 0.2-SD threshold and report uncertainty intervals.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Critique gains may be limited to aligned testability ratings",
+            "description": "Two rounds of evidence-grounded critique may raise scores on a rubric that directly rewards features requested during critique, while producing no practically meaningful improvement in independent task-based assessment of experimental feasibility and discrimination. This is an alternative to the prediction that critique improves actionable testability, not an established effect.",
+            "reasoning": "A model can become more explicit about variables, controls, or outcomes without supplying an experiment that is feasible or discriminates the hypothesis from alternatives. The supplied code-quality review reports that gains on a targeted quality signal need not transfer to other measures and recommends independent evaluation, but this finding comes from code evaluation and does not establish rubric-specific effects in scientific hypothesis generation. To distinguish transfer failure from differences in scale or reliability, the two outcomes must be independently scored, calibrated, and evaluated with prespecified effect and equivalence criteria.",
+            "supporting_evidence": [
+              "The code-quality review reports that optimization-signal gains may not transfer to independent quality measures and cautions against evaluating a technique only on its targeted signal; this is indirect evidence.",
+              "The HypoEvolve abstract includes testability assessment but does not establish whether critique-driven changes generalize across distinct testability measures."
+            ],
+            "contradictory_evidence": [
+              "Critique that repairs substantive experimental omissions could improve both aligned ratings and independent judgments of feasibility and discrimination.",
+              "The supplied literature does not directly test whether critique causes rubric-specific gains in scientific hypotheses."
+            ],
+            "testable_prediction": "In the same preregistered, randomized, multi-domain comparison described for E1_1, critique will improve the critique-aligned explicitness score by at least 0.2 standard deviations versus both matched-budget controls, while its effect on the independently scored actionability-and-discrimination measure will fall within a preregistered equivalence interval of -0.2 to +0.2 standard deviations. The independent measure will require blinded domain experts to judge, against prompt-specific answer keys created before evaluation, whether a feasible test can yield distinct predicted outcomes for the hypothesis and a plausible alternative. Use separate or counterbalanced, blinded rating panels; pilot and calibrate both measures; preregister reliability thresholds, equivalence testing, and sample size sufficient for the equivalence bounds. If reliability thresholds or power requirements are not met, or the confidence interval is not contained within the equivalence interval, do not interpret a nonsignificant result as evidence of no transfer. Match model-call and token budgets, evidence packets, and decoding settings across critique and further-generation conditions, and report inference time.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -18,6 +18,7 @@ def generate_structured(
     system_prompt: str,
     user_prompt: str,
     response_model: type[BaseModel],
+    model_override: str | None = None,
 ):
     if MODEL_PROVIDER == "ollama":
         response = chat(
@@ -47,7 +48,7 @@ def generate_structured(
         client = OpenAI()
 
         response = client.responses.parse(
-            model=OPENAI_MODEL,
+            model=model_override or OPENAI_MODEL,
             input=[
                 {
                     "role": "system",

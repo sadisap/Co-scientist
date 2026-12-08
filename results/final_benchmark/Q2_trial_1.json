@@ -1,0 +1,889 @@
+{
+  "question_id": "Q2",
+  "research_goal": "Can evidence verification improve the reliability of LLM-generated scientific hypotheses?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W7209116714",
+      "title": "Evaluating and Improving the Reliability of LLM-Generated Code Refactorings",
+      "abstract": "With the rapid advancement of Large Language Models (LLMs), there is growing interest in leveraging these models to automate software engineering tasks such as code refactoring. Code refactoring aims to improve the internal quality of software systems without altering their external behavior, making it a critical activity for long-term maintainability. While prior work has demonstrated the potential of LLMs to assist with refactoring, a comprehensive understanding of their effectiveness and limitations in realistic development settings remains underexplored. This gap is important because unreliable automated refactoring can introduce subtle behavioral regressions, increase debugging effort, and reduce developer trust in AI-assisted software engineering tools. Understanding when LLM-based refactoring succeeds or fails is therefore essential for safely integrating these models into practical development workflows. In this thesis, we present an empirical investigation of LLM-driven code refactoring and propose methods to improve its reliability. We first evaluate the refactoring capabilities of five state-of-the-art LLMs, StarCoder2, LLaMA 3, GPT-4o mini, GPT-4o, and DeepSeek-v3, across 30 open-source Java projects. We assess their ability to improve static code quality, reduce code smells, and preserve functional correctness through unit test execution. Our results show that closed-source production models, such as GPT-4o and DeepSeek-v3, achieve unit test pass rates exceeding 90% in multi-file refactoring scenarios, while LLaMA 3 achieves the highest reduction in code smells. We further demonstrate that prompt engineering techniques, such as chain-of-thought and one-shot prompting, can enhance both correctness and diversity of refactorings. Despite these results, we find that LLM-generated refactorings frequently introduce functional regressions. To address this limitation, we analyze failure cases, identifying key causes such as context misunderstanding, inconsistent renaming, and incomplete code generation. Building on these insights, we design an automated, test-guided repair framework that incorporates static analysis, unit test feedback, explanation agents, and project-level context to iteratively correct faulty refactorings. Our strongest configuration repairs 70.8% of the failures remaining after static repair, increasing the cumulative unit test pass rate to 94.2%. Overall, this thesis provides empirical evidence and practical repair strategies that support the development of more reliable LLM-based refactoring assistants for real-world software maintenance.",
+      "publication_year": 2026,
+      "doi": null,
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7152448659",
+      "title": "Scientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs",
+      "abstract": "Large language models (LLMs) have shown strong knowledge reserves and task-solving capabilities, but still face the challenge of severe hallucination, hindering their practical application.Though scientific theories and rules can efficiently direct the behaviors of human manipulators, LLMs still do not utilize these highly-condensed knowledge sufficiently through training or prompting.To address this issue, we propose SciDC, an LLM generation method that integrate subject-specific knowledge with strong constraints.By adopting strong LLMs to automatically convert flexible knowledge into multi-layered, standardized rules, we build an extensible framework to effectively constrain the model generation on domain tasks.Experiments on scientific tasks including industrial formulation design, clinical tumor diagnosis and retrosynthesis planning, consistently demonstrate the effectiveness of our method, achieving a 12% accuracy improvement on average compared with vanilla generation.We further discuss the potential of LLMs in automatically inductively summarizing highly-condensed knowledge, looking ahead to practical solutions for accelerating the overall scientific research process.All the code of this paper can be obtained.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.18653/2026.findings-emnlp.1098",
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4405627092",
+      "title": "LLMs can Realize Combinatorial Creativity: Generating Creative Ideas via LLMs for Scientific Research",
+      "abstract": "Scientific idea generation has been extensively studied in creativity theory and computational creativity research, providing valuable frameworks for understanding and implementing creative processes. However, recent work using Large Language Models (LLMs) for research idea generation often overlooks these theoretical foundations. We present a framework that explicitly implements combinatorial creativity theory using LLMs, featuring a generalization-level retrieval system for cross-domain knowledge discovery and a structured combinatorial process for idea generation. The retrieval system maps concepts across different abstraction levels to enable meaningful connections between disparate domains, while the combinatorial process systematically analyzes and recombines components to generate novel solutions. Experiments on the OAG-Bench dataset demonstrate our framework's effectiveness, consistently outperforming baseline approaches in generating ideas that align with real research developments (improving similarity scores by 7\\%-10\\% across multiple metrics). Our results provide strong evidence that LLMs can effectively realize combinatorial creativity when guided by appropriate theoretical frameworks, contributing both to practical advancement of AI-assisted research and theoretical understanding of machine creativity.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.14141",
+      "cited_by_count": 2
+    },
+    {
+      "id": "https://openalex.org/W7164015878",
+      "title": "What Drives LLM-Generated Hypotheses? Attribution-Informed Context Engineering for Scientific Discovery",
+      "abstract": "Abstract Large language models are increasingly used to generate scientific hypotheses; however, the specific segments of scientific text that drive these outputs remain largely unknown. We present the first large-scale attribution analysis measuring how rhetorical sections of scientific abstracts (Background, Objective, Method,Result, and Other) influence LLM-generated hypotheses. Using 2,153 computer science abstracts from CSABSTRUCT with gold-standard sentence-level rhetorical annotations, we compare Feature Ablation and Shapley Value Sampling across three model scales: TinyLlama-1.1B, Phi-3-mini-4k (3.8B), and Llama-3.1-8B-Instruct. Our central finding is that Method sections dominate hypothesis generation (36-38% top-ranked), while Objective sections punc h above their weight (17\u201319% top-ranked from only 12% of sentences) and Other sections contribute negligibly (<1% from 3% of sentences). This hierarchy (Method > Background > Objective \u2248 Result \u226b Other) is stable across model scales from 1.1B to 8B parameters. The two attribution methods show 93.8\u201395.3% agreement on the most influential section (Spearman \u03c1 > 0.93, p < 10\u221218), suggesting that the computationally cheaper Feature Ablation is sufficient for practitioners. Building on these findings, we propose SCIE (Section-Informed Context Engineering): a frame work that translates empirical attribution weights into actionable design principles for scientific discovery pipelines, including attribution-weighted retrieval, section selective context composition, and model-adaptive context structuring.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.21203/rs.3.rs-9962907/v1",
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7166705739",
+      "title": "Evidence-Informed LLM Beliefs for Continual Scientific Discovery",
+      "abstract": "Open-ended scientific discovery with large language models (LLMs) increasingly operates as a long-horizon loop of hypothesis search and verification, where a reward signal guides which hypotheses to test next. A notable recent example is AutoDiscovery, which uses \"Bayesian surprise\" - the belief shift an LLM undergoes after observing evidence for a hypothesis - as both a discovery metric and a reward for search. We first observe that AutoDiscovery treats surprisal as a static quantity, while surprisal in human reasoning is non-stationary - it is defined relative to beliefs that evolve with experience, a prerequisite for continual scientific discovery. We address this mismatch with evidence-informed LLM beliefs: priors updated with evidence from previous hypotheses to compute non-stationary surprisal for new hypotheses. We compare in-context belief-updating mechanisms and find that embedding-based retrieval-augmented generation over prior discoveries best anticipates eventual posteriors, identifying 37.5% of static surprisals as spurious. We then modify search to avoid these spurious rewards and prioritize hypotheses that remain surprising under non-stationary beliefs. Concretely, we introduce two complementary changes to the original search procedure: belief-update filtering and diversity maximization. Across five discovery domains, our method increases accumulated non-stationary surprisal by 30.62% on average compared to the original search procedure, demonstrating that continual scientific discovery with LLMs requires not only better belief measurement but also search procedures that avoid redundancy and encourage diversity.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2606.29182",
+      "cited_by_count": 0
+    }
+  ],
+  "records": [
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "C1",
+        "title": "Source-linked verification reduces unsupported factual claims in hypothesis rationales",
+        "description": "For LLM-generated scientific hypotheses based on a fixed literature corpus, requiring each factual rationale claim to be linked to and checked against its source passage will reduce the rate of unsupported or contradicted claims retained in the revised output, compared with a matched review without source-linked checking.",
+        "reasoning": "A simple increase in the share of supported claims could be produced by deleting claims indiscriminately. The evaluation should therefore track claims from the original rationale through revision, distinguishing corrected or removed unsupported claims from removed supported claims. Matching corpus access, review time, and token budget helps isolate the effect of verification. The supplied literature offers indirect motivation from knowledge-constrained generation and feedback-guided repair, but does not directly establish this effect for scientific hypotheses.",
+        "supporting_evidence": [
+          "The abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports accuracy gains on several scientific tasks using standardized domain rules; this is indirect motivation for grounding generation in explicit evidence.",
+          "The abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports benefits from iterative feedback and repair; this is indirect motivation for post-generation checking.",
+          "None of the supplied abstracts directly tests source-linked verification of scientific-hypothesis rationales."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that source-linked checking improves the factual reliability of generated scientific hypotheses.",
+          "A fixed corpus may omit relevant evidence, so lack of corpus support is not equivalent to falsity; assessors should distinguish unsupported, contradicted, and not assessable claims."
+        ],
+        "testable_prediction": "Generate hypotheses from a fixed corpus and randomly assign outputs to source-linked claim verification or a matched review condition without source-linked checking. Have blinded experts decompose the original and revised rationales into factual claims and classify each against the corpus as supported, contradicted, or not assessable. Compare the fraction of original unsupported or contradicted claims that remain after revision, while separately reporting the fraction of supported original claims removed and total claims retained. Source-linked verification should reduce unsupported or contradicted claims that remain without achieving the reduction through disproportionate removal of supported claims.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The literature offers indirect motivation through knowledge-constrained generation and feedback-driven repair that support improved reliability via verification, but does not directly test source-linked verification for hypotheses. The prediction is clear and feasible with blinded assessment and matched conditions, and reasoning is well detailed though based on assumptions rather than direct evidence."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Claim-level evidence verification improves factual reliability of generated hypotheses",
+        "description": "LLM-generated scientific hypotheses that undergo claim-level verification against retrieved primary literature will contain fewer unsupported or contradicted factual premises than hypotheses generated from the same literature without verification.",
+        "reasoning": "The retrieved literature reports that strong knowledge constraints can improve LLM accuracy on scientific tasks, and that feedback-guided repair can correct many failures in code refactoring. These findings motivate, but do not directly establish, that checking the evidence behind premises can improve scientific hypothesis reliability. Verification may help by detecting mistaken summaries or unsupported assumptions before they are used to construct a hypothesis. This is a speculative transfer to scientific hypothesis generation.",
+        "supporting_evidence": [
+          "The retrieved abstract for Scientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs reports improved accuracy when generation is constrained by domain knowledge.",
+          "The retrieved code-refactoring study reports improved correctness from iterative repair using static analysis and test feedback, an analogous feedback-based reliability strategy."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not directly compare evidence-verified and unverified scientific hypotheses.",
+          "Verification may fail when relevant evidence is absent from retrieval, misinterpreted, or conflicting; it could also reduce useful novelty by over-filtering speculative ideas."
+        ],
+        "testable_prediction": "On a blinded benchmark with expert-adjudicated evidence support, compare hypotheses generated from identical retrieved literature with versus without claim-level verification. The verification condition will have a lower proportion of hypotheses containing at least one unsupported or contradicted factual premise, while novelty ratings are assessed separately.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Relevant literature reports improved accuracy using knowledge constraints and iterative repair strategies, supporting the concept indirectly. The hypothesis is testable with blinded benchmark testing, and feasible to implement, with reasonable reasoning that verification can detect unsupported assumptions, though the literature does not directly evaluate this for hypotheses."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "C2",
+        "title": "Searching for counterevidence reduces overlooked conflicts with prior findings",
+        "description": "For generated hypotheses evaluated against a fixed literature corpus, verification that explicitly searches for evidence inconsistent with each central prediction will reduce the proportion of predictions that remain in conflict with relevant prior findings, compared with otherwise matched verification focused on supporting evidence.",
+        "reasoning": "This tests a different aspect of reliability from checking whether factual premises in a rationale are accurately sourced: whether a proposed central prediction overlooks findings that already conflict with it. Comparing counterevidence search with support-focused checking, under the same corpus and review budget, makes the contribution of looking in both directions testable. The supplied work on evidence-informed beliefs motivates consulting prior findings, but does not directly demonstrate that counterevidence search improves scientific-hypothesis reliability.",
+        "supporting_evidence": [
+          "The abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d reports retrieval from prior discoveries and filtering of some spurious surprisal judgments; this indirectly motivates checking new claims against prior findings.",
+          "The supplied literature does not directly compare counterevidence search with support-focused verification for scientific hypotheses."
+        ],
+        "contradictory_evidence": [
+          "No supplied study demonstrates that counterevidence search reduces conflicts between generated predictions and prior scientific findings.",
+          "Apparent conflicts can reflect differences in populations, methods, or conditions; verification could create false conflict flags if context is not assessed."
+        ],
+        "testable_prediction": "Use generated hypotheses whose central predictions can be compared with findings in a fixed corpus. Randomly assign them to matched verification procedures: one searches for supporting findings, and the other searches for both supporting and potentially conflicting findings. Blinded experts, using relevant study context, determine whether each prediction is supported, contradicted, mixed, or not assessable by the corpus, and whether the revised hypothesis appropriately flags or qualifies any conflict. The counterevidence-search condition should have fewer corpus-contradicted predictions left unflagged after revision, without increasing false conflict flags among predictions experts judge not to be contradicted.",
+        "elo_rating": 1000.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The evidence-informed beliefs work motivates examining contradictory prior findings, but no direct evidence exists for counterevidence search effectiveness. The hypothesis is testable by comparing verification approaches, feasible with expert assessment, and reasoning is plausible though largely speculative."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Claim-level verification improves factual-premise support when information and effort are matched",
+        "description": "For LLM-generated scientific hypotheses, requiring the model to check each factual premise against a fixed source packet will increase the proportion of premises independently judged to be supported, compared with giving the model the same packet and generation budget without claim-by-claim checking. This predicts improved factual-premise support, not necessarily greater truth, novelty, or scientific value.",
+        "reasoning": "A comparison that gives both conditions identical sources, time, and token budgets can isolate the checking procedure from added retrieval or effort. Evaluation should use adjudicators who do not see the model's citations or condition assignment, and a preregistered rubric that distinguishes supported, contradicted, mixed, and not assessable claims. Unsupportedness should not be conflated with contradiction: report the categories separately and do not count a novel, untestable prediction as a failed factual premise. Novelty should be assessed separately so that factual checking is not rewarded merely for making hypotheses more conventional. The cited work provides motivation only: scientific-knowledge constraints have been reported to improve accuracy on other scientific tasks, and test-guided feedback has been studied for code refactoring; neither directly tests claim-level verification of scientific hypotheses.",
+        "supporting_evidence": [
+          "The abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement for knowledge-constrained generation on its listed scientific tasks. This is indirect motivation, not evidence about claim-level verification of hypotheses.",
+          "The abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some refactoring failures. This is an analogy for feedback after generation, not direct evidence about scientific claims."
+        ],
+        "contradictory_evidence": [
+          "The provided literature does not directly establish that claim-level source verification improves the factual reliability of generated scientific hypotheses.",
+          "A source packet can be incomplete, irrelevant, or internally inconsistent; source checking could therefore fail to detect errors or reinforce them.",
+          "Improved factual-premise support would not establish that hypotheses are true, novel, or scientifically valuable."
+        ],
+        "testable_prediction": "Randomize matched prompts and model runs to (a) claim-by-claim verification or (b) no claim-by-claim verification, while providing both conditions the same frozen source packet, time limit, token budget, and output-length limit. Blinded domain experts, using a preregistered rubric and an adjudication process for disagreements, will label each factual premise as supported, contradicted, mixed, or not assessable using a separate, prespecified evaluation corpus that is not the model's source packet. The primary metric is the proportion of assessable factual premises rated supported; report contradiction and not-assessable rates separately, with uncertainty clustered by prompt. Have separate blinded raters score novelty, and report it as a distinct outcome rather than treating lower novelty as evidence of improved reliability.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 4,
+        "explanation": "Indirect support from knowledge-constraint and repair literature exists but no direct evidence for detailed claim-by-claim verification effect. The hypothesis is very clearly testable with controlled matched conditions and blinded adjudication, and feasible with carefully designed evaluations. Reasoning carefully addresses separating improved support from novelty and truth."
+      },
+      "overall": 4.25
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Explicit contradictory-evidence checks improve calibration of scientific hypotheses",
+        "description": "Requiring an LLM to search for and report evidence that would contradict a proposed hypothesis, in addition to evidence supporting it, will improve calibration of its confidence in that hypothesis.",
+        "reasoning": "Evidence verification need not only confirm supporting premises: actively checking counterevidence may reveal boundary conditions, conflicting results, or alternative explanations. The retrieved literature on evidence-informed beliefs emphasizes updating beliefs using prior evidence, while the knowledge-constraint work suggests that structured evidence can shape model outputs. Neither source directly tests counterevidence checks during hypothesis generation, so the proposed effect remains speculative.",
+        "supporting_evidence": [
+          "The retrieved Evidence-Informed LLM Beliefs for Continual Scientific Discovery abstract describes updating beliefs using evidence from previous hypotheses and avoiding spurious signals.",
+          "The retrieved Scientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs abstract reports benefits from using structured scientific knowledge to constrain generation."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not report experiments on counterevidence searches or confidence calibration for generated scientific hypotheses.",
+          "A counterevidence search may retrieve irrelevant or low-quality studies, potentially lowering confidence indiscriminately rather than improving calibration."
+        ],
+        "testable_prediction": "Across domains with expert-labeled supporting and contradictory literature, compare confidence ratings for hypotheses generated with versus without an explicit counterevidence search. The counterevidence condition will show lower calibration error against expert assessments of evidential support, particularly among hypotheses for which relevant contradictory findings exist.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 3,
+        "feasibility": 3,
+        "reasoning": 4,
+        "explanation": "Literature suggests belief updating and structured knowledge constrain outputs, supporting the concept indirectly. However, no direct counterevidence checks or confidence calibration experiments exist. Testability and feasibility are moderate due to difficulties in measuring calibration and retrieving relevant contradictory evidence. Reasoning is plausible but speculative."
+      },
+      "overall": 3.25
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Balanced counterevidence retrieval can improve evidence alignment without treating novelty as error",
+        "description": "When an LLM revises a scientific hypothesis using a fixed-budget evidence packet, including a deliberate search for contradictory findings will reduce claims that conflict with independently evaluated evidence compared with a support-seeking packet, particularly when relevant counterevidence exists. The effect of retrieval direction can be distinguished from the effect of permitting revision by varying these factors separately.",
+        "reasoning": "A factorial comparison can test whether any change comes from balanced retrieval, revision, or their combination: vary retrieval direction (support-seeking versus bidirectional) and whether the model may revise its initial hypothesis, keeping source access, retrieval count, time, and token budgets matched. Use a common search index and document the retrieved sources, but evaluate against a prespecified independent evidence corpus rather than only the sources shown to the model. Adjudicators should classify evidence as supporting, contradicting, mixed, or insufficient, and assess factual claims separately from novel predictions that existing studies do not address. Report novelty and rejection or qualification rates as safeguards against a method that merely favors established views. The supplied evidence on belief updating and diversity concerns iterative discovery and search, not the correctness of individual revised hypotheses, so it motivates but does not establish this prediction.",
+        "supporting_evidence": [
+          "The abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d reports that retrieval from prior discoveries anticipated eventual posteriors better than the compared mechanisms, and that belief-update filtering and diversity maximization changed search outcomes. These results concern belief updating and search, not counterevidence-driven revision accuracy.",
+          "The same abstract reports identifying some static surprisal signals as spurious, which motivates testing whether evidence-aware assessment changes candidate evaluation; it does not show that individual hypotheses become more correct."
+        ],
+        "contradictory_evidence": [
+          "The provided literature does not directly test counterevidence retrieval followed by revision of individual scientific hypotheses.",
+          "No retrieved evidence packet can be assumed complete; evaluation against the model's own packet alone would be circular and could reward agreement with retrieval bias.",
+          "Penalizing claims not covered by existing literature could suppress valid unconventional hypotheses; evidence alignment is not equivalent to truth or scientific value."
+        ],
+        "testable_prediction": "Use a preregistered 2\u00d72 randomized design: support-seeking versus bidirectional retrieval, crossed with revision permitted versus no revision. Give all arms the same search index, retrieval-count and token budgets, time limits, and initial hypothesis-generation procedure; record retrieval and revision separately. Blinded experts will assess factual claims against an independently assembled evaluation corpus and classify each as supported, contradicted, mixed, or insufficient. The primary contrast is the rate of contradicted factual claims in bidirectional versus support-seeking retrieval, with the revision interaction reported to attribute effects to retrieval and revision. Also report rates of claims qualified or rejected, insufficient-evidence labels, and independently rated novelty; do not score a novel prediction as contradicted solely because the corpus does not address it. The predicted reduction in contradicted claims is strongest for items where the independent corpus contains relevant counterevidence.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 5,
+        "reasoning": 4,
+        "explanation": "Motivated by belief updating and diversity in evidence retrieval, but literature lacks direct tests of bidirectional retrieval effects on hypothesis revision. The detailed factorial design makes this hypothesis highly testable and feasible with controlled conditions and blinded expert review. Reasoning is logically sound but based on indirect evidence."
+      },
+      "overall": 4.25
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 2132,
+    "output_tokens": 740,
+    "elapsed_seconds": 7.22
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 16511,
+    "output_tokens": 8996,
+    "elapsed_seconds": 76.71
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 14396,
+    "output_tokens": 6950,
+    "elapsed_seconds": 54.89
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4728,
+    "output_tokens": 533,
+    "elapsed_seconds": 6.85
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H2",
+          "title": "Evidence-based revision using counterevidence improves hypothesis soundness",
+          "description": "LLMs instructed to seek both supporting and contradictory evidence and then revise or reject their initial scientific hypotheses will produce a higher proportion of evidence-consistent hypotheses than LLMs that only generate hypotheses or retrieve supporting evidence.",
+          "reasoning": "A verification process that searches only for confirmation can leave weak hypotheses intact. Explicitly seeking counterevidence gives the model an opportunity to narrow, qualify, or reject claims that conflict with existing findings. The retrieved work on evidence-informed beliefs describes updating beliefs using evidence from previous hypotheses and reports that some static surprisal signals were spurious, suggesting that incorporating accumulated evidence can change how candidate claims are assessed. This does not directly test counterevidence-based hypothesis revision.",
+          "supporting_evidence": [
+            "The retrieved abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d describes updating LLM beliefs using evidence from prior hypotheses and reports that embedding-based retrieval anticipated eventual posteriors better than the compared mechanisms.",
+            "That same abstract reports that belief-update filtering and diversity maximization improved accumulated non-stationary surprisal across its five discovery domains, supporting the general relevance of evidence-aware assessment in iterative search."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not establish that searching for counterevidence improves the empirical correctness of individual scientific hypotheses.",
+            "Counterevidence search may be incomplete or poorly balanced and could cause valid but unconventional hypotheses to be rejected."
+          ],
+          "testable_prediction": "Compared with generation-only and support-only conditions, a condition requiring retrieval of both supporting and contradictory findings followed by revision or rejection will yield a higher fraction of hypotheses judged consistent with the full retrieved evidence set by blinded domain experts.",
+          "elo_rating": 1030.4968829087939,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Claim-level evidence checking reduces unsupported factual claims",
+          "description": "Before presenting a generated scientific hypothesis, an LLM that checks each factual premise against retrieved scientific sources will produce hypotheses with fewer unsupported or contradicted claims than an otherwise identical LLM without verification.",
+          "reasoning": "Hypotheses can depend on factual premises about prior findings, methods, or mechanisms. Checking those premises against sources could expose errors before they are incorporated into the proposed explanation. The retrieved work on scientific knowledge-driven decoding reports improved performance when generation is constrained by domain knowledge, while the refactoring study provides an analogy in which test feedback helps identify and repair failures. Neither directly establishes that evidence checking improves scientific hypothesis reliability, so this claim remains to be tested.",
+          "supporting_evidence": [
+            "The retrieved abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement of 12% when generation is constrained by scientific knowledge across its listed tasks.",
+            "The retrieved abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some failures remaining after static repair, illustrating the potential value of feedback after generation."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not directly evaluate claim-level evidence verification for scientific hypotheses.",
+            "Retrieved sources may be incomplete, irrelevant, or incorrect; checking against them could reinforce errors rather than detect them."
+          ],
+          "testable_prediction": "In a randomized comparison using the same prompts and models, hypotheses subjected to claim-level source verification will receive fewer unsupported factual-premise ratings from blinded domain experts than unverified hypotheses, with reliability assessed using a prespecified rubric.",
+          "elo_rating": 1000.736306793522,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Evidence provenance and uncertainty reporting improve reliability calibration",
+          "description": "Requiring LLM-generated hypotheses to label the provenance and strength of the evidence supporting each premise, and to state uncertainty where evidence is weak, will improve the calibration of confidence in those hypotheses compared with verification that provides sources without explicit strength assessments.",
+          "reasoning": "A source citation alone does not show whether evidence is direct, indirect, or inconsistent. Explicitly assessing evidence strength may help distinguish well-supported premises from plausible but speculative ones and prevent unwarranted confidence. The retrieved literature on evidence-informed beliefs motivates updating judgments in light of prior evidence, and the retrieved knowledge-constrained decoding work suggests that structured scientific knowledge can guide generation. Whether provenance and uncertainty labels improve calibration is not tested in these abstracts.",
+          "supporting_evidence": [
+            "The retrieved abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d focuses on using evidence to update beliefs rather than treating surprise as a static quantity.",
+            "The retrieved abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d describes converting flexible knowledge into standardized rules to constrain generation."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not directly measure confidence calibration for evidence-verified scientific hypotheses.",
+            "LLMs may assign evidence-strength labels unreliably, creating an appearance of rigor without improving the underlying assessment."
+          ],
+          "testable_prediction": "In an evaluation where hypotheses receive confidence scores and are later judged against expert assessments of their evidential support, requiring provenance and evidence-strength labels will reduce calibration error relative to providing citations alone, without increasing the rate of unsupported high-confidence claims.",
+          "elo_rating": 968.7668102976842,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H2",
+        "H1"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The proposed causal comparison is clear: verification is the intervention, and unsupported or contradicted factual premises are the target outcome.",
+            "The reasoning acknowledges that cited work is indirect and explicitly recognizes that retrieval can introduce or reinforce errors.",
+            "A randomized comparison with blinded expert ratings is, in principle, feasible."
+          ],
+          "weaknesses": [
+            "The supporting studies concern knowledge-constrained generation and code-refactoring feedback, not claim-level verification of scientific hypotheses; they provide motivation rather than direct evidence.",
+            "\u201cUnsupported\u201d and \u201ccontradicted\u201d require carefully specified definitions and a reliable adjudication process, especially when evidence is mixed or a claim is difficult to verify.",
+            "The prediction does not specify how source retrieval quality, verification effort, or the number of factual premises will be controlled; these could account for apparent differences."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 4.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "Fewer unsupported claims would not by itself establish greater scientific reliability: verification might remove factual errors while also suppressing plausible, genuinely novel hypotheses.",
+            "The comparison could be confounded if the verification condition receives more time, tokens, or information than the control.",
+            "Expert ratings may be subjective and could mistake citation presence or polished provenance for actual evidential support."
+          ],
+          "recommendation": "Worth testing as a narrowly framed claim about factual-premise support, but the current evidence does not establish the effect and the evaluation needs operational definitions and controls for retrieval and effort."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The hypothesis identifies a recognizable failure mode\u2014confirmation-seeking\u2014and proposes a directly comparable intervention involving counterevidence search and revision.",
+            "It distinguishes this claim from the cited evidence, which is described as relevant to evidence-aware assessment but not as a direct test of counterevidence-based revision.",
+            "The proposed comparison among generation-only, support-only, and bidirectional-evidence conditions is experimentally tractable."
+          ],
+          "weaknesses": [
+            "The cited work on belief updating and surprisal does not demonstrate improved correctness of individual hypotheses after counterevidence search.",
+            "\u201cConsistent with the full retrieved evidence set\u201d is not equivalent to being empirically sound; a retrieved set can be incomplete, biased, or internally inconsistent.",
+            "The prediction combines retrieval, counterevidence search, and revision, so it would not reveal which component caused any observed effect.",
+            "The hypothesis does not specify how to count cases where evidence is genuinely equivocal or where a hypothesis makes a novel prediction not covered by existing literature."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 4.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "A protocol that rewards consistency with retrieved literature may favor established views and penalize valid unconventional hypotheses, creating a conservatism bias.",
+            "The \u201cfull\u201d evidence set is not realistically enumerable, and assessment against the same retrieved set used by the model risks circularity.",
+            "A higher expert-rated evidence-consistency fraction would not establish that the revised hypotheses are more likely to be true or more scientifically valuable."
+          ],
+          "recommendation": "Testable, but the stated outcome supports only alignment with an evaluated evidence corpus, not general hypothesis soundness; retrieval completeness, novelty penalties, and component-level attribution are major concerns."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The distinction between merely providing citations and assessing the provenance and strength of evidence is conceptually clear.",
+            "The hypothesis identifies an important possible failure mode: evidence labels may create an appearance of rigor without improving assessment.",
+            "A comparative evaluation against a citations-only condition is feasible in principle."
+          ],
+          "weaknesses": [
+            "The supporting studies do not directly investigate provenance labeling, evidence-strength assessment, or calibration, so they offer little direct support for the proposed effect.",
+            "\u201cCalibration\u201d is underspecified. Confidence in a hypothesis, confidence in each premise, and expert judgments of evidential support are different quantities and require different evaluation targets.",
+            "The prediction compares calibration error to expert assessments of evidential support, which is not necessarily calibration against empirical truth or predictive success.",
+            "The condition bundles provenance labels, strength assessments, and uncertainty statements, making it difficult to identify which element matters."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 5.0,
+          "testability_score": 6.0,
+          "major_concerns": [
+            "Expert-assessed evidential support is not a ground-truth outcome, and agreement with experts may measure conformity rather than calibrated confidence.",
+            "If evidence strength is judged by the same model that generates confidence, correlated errors could produce apparently coherent but miscalibrated outputs.",
+            "The claim that calibration improves \u201cwithout increasing\u201d unsupported high-confidence claims requires a prespecified metric, threshold, and adequate sample size; none is provided."
+          ],
+          "recommendation": "Potentially testable, but the central outcome is not yet well-defined and the evidence cited is indirect. A result based only on expert support ratings would not justify a broad claim about reliability calibration."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.68,
+          "explanation": "Both use scientific evidence to improve the factual soundness of generated hypotheses. H1 checks individual premises against sources, whereas H2 actively searches for counterevidence and revises or rejects the hypothesis."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.62,
+          "explanation": "Both ground hypothesis premises in retrieved evidence. H1 focuses on whether claims are supported or contradicted; H3 emphasizes communicating evidence provenance and strength, with uncertainty reporting to improve confidence calibration."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.52,
+          "explanation": "Both attend to evidence quality beyond simply generating a hypothesis, but their main interventions differ: H2 uses supporting and contradictory evidence to revise or reject hypotheses, while H3 reports provenance, strength, and uncertainty to calibrate confidence."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Claim-level verification improves factual-premise support when information and effort are matched",
+          "description": "For LLM-generated scientific hypotheses, requiring the model to check each factual premise against a fixed source packet will increase the proportion of premises independently judged to be supported, compared with giving the model the same packet and generation budget without claim-by-claim checking. This predicts improved factual-premise support, not necessarily greater truth, novelty, or scientific value.",
+          "reasoning": "A comparison that gives both conditions identical sources, time, and token budgets can isolate the checking procedure from added retrieval or effort. Evaluation should use adjudicators who do not see the model's citations or condition assignment, and a preregistered rubric that distinguishes supported, contradicted, mixed, and not assessable claims. Unsupportedness should not be conflated with contradiction: report the categories separately and do not count a novel, untestable prediction as a failed factual premise. Novelty should be assessed separately so that factual checking is not rewarded merely for making hypotheses more conventional. The cited work provides motivation only: scientific-knowledge constraints have been reported to improve accuracy on other scientific tasks, and test-guided feedback has been studied for code refactoring; neither directly tests claim-level verification of scientific hypotheses.",
+          "supporting_evidence": [
+            "The abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement for knowledge-constrained generation on its listed scientific tasks. This is indirect motivation, not evidence about claim-level verification of hypotheses.",
+            "The abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some refactoring failures. This is an analogy for feedback after generation, not direct evidence about scientific claims."
+          ],
+          "contradictory_evidence": [
+            "The provided literature does not directly establish that claim-level source verification improves the factual reliability of generated scientific hypotheses.",
+            "A source packet can be incomplete, irrelevant, or internally inconsistent; source checking could therefore fail to detect errors or reinforce them.",
+            "Improved factual-premise support would not establish that hypotheses are true, novel, or scientifically valuable."
+          ],
+          "testable_prediction": "Randomize matched prompts and model runs to (a) claim-by-claim verification or (b) no claim-by-claim verification, while providing both conditions the same frozen source packet, time limit, token budget, and output-length limit. Blinded domain experts, using a preregistered rubric and an adjudication process for disagreements, will label each factual premise as supported, contradicted, mixed, or not assessable using a separate, prespecified evaluation corpus that is not the model's source packet. The primary metric is the proportion of assessable factual premises rated supported; report contradiction and not-assessable rates separately, with uncertainty clustered by prompt. Have separate blinded raters score novelty, and report it as a distinct outcome rather than treating lower novelty as evidence of improved reliability.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Balanced counterevidence retrieval can improve evidence alignment without treating novelty as error",
+          "description": "When an LLM revises a scientific hypothesis using a fixed-budget evidence packet, including a deliberate search for contradictory findings will reduce claims that conflict with independently evaluated evidence compared with a support-seeking packet, particularly when relevant counterevidence exists. The effect of retrieval direction can be distinguished from the effect of permitting revision by varying these factors separately.",
+          "reasoning": "A factorial comparison can test whether any change comes from balanced retrieval, revision, or their combination: vary retrieval direction (support-seeking versus bidirectional) and whether the model may revise its initial hypothesis, keeping source access, retrieval count, time, and token budgets matched. Use a common search index and document the retrieved sources, but evaluate against a prespecified independent evidence corpus rather than only the sources shown to the model. Adjudicators should classify evidence as supporting, contradicting, mixed, or insufficient, and assess factual claims separately from novel predictions that existing studies do not address. Report novelty and rejection or qualification rates as safeguards against a method that merely favors established views. The supplied evidence on belief updating and diversity concerns iterative discovery and search, not the correctness of individual revised hypotheses, so it motivates but does not establish this prediction.",
+          "supporting_evidence": [
+            "The abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d reports that retrieval from prior discoveries anticipated eventual posteriors better than the compared mechanisms, and that belief-update filtering and diversity maximization changed search outcomes. These results concern belief updating and search, not counterevidence-driven revision accuracy.",
+            "The same abstract reports identifying some static surprisal signals as spurious, which motivates testing whether evidence-aware assessment changes candidate evaluation; it does not show that individual hypotheses become more correct."
+          ],
+          "contradictory_evidence": [
+            "The provided literature does not directly test counterevidence retrieval followed by revision of individual scientific hypotheses.",
+            "No retrieved evidence packet can be assumed complete; evaluation against the model's own packet alone would be circular and could reward agreement with retrieval bias.",
+            "Penalizing claims not covered by existing literature could suppress valid unconventional hypotheses; evidence alignment is not equivalent to truth or scientific value."
+          ],
+          "testable_prediction": "Use a preregistered 2\u00d72 randomized design: support-seeking versus bidirectional retrieval, crossed with revision permitted versus no revision. Give all arms the same search index, retrieval-count and token budgets, time limits, and initial hypothesis-generation procedure; record retrieval and revision separately. Blinded experts will assess factual claims against an independently assembled evaluation corpus and classify each as supported, contradicted, mixed, or insufficient. The primary contrast is the rate of contradicted factual claims in bidirectional versus support-seeking retrieval, with the revision interaction reported to attribute effects to retrieval and revision. Also report rates of claims qualified or rejected, insufficient-evidence labels, and independently rated novelty; do not score a novel prediction as contradicted solely because the corpus does not address it. The predicted reduction in contradicted claims is strongest for items where the independent corpus contains relevant counterevidence.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "Can evidence verification improve the reliability of LLM-generated scientific hypotheses?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Balanced counterevidence retrieval can improve evidence alignment without treating novelty as error",
+        "description": "When an LLM revises a scientific hypothesis using a fixed-budget evidence packet, including a deliberate search for contradictory findings will reduce claims that conflict with independently evaluated evidence compared with a support-seeking packet, particularly when relevant counterevidence exists. The effect of retrieval direction can be distinguished from the effect of permitting revision by varying these factors separately.",
+        "reasoning": "A factorial comparison can test whether any change comes from balanced retrieval, revision, or their combination: vary retrieval direction (support-seeking versus bidirectional) and whether the model may revise its initial hypothesis, keeping source access, retrieval count, time, and token budgets matched. Use a common search index and document the retrieved sources, but evaluate against a prespecified independent evidence corpus rather than only the sources shown to the model. Adjudicators should classify evidence as supporting, contradicting, mixed, or insufficient, and assess factual claims separately from novel predictions that existing studies do not address. Report novelty and rejection or qualification rates as safeguards against a method that merely favors established views. The supplied evidence on belief updating and diversity concerns iterative discovery and search, not the correctness of individual revised hypotheses, so it motivates but does not establish this prediction.",
+        "supporting_evidence": [
+          "The abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d reports that retrieval from prior discoveries anticipated eventual posteriors better than the compared mechanisms, and that belief-update filtering and diversity maximization changed search outcomes. These results concern belief updating and search, not counterevidence-driven revision accuracy.",
+          "The same abstract reports identifying some static surprisal signals as spurious, which motivates testing whether evidence-aware assessment changes candidate evaluation; it does not show that individual hypotheses become more correct."
+        ],
+        "contradictory_evidence": [
+          "The provided literature does not directly test counterevidence retrieval followed by revision of individual scientific hypotheses.",
+          "No retrieved evidence packet can be assumed complete; evaluation against the model's own packet alone would be circular and could reward agreement with retrieval bias.",
+          "Penalizing claims not covered by existing literature could suppress valid unconventional hypotheses; evidence alignment is not equivalent to truth or scientific value."
+        ],
+        "testable_prediction": "Use a preregistered 2\u00d72 randomized design: support-seeking versus bidirectional retrieval, crossed with revision permitted versus no revision. Give all arms the same search index, retrieval-count and token budgets, time limits, and initial hypothesis-generation procedure; record retrieval and revision separately. Blinded experts will assess factual claims against an independently assembled evaluation corpus and classify each as supported, contradicted, mixed, or insufficient. The primary contrast is the rate of contradicted factual claims in bidirectional versus support-seeking retrieval, with the revision interaction reported to attribute effects to retrieval and revision. Also report rates of claims qualified or rejected, insufficient-evidence labels, and independently rated novelty; do not score a novel prediction as contradicted solely because the corpus does not address it. The predicted reduction in contradicted claims is strongest for items where the independent corpus contains relevant counterevidence.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Claim-level verification improves factual-premise support when information and effort are matched",
+        "description": "For LLM-generated scientific hypotheses, requiring the model to check each factual premise against a fixed source packet will increase the proportion of premises independently judged to be supported, compared with giving the model the same packet and generation budget without claim-by-claim checking. This predicts improved factual-premise support, not necessarily greater truth, novelty, or scientific value.",
+        "reasoning": "A comparison that gives both conditions identical sources, time, and token budgets can isolate the checking procedure from added retrieval or effort. Evaluation should use adjudicators who do not see the model's citations or condition assignment, and a preregistered rubric that distinguishes supported, contradicted, mixed, and not assessable claims. Unsupportedness should not be conflated with contradiction: report the categories separately and do not count a novel, untestable prediction as a failed factual premise. Novelty should be assessed separately so that factual checking is not rewarded merely for making hypotheses more conventional. The cited work provides motivation only: scientific-knowledge constraints have been reported to improve accuracy on other scientific tasks, and test-guided feedback has been studied for code refactoring; neither directly tests claim-level verification of scientific hypotheses.",
+        "supporting_evidence": [
+          "The abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement for knowledge-constrained generation on its listed scientific tasks. This is indirect motivation, not evidence about claim-level verification of hypotheses.",
+          "The abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some refactoring failures. This is an analogy for feedback after generation, not direct evidence about scientific claims."
+        ],
+        "contradictory_evidence": [
+          "The provided literature does not directly establish that claim-level source verification improves the factual reliability of generated scientific hypotheses.",
+          "A source packet can be incomplete, irrelevant, or internally inconsistent; source checking could therefore fail to detect errors or reinforce them.",
+          "Improved factual-premise support would not establish that hypotheses are true, novel, or scientifically valuable."
+        ],
+        "testable_prediction": "Randomize matched prompts and model runs to (a) claim-by-claim verification or (b) no claim-by-claim verification, while providing both conditions the same frozen source packet, time limit, token budget, and output-length limit. Blinded domain experts, using a preregistered rubric and an adjudication process for disagreements, will label each factual premise as supported, contradicted, mixed, or not assessable using a separate, prespecified evaluation corpus that is not the model's source packet. The primary metric is the proportion of assessable factual premises rated supported; report contradiction and not-assessable rates separately, with uncertainty clustered by prompt. Have separate blinded raters score novelty, and report it as a distinct outcome rather than treating lower novelty as evidence of improved reliability.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The proposed causal comparison is clear: verification is the intervention, and unsupported or contradicted factual premises are the target outcome.",
+          "The reasoning acknowledges that cited work is indirect and explicitly recognizes that retrieval can introduce or reinforce errors.",
+          "A randomized comparison with blinded expert ratings is, in principle, feasible."
+        ],
+        "weaknesses": [
+          "The supporting studies concern knowledge-constrained generation and code-refactoring feedback, not claim-level verification of scientific hypotheses; they provide motivation rather than direct evidence.",
+          "\u201cUnsupported\u201d and \u201ccontradicted\u201d require carefully specified definitions and a reliable adjudication process, especially when evidence is mixed or a claim is difficult to verify.",
+          "The prediction does not specify how source retrieval quality, verification effort, or the number of factual premises will be controlled; these could account for apparent differences."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "Fewer unsupported claims would not by itself establish greater scientific reliability: verification might remove factual errors while also suppressing plausible, genuinely novel hypotheses.",
+          "The comparison could be confounded if the verification condition receives more time, tokens, or information than the control.",
+          "Expert ratings may be subjective and could mistake citation presence or polished provenance for actual evidential support."
+        ],
+        "recommendation": "Worth testing as a narrowly framed claim about factual-premise support, but the current evidence does not establish the effect and the evaluation needs operational definitions and controls for retrieval and effort."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The hypothesis identifies a recognizable failure mode\u2014confirmation-seeking\u2014and proposes a directly comparable intervention involving counterevidence search and revision.",
+          "It distinguishes this claim from the cited evidence, which is described as relevant to evidence-aware assessment but not as a direct test of counterevidence-based revision.",
+          "The proposed comparison among generation-only, support-only, and bidirectional-evidence conditions is experimentally tractable."
+        ],
+        "weaknesses": [
+          "The cited work on belief updating and surprisal does not demonstrate improved correctness of individual hypotheses after counterevidence search.",
+          "\u201cConsistent with the full retrieved evidence set\u201d is not equivalent to being empirically sound; a retrieved set can be incomplete, biased, or internally inconsistent.",
+          "The prediction combines retrieval, counterevidence search, and revision, so it would not reveal which component caused any observed effect.",
+          "The hypothesis does not specify how to count cases where evidence is genuinely equivocal or where a hypothesis makes a novel prediction not covered by existing literature."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "A protocol that rewards consistency with retrieved literature may favor established views and penalize valid unconventional hypotheses, creating a conservatism bias.",
+          "The \u201cfull\u201d evidence set is not realistically enumerable, and assessment against the same retrieved set used by the model risks circularity.",
+          "A higher expert-rated evidence-consistency fraction would not establish that the revised hypotheses are more likely to be true or more scientifically valuable."
+        ],
+        "recommendation": "Testable, but the stated outcome supports only alignment with an evaluated evidence corpus, not general hypothesis soundness; retrieval completeness, novelty penalties, and component-level attribution are major concerns."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The distinction between merely providing citations and assessing the provenance and strength of evidence is conceptually clear.",
+          "The hypothesis identifies an important possible failure mode: evidence labels may create an appearance of rigor without improving assessment.",
+          "A comparative evaluation against a citations-only condition is feasible in principle."
+        ],
+        "weaknesses": [
+          "The supporting studies do not directly investigate provenance labeling, evidence-strength assessment, or calibration, so they offer little direct support for the proposed effect.",
+          "\u201cCalibration\u201d is underspecified. Confidence in a hypothesis, confidence in each premise, and expert judgments of evidential support are different quantities and require different evaluation targets.",
+          "The prediction compares calibration error to expert assessments of evidential support, which is not necessarily calibration against empirical truth or predictive success.",
+          "The condition bundles provenance labels, strength assessments, and uncertainty statements, making it difficult to identify which element matters."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 5.0,
+        "testability_score": 6.0,
+        "major_concerns": [
+          "Expert-assessed evidential support is not a ground-truth outcome, and agreement with experts may measure conformity rather than calibrated confidence.",
+          "If evidence strength is judged by the same model that generates confidence, correlated errors could produce apparently coherent but miscalibrated outputs.",
+          "The claim that calibration improves \u201cwithout increasing\u201d unsupported high-confidence claims requires a prespecified metric, threshold, and adequate sample size; none is provided."
+        ],
+        "recommendation": "Potentially testable, but the central outcome is not yet well-defined and the evidence cited is indirect. A result based only on expert support ratings would not justify a broad claim about reliability calibration."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The claim is appropriately narrow: it predicts better support for factual premises, not greater truth, novelty, or scientific value.",
+          "The matched-source, matched-budget comparison and blinded assessment are sensible ways to reduce retrieval and evaluator-expectancy confounds.",
+          "Separating unsupported, contradicted, mixed, and unassessable claims avoids treating lack of evidence as disproof."
+        ],
+        "weaknesses": [
+          "The proposed primary metric\u2014the supported fraction among assessable premises\u2014can be biased if verification changes how many claims are made or how many are classed as assessable. A model could appear to improve by omitting difficult claims or producing fewer assessable premises.",
+          "Equal time and token budgets do not ensure equal effective effort: claim-by-claim checking changes the task structure and may affect generation length, claim granularity, and willingness to state claims.",
+          "An independent evaluation corpus can still be incomplete or inconsistent, and expert judgments of support may be sensitive to the rubric and domain."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The cited work is explicitly indirect and does not establish the predicted effect; the hypothesis is plausible chiefly on general reasoning about verification.",
+          "The primary outcome needs protection against differences in premise count, claim granularity, and assessability across conditions.",
+          "The study would establish alignment with the evaluation corpus, not factual truth or scientific quality."
+        ],
+        "recommendation": "Worth testing, but treat the prediction as modest and ensure outcomes include claim counts and assessability rates alongside the supported fraction. The current rationale does not justify a strong expected effect."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The hypothesis distinguishes evidence alignment from truth and explicitly guards against counting unaddressed novel predictions as errors.",
+          "The factorial design can, in principle, separate retrieval direction from permission to revise.",
+          "Independent evaluation and separate reporting of contradiction, insufficient evidence, qualifications, and novelty are appropriate safeguards."
+        ],
+        "weaknesses": [
+          "\u201cDeliberate search for contradictory findings\u201d and \u201csupport-seeking\u201d are underspecified interventions; differences in query formulation, source quality, or retrieval relevance could drive outcomes rather than retrieval direction itself.",
+          "Matching retrieval count and budgets does not make the packets comparable in evidential quality or coverage. Search systems may also return asymmetric or duplicate evidence.",
+          "The primary outcome is vulnerable to changes in claim number and claim specificity after revision, as well as adjudicator disagreement about whether a claim conflicts with evidence.",
+          "The expected stronger effect when counterevidence exists is plausible but needs a prespecified, independently determined subgroup; otherwise it risks post hoc interpretation."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The supplied evidence concerns belief updating and search behavior, not the accuracy of revised hypotheses, so it provides little direct support for the causal prediction.",
+          "A lower rate of contradicted claims could result from cautious wording, dropping claims, or narrowing scope rather than improved evidence use; these outcomes should not be conflated.",
+          "Even a positive result would show better alignment with the evaluation corpus, not that the revised hypotheses are truer or more valuable."
+        ],
+        "recommendation": "Testable and moderately plausible, but the intervention and outcome are susceptible to retrieval-quality and claim-selection confounds. Interpret any reduction in contradiction cautiously and do not treat it as evidence of improved scientific validity."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W7209116714",
+        "title": "Evaluating and Improving the Reliability of LLM-Generated Code Refactorings",
+        "abstract": "With the rapid advancement of Large Language Models (LLMs), there is growing interest in leveraging these models to automate software engineering tasks such as code refactoring. Code refactoring aims to improve the internal quality of software systems without altering their external behavior, making it a critical activity for long-term maintainability. While prior work has demonstrated the potential of LLMs to assist with refactoring, a comprehensive understanding of their effectiveness and limitations in realistic development settings remains underexplored. This gap is important because unreliable automated refactoring can introduce subtle behavioral regressions, increase debugging effort, and reduce developer trust in AI-assisted software engineering tools. Understanding when LLM-based refactoring succeeds or fails is therefore essential for safely integrating these models into practical development workflows. In this thesis, we present an empirical investigation of LLM-driven code refactoring and propose methods to improve its reliability. We first evaluate the refactoring capabilities of five state-of-the-art LLMs, StarCoder2, LLaMA 3, GPT-4o mini, GPT-4o, and DeepSeek-v3, across 30 open-source Java projects. We assess their ability to improve static code quality, reduce code smells, and preserve functional correctness through unit test execution. Our results show that closed-source production models, such as GPT-4o and DeepSeek-v3, achieve unit test pass rates exceeding 90% in multi-file refactoring scenarios, while LLaMA 3 achieves the highest reduction in code smells. We further demonstrate that prompt engineering techniques, such as chain-of-thought and one-shot prompting, can enhance both correctness and diversity of refactorings. Despite these results, we find that LLM-generated refactorings frequently introduce functional regressions. To address this limitation, we analyze failure cases, identifying key causes such as context misunderstanding, inconsistent renaming, and incomplete code generation. Building on these insights, we design an automated, test-guided repair framework that incorporates static analysis, unit test feedback, explanation agents, and project-level context to iteratively correct faulty refactorings. Our strongest configuration repairs 70.8% of the failures remaining after static repair, increasing the cumulative unit test pass rate to 94.2%. Overall, this thesis provides empirical evidence and practical repair strategies that support the development of more reliable LLM-based refactoring assistants for real-world software maintenance.",
+        "publication_year": 2026,
+        "doi": null,
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W7152448659",
+        "title": "Scientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs",
+        "abstract": "Large language models (LLMs) have shown strong knowledge reserves and task-solving capabilities, but still face the challenge of severe hallucination, hindering their practical application.Though scientific theories and rules can efficiently direct the behaviors of human manipulators, LLMs still do not utilize these highly-condensed knowledge sufficiently through training or prompting.To address this issue, we propose SciDC, an LLM generation method that integrate subject-specific knowledge with strong constraints.By adopting strong LLMs to automatically convert flexible knowledge into multi-layered, standardized rules, we build an extensible framework to effectively constrain the model generation on domain tasks.Experiments on scientific tasks including industrial formulation design, clinical tumor diagnosis and retrosynthesis planning, consistently demonstrate the effectiveness of our method, achieving a 12% accuracy improvement on average compared with vanilla generation.We further discuss the potential of LLMs in automatically inductively summarizing highly-condensed knowledge, looking ahead to practical solutions for accelerating the overall scientific research process.All the code of this paper can be obtained.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.18653/2026.findings-emnlp.1098",
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W4405627092",
+        "title": "LLMs can Realize Combinatorial Creativity: Generating Creative Ideas via LLMs for Scientific Research",
+        "abstract": "Scientific idea generation has been extensively studied in creativity theory and computational creativity research, providing valuable frameworks for understanding and implementing creative processes. However, recent work using Large Language Models (LLMs) for research idea generation often overlooks these theoretical foundations. We present a framework that explicitly implements combinatorial creativity theory using LLMs, featuring a generalization-level retrieval system for cross-domain knowledge discovery and a structured combinatorial process for idea generation. The retrieval system maps concepts across different abstraction levels to enable meaningful connections between disparate domains, while the combinatorial process systematically analyzes and recombines components to generate novel solutions. Experiments on the OAG-Bench dataset demonstrate our framework's effectiveness, consistently outperforming baseline approaches in generating ideas that align with real research developments (improving similarity scores by 7\\%-10\\% across multiple metrics). Our results provide strong evidence that LLMs can effectively realize combinatorial creativity when guided by appropriate theoretical frameworks, contributing both to practical advancement of AI-assisted research and theoretical understanding of machine creativity.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2412.14141",
+        "cited_by_count": 2
+      },
+      {
+        "id": "https://openalex.org/W7164015878",
+        "title": "What Drives LLM-Generated Hypotheses? Attribution-Informed Context Engineering for Scientific Discovery",
+        "abstract": "Abstract Large language models are increasingly used to generate scientific hypotheses; however, the specific segments of scientific text that drive these outputs remain largely unknown. We present the first large-scale attribution analysis measuring how rhetorical sections of scientific abstracts (Background, Objective, Method,Result, and Other) influence LLM-generated hypotheses. Using 2,153 computer science abstracts from CSABSTRUCT with gold-standard sentence-level rhetorical annotations, we compare Feature Ablation and Shapley Value Sampling across three model scales: TinyLlama-1.1B, Phi-3-mini-4k (3.8B), and Llama-3.1-8B-Instruct. Our central finding is that Method sections dominate hypothesis generation (36-38% top-ranked), while Objective sections punc h above their weight (17\u201319% top-ranked from only 12% of sentences) and Other sections contribute negligibly (<1% from 3% of sentences). This hierarchy (Method > Background > Objective \u2248 Result \u226b Other) is stable across model scales from 1.1B to 8B parameters. The two attribution methods show 93.8\u201395.3% agreement on the most influential section (Spearman \u03c1 > 0.93, p < 10\u221218), suggesting that the computationally cheaper Feature Ablation is sufficient for practitioners. Building on these findings, we propose SCIE (Section-Informed Context Engineering): a frame work that translates empirical attribution weights into actionable design principles for scientific discovery pipelines, including attribution-weighted retrieval, section selective context composition, and model-adaptive context structuring.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.21203/rs.3.rs-9962907/v1",
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W7166705739",
+        "title": "Evidence-Informed LLM Beliefs for Continual Scientific Discovery",
+        "abstract": "Open-ended scientific discovery with large language models (LLMs) increasingly operates as a long-horizon loop of hypothesis search and verification, where a reward signal guides which hypotheses to test next. A notable recent example is AutoDiscovery, which uses \"Bayesian surprise\" - the belief shift an LLM undergoes after observing evidence for a hypothesis - as both a discovery metric and a reward for search. We first observe that AutoDiscovery treats surprisal as a static quantity, while surprisal in human reasoning is non-stationary - it is defined relative to beliefs that evolve with experience, a prerequisite for continual scientific discovery. We address this mismatch with evidence-informed LLM beliefs: priors updated with evidence from previous hypotheses to compute non-stationary surprisal for new hypotheses. We compare in-context belief-updating mechanisms and find that embedding-based retrieval-augmented generation over prior discoveries best anticipates eventual posteriors, identifying 37.5% of static surprisals as spurious. We then modify search to avoid these spurious rewards and prioritize hypotheses that remain surprising under non-stationary beliefs. Concretely, we introduce two complementary changes to the original search procedure: belief-update filtering and diversity maximization. Across five discovery domains, our method increases accumulated non-stationary surprisal by 30.62% on average compared to the original search procedure, demonstrating that continual scientific discovery with LLMs requires not only better belief measurement but also search procedures that avoid redundancy and encourage diversity.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2606.29182",
+        "cited_by_count": 0
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.68,
+        "explanation": "Both use scientific evidence to improve the factual soundness of generated hypotheses. H1 checks individual premises against sources, whereas H2 actively searches for counterevidence and revises or rejects the hypothesis."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.62,
+        "explanation": "Both ground hypothesis premises in retrieved evidence. H1 focuses on whether claims are supported or contradicted; H3 emphasizes communicating evidence provenance and strength, with uncertainty reporting to improve confidence calibration."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.52,
+        "explanation": "Both attend to evidence quality beyond simply generating a hypothesis, but their main interventions differ: H2 uses supporting and contradictory evidence to revise or reject hypotheses, while H3 reports provenance, strength, and uncertainty to calibrate confidence."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.56,
+        "explanation": "Both hypothesize that structured use of evidence can improve the factual alignment of LLM-generated scientific hypotheses, evaluated against independently assessed evidence. E1_1 focuses on verifying each claim against a fixed source packet, whereas E1_2 focuses on deliberately retrieving contradictory evidence during revision and separating retrieval direction from revision permission. They share the broader goal and outcome but test distinct interventions."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine whether evidence verification can improve the reliability of LLM-generated scientific hypotheses, while distinguishing better alignment with available evidence from truth, novelty, or scientific value.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "With information and effort budgets held constant, a deliberate search for contradictory findings may reduce factual claims that conflict with an independently evaluated evidence corpus, especially when that corpus contains relevant counterevidence. Separating retrieval direction from permission to revise can help identify which component contributes to any change.",
+      "why_it_is_promising": [
+        "It targets a plausible failure mode: support-seeking evidence collection may leave counterevidence undiscovered.",
+        "Its factorial design can separate the effects of retrieval direction and revision, rather than treating them as a single intervention.",
+        "It explicitly limits the claim to evidence alignment and distinguishes factual claims from novel predictions that the available literature does not address.",
+        "Independent evaluation and separate reporting of contradictions, insufficient evidence, qualifications, and novelty are useful safeguards against circular evaluation and against equating conservatism with reliability."
+      ],
+      "major_remaining_concerns": [
+        "The supplied rationale is indirect: work on belief updating or search behavior does not establish that counterevidence retrieval improves the accuracy of individual scientific hypotheses.",
+        "Support-seeking and bidirectional retrieval need operational definitions. Query wording, source relevance, source quality, and asymmetric or duplicate search results could explain differences attributed to retrieval direction.",
+        "Equal retrieval counts and budgets do not ensure comparable evidence packets or coverage. The retrieved sources and their relevance should be recorded and evaluated.",
+        "A lower contradiction rate could result from dropping claims, narrowing scope, or using more cautious wording rather than using evidence better. Claim counts, specificity, qualifications, and rejection rates therefore need to be reported.",
+        "An independent evaluation corpus may still be incomplete or inconsistent, and expert judgments may disagree. Any positive result would support alignment with that corpus, not establish truth or scientific value.",
+        "The predicted stronger effect when counterevidence exists is useful only if that subgroup is specified independently and before outcomes are examined."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: Claim-by-claim verification against a fixed source packet may increase the share of factual premises independently judged supported, even without changing retrieval. This is a cleaner test of checking itself, but its outcome can be distorted if verification changes claim counts, granularity, or assessability.",
+        "A combined approach could test both mechanisms: first vary retrieval direction and revision as in E1_2, then add a claim-level verification factor. This would be more comprehensive but would require a larger design and careful control of task burden."
+      ],
+      "unresolved_questions": [
+        "Does bidirectional retrieval improve evidence alignment beyond claim-level checking when both are given the same information and effort budgets?",
+        "How should evidence relevance, quality, and disagreement be assessed when retrieval packets differ in coverage?",
+        "Does any reduction in contradicted claims persist when claim number and specificity are accounted for, rather than reflecting omission or hedging?",
+        "How reliably can blinded experts distinguish supported, contradicted, mixed, and insufficiently addressed claims across scientific domains?",
+        "Do effects vary by domain, evidence maturity, or the availability of genuine counterevidence?",
+        "Does improved alignment with an evaluation corpus predict better downstream experimental predictions or scientific usefulness?"
+      ],
+      "recommended_experiment": "Preregister a randomized 2\u00d72 study crossing support-seeking versus bidirectional retrieval with revision permitted versus not permitted. Use a common search index, matched initial hypothesis-generation procedure, and fixed time, token, and retrieval budgets; specify query procedures in advance, log all retrieved sources, and independently assess packet relevance and quality. Have blinded domain experts evaluate outputs against a prespecified corpus separate from the material shown to the model, labeling factual claims as supported, contradicted, mixed, or insufficiently addressed. Define in advance how to identify relevant counterevidence for subgroup analysis. Make the primary outcome the rate of contradicted factual claims, while also reporting claim counts, claim specificity, qualifications, dropped or rejected claims, insufficient-evidence rates, and novelty. Track changes from the initial hypothesis so that claim removal or reframing is visible. Interpret the result as evidence of corpus alignment, not proof of truth or scientific value.",
+      "overall_assessment": "E1_2 is the strongest overall roadmap because it addresses counterevidence seeking and offers a way to separate retrieval from revision, while explicitly protecting novelty and avoiding claims of general truth. Its predicted benefit remains a hypothesis, not an established result, and the cited rationale is indirect. A carefully preregistered experiment that measures retrieval quality and claim selection could establish whether this method improves evidence alignment. E1_1 remains an important complementary test because it more directly isolates claim-level verification against fixed information."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H2",
+            "title": "Evidence-based revision using counterevidence improves hypothesis soundness",
+            "description": "LLMs instructed to seek both supporting and contradictory evidence and then revise or reject their initial scientific hypotheses will produce a higher proportion of evidence-consistent hypotheses than LLMs that only generate hypotheses or retrieve supporting evidence.",
+            "reasoning": "A verification process that searches only for confirmation can leave weak hypotheses intact. Explicitly seeking counterevidence gives the model an opportunity to narrow, qualify, or reject claims that conflict with existing findings. The retrieved work on evidence-informed beliefs describes updating beliefs using evidence from previous hypotheses and reports that some static surprisal signals were spurious, suggesting that incorporating accumulated evidence can change how candidate claims are assessed. This does not directly test counterevidence-based hypothesis revision.",
+            "supporting_evidence": [
+              "The retrieved abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d describes updating LLM beliefs using evidence from prior hypotheses and reports that embedding-based retrieval anticipated eventual posteriors better than the compared mechanisms.",
+              "That same abstract reports that belief-update filtering and diversity maximization improved accumulated non-stationary surprisal across its five discovery domains, supporting the general relevance of evidence-aware assessment in iterative search."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not establish that searching for counterevidence improves the empirical correctness of individual scientific hypotheses.",
+              "Counterevidence search may be incomplete or poorly balanced and could cause valid but unconventional hypotheses to be rejected."
+            ],
+            "testable_prediction": "Compared with generation-only and support-only conditions, a condition requiring retrieval of both supporting and contradictory findings followed by revision or rejection will yield a higher fraction of hypotheses judged consistent with the full retrieved evidence set by blinded domain experts.",
+            "elo_rating": 1030.4968829087939,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Claim-level evidence checking reduces unsupported factual claims",
+            "description": "Before presenting a generated scientific hypothesis, an LLM that checks each factual premise against retrieved scientific sources will produce hypotheses with fewer unsupported or contradicted claims than an otherwise identical LLM without verification.",
+            "reasoning": "Hypotheses can depend on factual premises about prior findings, methods, or mechanisms. Checking those premises against sources could expose errors before they are incorporated into the proposed explanation. The retrieved work on scientific knowledge-driven decoding reports improved performance when generation is constrained by domain knowledge, while the refactoring study provides an analogy in which test feedback helps identify and repair failures. Neither directly establishes that evidence checking improves scientific hypothesis reliability, so this claim remains to be tested.",
+            "supporting_evidence": [
+              "The retrieved abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement of 12% when generation is constrained by scientific knowledge across its listed tasks.",
+              "The retrieved abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some failures remaining after static repair, illustrating the potential value of feedback after generation."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not directly evaluate claim-level evidence verification for scientific hypotheses.",
+              "Retrieved sources may be incomplete, irrelevant, or incorrect; checking against them could reinforce errors rather than detect them."
+            ],
+            "testable_prediction": "In a randomized comparison using the same prompts and models, hypotheses subjected to claim-level source verification will receive fewer unsupported factual-premise ratings from blinded domain experts than unverified hypotheses, with reliability assessed using a prespecified rubric.",
+            "elo_rating": 1000.736306793522,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Evidence provenance and uncertainty reporting improve reliability calibration",
+            "description": "Requiring LLM-generated hypotheses to label the provenance and strength of the evidence supporting each premise, and to state uncertainty where evidence is weak, will improve the calibration of confidence in those hypotheses compared with verification that provides sources without explicit strength assessments.",
+            "reasoning": "A source citation alone does not show whether evidence is direct, indirect, or inconsistent. Explicitly assessing evidence strength may help distinguish well-supported premises from plausible but speculative ones and prevent unwarranted confidence. The retrieved literature on evidence-informed beliefs motivates updating judgments in light of prior evidence, and the retrieved knowledge-constrained decoding work suggests that structured scientific knowledge can guide generation. Whether provenance and uncertainty labels improve calibration is not tested in these abstracts.",
+            "supporting_evidence": [
+              "The retrieved abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d focuses on using evidence to update beliefs rather than treating surprise as a static quantity.",
+              "The retrieved abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d describes converting flexible knowledge into standardized rules to constrain generation."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not directly measure confidence calibration for evidence-verified scientific hypotheses.",
+              "LLMs may assign evidence-strength labels unreliably, creating an appearance of rigor without improving the underlying assessment."
+            ],
+            "testable_prediction": "In an evaluation where hypotheses receive confidence scores and are later judged against expert assessments of their evidential support, requiring provenance and evidence-strength labels will reduce calibration error relative to providing citations alone, without increasing the rate of unsupported high-confidence claims.",
+            "elo_rating": 968.7668102976842,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H2",
+          "H1"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The proposed causal comparison is clear: verification is the intervention, and unsupported or contradicted factual premises are the target outcome.",
+              "The reasoning acknowledges that cited work is indirect and explicitly recognizes that retrieval can introduce or reinforce errors.",
+              "A randomized comparison with blinded expert ratings is, in principle, feasible."
+            ],
+            "weaknesses": [
+              "The supporting studies concern knowledge-constrained generation and code-refactoring feedback, not claim-level verification of scientific hypotheses; they provide motivation rather than direct evidence.",
+              "\u201cUnsupported\u201d and \u201ccontradicted\u201d require carefully specified definitions and a reliable adjudication process, especially when evidence is mixed or a claim is difficult to verify.",
+              "The prediction does not specify how source retrieval quality, verification effort, or the number of factual premises will be controlled; these could account for apparent differences."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 4.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "Fewer unsupported claims would not by itself establish greater scientific reliability: verification might remove factual errors while also suppressing plausible, genuinely novel hypotheses.",
+              "The comparison could be confounded if the verification condition receives more time, tokens, or information than the control.",
+              "Expert ratings may be subjective and could mistake citation presence or polished provenance for actual evidential support."
+            ],
+            "recommendation": "Worth testing as a narrowly framed claim about factual-premise support, but the current evidence does not establish the effect and the evaluation needs operational definitions and controls for retrieval and effort."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The hypothesis identifies a recognizable failure mode\u2014confirmation-seeking\u2014and proposes a directly comparable intervention involving counterevidence search and revision.",
+              "It distinguishes this claim from the cited evidence, which is described as relevant to evidence-aware assessment but not as a direct test of counterevidence-based revision.",
+              "The proposed comparison among generation-only, support-only, and bidirectional-evidence conditions is experimentally tractable."
+            ],
+            "weaknesses": [
+              "The cited work on belief updating and surprisal does not demonstrate improved correctness of individual hypotheses after counterevidence search.",
+              "\u201cConsistent with the full retrieved evidence set\u201d is not equivalent to being empirically sound; a retrieved set can be incomplete, biased, or internally inconsistent.",
+              "The prediction combines retrieval, counterevidence search, and revision, so it would not reveal which component caused any observed effect.",
+              "The hypothesis does not specify how to count cases where evidence is genuinely equivocal or where a hypothesis makes a novel prediction not covered by existing literature."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 4.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "A protocol that rewards consistency with retrieved literature may favor established views and penalize valid unconventional hypotheses, creating a conservatism bias.",
+              "The \u201cfull\u201d evidence set is not realistically enumerable, and assessment against the same retrieved set used by the model risks circularity.",
+              "A higher expert-rated evidence-consistency fraction would not establish that the revised hypotheses are more likely to be true or more scientifically valuable."
+            ],
+            "recommendation": "Testable, but the stated outcome supports only alignment with an evaluated evidence corpus, not general hypothesis soundness; retrieval completeness, novelty penalties, and component-level attribution are major concerns."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The distinction between merely providing citations and assessing the provenance and strength of evidence is conceptually clear.",
+              "The hypothesis identifies an important possible failure mode: evidence labels may create an appearance of rigor without improving assessment.",
+              "A comparative evaluation against a citations-only condition is feasible in principle."
+            ],
+            "weaknesses": [
+              "The supporting studies do not directly investigate provenance labeling, evidence-strength assessment, or calibration, so they offer little direct support for the proposed effect.",
+              "\u201cCalibration\u201d is underspecified. Confidence in a hypothesis, confidence in each premise, and expert judgments of evidential support are different quantities and require different evaluation targets.",
+              "The prediction compares calibration error to expert assessments of evidential support, which is not necessarily calibration against empirical truth or predictive success.",
+              "The condition bundles provenance labels, strength assessments, and uncertainty statements, making it difficult to identify which element matters."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 5.0,
+            "testability_score": 6.0,
+            "major_concerns": [
+              "Expert-assessed evidential support is not a ground-truth outcome, and agreement with experts may measure conformity rather than calibrated confidence.",
+              "If evidence strength is judged by the same model that generates confidence, correlated errors could produce apparently coherent but miscalibrated outputs.",
+              "The claim that calibration improves \u201cwithout increasing\u201d unsupported high-confidence claims requires a prespecified metric, threshold, and adequate sample size; none is provided."
+            ],
+            "recommendation": "Potentially testable, but the central outcome is not yet well-defined and the evidence cited is indirect. A result based only on expert support ratings would not justify a broad claim about reliability calibration."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.68,
+            "explanation": "Both use scientific evidence to improve the factual soundness of generated hypotheses. H1 checks individual premises against sources, whereas H2 actively searches for counterevidence and revises or rejects the hypothesis."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.62,
+            "explanation": "Both ground hypothesis premises in retrieved evidence. H1 focuses on whether claims are supported or contradicted; H3 emphasizes communicating evidence provenance and strength, with uncertainty reporting to improve confidence calibration."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.52,
+            "explanation": "Both attend to evidence quality beyond simply generating a hypothesis, but their main interventions differ: H2 uses supporting and contradictory evidence to revise or reject hypotheses, while H3 reports provenance, strength, and uncertainty to calibrate confidence."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Claim-level verification improves factual-premise support when information and effort are matched",
+            "description": "For LLM-generated scientific hypotheses, requiring the model to check each factual premise against a fixed source packet will increase the proportion of premises independently judged to be supported, compared with giving the model the same packet and generation budget without claim-by-claim checking. This predicts improved factual-premise support, not necessarily greater truth, novelty, or scientific value.",
+            "reasoning": "A comparison that gives both conditions identical sources, time, and token budgets can isolate the checking procedure from added retrieval or effort. Evaluation should use adjudicators who do not see the model's citations or condition assignment, and a preregistered rubric that distinguishes supported, contradicted, mixed, and not assessable claims. Unsupportedness should not be conflated with contradiction: report the categories separately and do not count a novel, untestable prediction as a failed factual premise. Novelty should be assessed separately so that factual checking is not rewarded merely for making hypotheses more conventional. The cited work provides motivation only: scientific-knowledge constraints have been reported to improve accuracy on other scientific tasks, and test-guided feedback has been studied for code refactoring; neither directly tests claim-level verification of scientific hypotheses.",
+            "supporting_evidence": [
+              "The abstract for \u201cScientific Knowledge-driven Decoding Constraints Improving the Reliability of LLMs\u201d reports an average accuracy improvement for knowledge-constrained generation on its listed scientific tasks. This is indirect motivation, not evidence about claim-level verification of hypotheses.",
+              "The abstract for \u201cEvaluating and Improving the Reliability of LLM-Generated Code Refactorings\u201d reports that a test-guided repair framework corrected some refactoring failures. This is an analogy for feedback after generation, not direct evidence about scientific claims."
+            ],
+            "contradictory_evidence": [
+              "The provided literature does not directly establish that claim-level source verification improves the factual reliability of generated scientific hypotheses.",
+              "A source packet can be incomplete, irrelevant, or internally inconsistent; source checking could therefore fail to detect errors or reinforce them.",
+              "Improved factual-premise support would not establish that hypotheses are true, novel, or scientifically valuable."
+            ],
+            "testable_prediction": "Randomize matched prompts and model runs to (a) claim-by-claim verification or (b) no claim-by-claim verification, while providing both conditions the same frozen source packet, time limit, token budget, and output-length limit. Blinded domain experts, using a preregistered rubric and an adjudication process for disagreements, will label each factual premise as supported, contradicted, mixed, or not assessable using a separate, prespecified evaluation corpus that is not the model's source packet. The primary metric is the proportion of assessable factual premises rated supported; report contradiction and not-assessable rates separately, with uncertainty clustered by prompt. Have separate blinded raters score novelty, and report it as a distinct outcome rather than treating lower novelty as evidence of improved reliability.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Balanced counterevidence retrieval can improve evidence alignment without treating novelty as error",
+            "description": "When an LLM revises a scientific hypothesis using a fixed-budget evidence packet, including a deliberate search for contradictory findings will reduce claims that conflict with independently evaluated evidence compared with a support-seeking packet, particularly when relevant counterevidence exists. The effect of retrieval direction can be distinguished from the effect of permitting revision by varying these factors separately.",
+            "reasoning": "A factorial comparison can test whether any change comes from balanced retrieval, revision, or their combination: vary retrieval direction (support-seeking versus bidirectional) and whether the model may revise its initial hypothesis, keeping source access, retrieval count, time, and token budgets matched. Use a common search index and document the retrieved sources, but evaluate against a prespecified independent evidence corpus rather than only the sources shown to the model. Adjudicators should classify evidence as supporting, contradicting, mixed, or insufficient, and assess factual claims separately from novel predictions that existing studies do not address. Report novelty and rejection or qualification rates as safeguards against a method that merely favors established views. The supplied evidence on belief updating and diversity concerns iterative discovery and search, not the correctness of individual revised hypotheses, so it motivates but does not establish this prediction.",
+            "supporting_evidence": [
+              "The abstract for \u201cEvidence-Informed LLM Beliefs for Continual Scientific Discovery\u201d reports that retrieval from prior discoveries anticipated eventual posteriors better than the compared mechanisms, and that belief-update filtering and diversity maximization changed search outcomes. These results concern belief updating and search, not counterevidence-driven revision accuracy.",
+              "The same abstract reports identifying some static surprisal signals as spurious, which motivates testing whether evidence-aware assessment changes candidate evaluation; it does not show that individual hypotheses become more correct."
+            ],
+            "contradictory_evidence": [
+              "The provided literature does not directly test counterevidence retrieval followed by revision of individual scientific hypotheses.",
+              "No retrieved evidence packet can be assumed complete; evaluation against the model's own packet alone would be circular and could reward agreement with retrieval bias.",
+              "Penalizing claims not covered by existing literature could suppress valid unconventional hypotheses; evidence alignment is not equivalent to truth or scientific value."
+            ],
+            "testable_prediction": "Use a preregistered 2\u00d72 randomized design: support-seeking versus bidirectional retrieval, crossed with revision permitted versus no revision. Give all arms the same search index, retrieval-count and token budgets, time limits, and initial hypothesis-generation procedure; record retrieval and revision separately. Blinded experts will assess factual claims against an independently assembled evaluation corpus and classify each as supported, contradicted, mixed, or insufficient. The primary contrast is the rate of contradicted factual claims in bidirectional versus support-seeking retrieval, with the revision interaction reported to attribute effects to retrieval and revision. Also report rates of claims qualified or rejected, insufficient-evidence labels, and independently rated novelty; do not score a novel prediction as contradicted solely because the corpus does not address it. The predicted reduction in contradicted claims is strongest for items where the independent corpus contains relevant counterevidence.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

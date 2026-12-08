@@ -1,0 +1,880 @@
+{
+  "question_id": "Q1",
+  "research_goal": "How can AI systems reduce hallucinations when generating scientific hypotheses?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4402923059",
+      "title": "AI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content",
+      "abstract": "Amidst the burgeoning information age, the rapid development of artificial intelligence-generated content (AIGC) has brought forth challenges regarding information authenticity. The proliferation of distorted information significantly impacts users negatively. This study aims to systematically categorize distorted information within AIGC, delve into its internal characteristics, and provide theoretical guidance for its management. Utilizing ChatGPT as a case study, we conducted empirical content analysis on 243 instances of distorted information collected, comprising both questions and answers. Three coders meticulously interpreted each instance of distorted information, encoding error points based on a predefined coding scheme and categorizing them according to error type. Our objective was to refine and validate the distorted information category list derived from the review through multiple rounds of pre-coding and test coding, thereby yielding a comprehensive and clearly delineated category list of distorted information in AIGC. The findings identified 8 first-level error types: \u201cOverfitting\u201d; \u201cLogic errors\u201d; \u201cReasoning errors\u201d; \u201cMathematical errors\u201d; \u201cUnfounded fabrication\u201d; \u201cFactual errors\u201d; \u201cText output errors\u201d; and \u201cOther errors\u201d, further subdivided into 31 second-level error types. This classification list not only lays a solid foundation for studying risks associated with AIGC but also holds significant practical implications for helping users identify distorted information and enabling developers to enhance the quality of AI-generated tools.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1057/s41599-024-03811-x",
+      "cited_by_count": 329
+    },
+    {
+      "id": "https://openalex.org/W4412158322",
+      "title": "\ud83e\udddcSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models",
+      "abstract": "Abstract While large language models (LLMs) have demonstrated remarkable capabilities across a range of downstream tasks, a significant concern revolves around their propensity to exhibit hallucinations: LLMs occasionally generate content that diverges from the user input, contradicts previously generated context, or misaligns with established world knowledge. This phenomenon poses a substantial challenge to the reliability of LLMs in real-world scenarios. In this article, we survey recent efforts on the detection, explanation, and mitigation of hallucination, with an emphasis on the unique challenges posed by LLMs. We present taxonomies of the LLM hallucination phenomena and evaluation benchmarks, analyze existing approaches aiming at mitigating LLM hallucination, and discuss potential directions for future research.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1162/coli.a.16",
+      "cited_by_count": 535
+    },
+    {
+      "id": "https://openalex.org/W4412637191",
+      "title": "EFFECTS OF AI HALLUCINATIONS ON MILITARY SYSTEMS",
+      "abstract": "This article examines the effects of AI hallucinations across three critical military domains: weapons systems, intelligence, surveillance, and reconnaissance (ISR) systems, and command and control systems. By analyzing the specific vulnerabilities, potential consequences, and mitigation strategies in each domain, we aim to provide military personnel and policymakers with a comprehensive understanding of this emerging challenge. The article concludes with policy recommendations designed to address the risks of AI hallucinations while preserving the benefits of AI integration in military applications.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.56082/annalsarscimilit.2025.2.13",
+      "cited_by_count": 1
+    },
+    {
+      "id": "https://openalex.org/W4407602158",
+      "title": "Hallucination in AI-generated financial literature reviews: evaluating bibliographic accuracy",
+      "abstract": "",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1007/s41060-025-00731-0",
+      "cited_by_count": 10
+    },
+    {
+      "id": "https://openalex.org/W7221625376",
+      "title": "Naming Is Not Explaining: Intelligence, Consciousness, and Hallucination in AI Research",
+      "abstract": "",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2139/ssrn.7604119",
+      "cited_by_count": 0
+    }
+  ],
+  "records": [
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "H1",
+        "title": "Claim-level entailment checks reduce unsupported literature claims",
+        "description": "When generating scientific hypotheses from a fixed literature packet, requiring the system to decompose its summary of the literature into atomic factual claims, link each claim to a passage, and verify that the passage entails the claim will reduce unsupported claims about the packet compared with requiring passage links alone. Proposed mechanisms and predictions may remain speculative, but must be labeled as such rather than presented as findings established by the packet.",
+        "reasoning": "A weakness of the earlier formulation is that \u201cfactual claim\u201d and \u201cunsupported\u201d could be judged inconsistently, and citation presence alone does not establish that a source supports a claim. Evaluate only assertions about what the supplied literature reports, distinguish them from explicitly labeled conjectures, and use blinded claim-level assessment. The supplied 2024 study distinguishes unfounded fabrication from factual errors, which motivates tracking error types separately; neither it nor the supplied 2025 survey establishes that entailment checking will reduce errors in scientific hypothesis generation.",
+        "supporting_evidence": [
+          "The 2024 classification study identifies unfounded fabrication and factual errors as distinct error types.",
+          "The supplied 2025 survey abstract reviews hallucination detection and mitigation broadly, but does not report a controlled test of claim-level entailment checking for scientific hypothesis generation."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly compare passage linking with passage linking plus entailment verification.",
+          "Entailment judgments can be ambiguous, and a check limited to the supplied packet may flag true background knowledge as unverified if the output fails to distinguish it from packet-supported claims."
+        ],
+        "testable_prediction": "Using multiple fixed literature packets, randomly assign matched generation runs to (A) a requirement to link each literature claim to a passage or (B) that same requirement plus a claim-by-claim entailment check, with unsupported claims revised, removed, or labeled unverifiable. Keep model, packet, prompt budget, and output limits comparable. Blinded assessors, unaware of condition, will split outputs into atomic claims, classify claims about the packet versus labeled conjectures, and judge packet-related claims against the cited passages; adjudicate disagreements using a prespecified procedure. The primary outcome is unsupported or misrepresented packet-related claims per output. Also report the rate of conjectures presented as established findings and the number of testable conjectures retained. The entailment-check condition is predicted to lower the primary outcome without increasing the rate of conjectures misrepresented as findings.",
+        "elo_rating": 1120.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is well grounded in the 2024 classification study distinguishing unfounded fabrication from factual errors and motivated by the absence of direct evidence comparing passage linking alone to linking plus entailment checking. It is testable with a clear experimental design, though some ambiguity remains about how well entailment checking can be operationalized. Feasibility is good given defined methods, though some details needed for implementation. Reasoning is strong, clarifying the limitations of citation presence alone and emphasizing blinded assessment, though some assumptions remain speculative."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Local evidence-based abstention reduces false factual specificity while preserving testable conjectures",
+        "description": "When a scientific-generation system encounters a factual detail that a pre-specified evidence dossier cannot support, allowing it to omit that detail or mark it unresolved\u2014while still permitting clearly labeled conjectures and testable predictions\u2014will reduce unsupported factual specificity compared with requiring a definite factual answer. This hypothesis concerns abstention on individual factual details, not blanket refusal to generate a hypothesis, and its predicted benefit remains untested in the supplied literature.",
+        "reasoning": "A system pressured to complete every factual detail may fill evidence gaps with fabricated specificity. Local abstention could avoid that pressure without requiring the system to suppress plausible, explicitly speculative ideas. Abstention and uncertainty qualification can have different effects, so the proposed test treats them as separate response options within the intervention and records which is used. To rule out an apparent benefit caused simply by generating fewer claims, evaluate error against coverage and retain hypothesis quantity and quality as outcomes. The supplied literature identifies hallucination and fabrication as problems but does not demonstrate that abstention solves them in scientific hypothesis generation.",
+        "supporting_evidence": [
+          "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d identifies unfounded fabrication and factual errors as categories of distorted AI-generated information.",
+          "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d characterizes hallucinations as content that can diverge from input, context, or established knowledge and surveys mitigation research."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that abstention or uncertainty qualification reduces fabricated specificity in scientific hypothesis generation.",
+          "Broad or excessive abstention could reduce the number, detail, or usefulness of hypotheses, particularly when evidence is sparse but still permits a worthwhile conjecture.",
+          "An apparent reduction in false details may result from lower claim coverage or fewer hypotheses rather than improved reliability of the claims that remain."
+        ],
+        "testable_prediction": "Construct prompt dossiers whose factual details have been independently classified in advance as supported, contradicted, or unresolved by a reference panel. Randomize prompts to (A) local abstention/qualification instructions, allowing unresolved factual details to be omitted or marked unresolved while permitting labeled conjectures, or (B) instructions requiring a definite factual response. Hold model, retrieval, and output structure constant and impose the same target length and hypothesis-count range. Blinded raters should classify each factual assertion using the pre-registered dossier-based criteria; explicitly labeled conjectures and predictions are scored separately. Measure unsupported or contradicted factual assertions per 100 factual assertions, selective risk (the fraction of asserted factual details that are unsupported or contradicted) at matched factual-claim coverage, factual-claim coverage, abstention rate, and hypothesis count. Also score testability and expert-rated usefulness. The prediction is lower selective risk in condition A, without a material reduction in testable hypotheses or usefulness; report any trade-off rather than treating fewer assertions alone as evidence of improvement.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is supported by literature identifying hallucinations and fabrication but lacks direct evidence that local abstention reduces false factual specificity. Testability is high with a clearly described experiment but requires careful balance to avoid reducing hypothesis usefulness. Feasibility is realistic with clear metrics and procedures. Reasoning is reasonable, highlighting the value of local abstention over forced completion, while noting nuances and potential trade-offs."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "H2",
+        "title": "A category-specific independent audit improves outputs more than a budget-matched generic review",
+        "description": "After hypotheses have been generated from a fixed literature packet, an independent reviewer using a short prespecified audit for source support, reasoning, logic, and internal consistency will produce a greater net reduction in assessable errors than a generic review with the same source access and review budget. The audit should preserve valid claims and clearly labeled conjectures rather than treating novelty or uncertainty alone as error.",
+        "reasoning": "The previous proposal did not fully separate the effect of a structured checklist from the effect of simply spending more time reviewing, and a reviewer can introduce errors or remove valid content. The revised comparison matches review resources, uses an independent reviewer where feasible, and measures both residual errors and harmful revisions. The supplied 2024 classification identifies factual, reasoning, and logic errors as distinct categories, motivating separate audit items. This is a rationale for testing the intervention, not evidence that it works; the supplied literature does not report this comparison in scientific hypothesis generation.",
+        "supporting_evidence": [
+          "The 2024 classification study identifies factual, reasoning, and logic errors as distinct error types.",
+          "The supplied 2025 survey abstract discusses hallucination detection and mitigation but does not establish the effectiveness of checklist-guided independent review for scientific hypotheses."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature provides no controlled comparison of category-specific and generic review in this task.",
+          "Reviewers may share the generator's assumptions, misunderstand the source packet, or introduce errors; a checklist may also prompt removal of valid but uncertain claims."
+        ],
+        "testable_prediction": "Generate initial outputs from fixed literature packets, then randomly assign each output to (A) an independent reviewer using a prespecified checklist for source support, reasoning, logic, and internal consistency or (B) an independent reviewer performing a generic review. Match source access, review time or token budget, and number of passes. Blinded assessors will score initial and revised outputs for packet-assessable unsupported claims, reasoning or logic defects, and internal contradictions, and will record valid claims or labeled conjectures wrongly removed. The primary outcome is net change in these assessable errors per output (errors corrected minus new errors introduced); the checklist condition is predicted to show a larger net reduction than generic review, without a higher rate of valid-content removal.",
+        "elo_rating": 1120.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Grounding is moderate since the literature identifies error types targeted by the audit but does not provide empirical evidence comparing category-specific audit to generic review. Testability and feasibility are good with a specified controlled experiment and matched reviewer resources. Reasoning is sound in recognizing challenges and potential reviewer biases, but no direct supporting data exists in the provided literature."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Separating hypothesis generation from independent consistency checking reduces reasoning errors",
+        "description": "A two-stage system that first drafts hypotheses and then uses an independent verifier to check each hypothesis for logical consistency with the prompt and retrieved literature will produce fewer reasoning and contradiction errors than a single-pass generator.",
+        "reasoning": "The supplied classification distinguishes logic errors and reasoning errors from factual errors and fabrication. A separate verification pass can target these error types directly by checking whether the proposed mechanism follows from its stated premises and whether it conflicts with the supplied evidence, rather than relying only on fluent generation.",
+        "supporting_evidence": [
+          "The 2024 classification study lists logic errors and reasoning errors as first-level categories of distorted information.",
+          "The 2025 survey covers detection and mitigation approaches, supporting the relevance of evaluating explicit checking stages."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that a separate verifier improves scientific-hypothesis quality.",
+          "A verifier based on a similar model may reproduce the generator's errors or reject plausible but novel hypotheses."
+        ],
+        "testable_prediction": "Across a blinded benchmark of literature-grounded hypothesis tasks, a draft-plus-independent-verification workflow will yield fewer expert-rated logical inconsistencies and contradictions with provided evidence than single-pass generation, while retaining a comparable number of hypotheses judged novel and testable.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The literature clearly distinguishes logic and reasoning errors, supporting the focus of the hypothesis. The hypothesis is testable with a defined two-stage verification workflow and predicted improvements. Feasibility is good with accessible methods. Reasoning is well explained, though the supplied literature does not confirm that verification improves outcomes, and it cautions potential verifier limitations."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Claim-level evidence provenance reduces fabricated support in scientific hypotheses",
+        "description": "Scientific-hypothesis generation systems that require each factual premise to be linked to a retrieved, passage-level source\u2014and label unsupported premises as speculation\u2014will produce fewer fabricated or misrepresented claims than systems given the same literature without claim-level provenance requirements.",
+        "reasoning": "The supplied literature identifies unfounded fabrication and factual errors as distinct categories of distorted AI-generated information. Requiring a traceable source for each literature-based premise may make unsupported claims easier to detect before they become part of a hypothesis, while explicit speculation labels distinguish proposals from established evidence.",
+        "supporting_evidence": [
+          "The 2024 classification study identifies unfounded fabrication and factual errors among its first-level error types.",
+          "The 2025 survey describes hallucination detection and mitigation as active research directions."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report experiments on claim-level provenance in scientific-hypothesis generation.",
+          "Citation or passage matching may fail to prevent unsupported inferences drawn from accurately retrieved sources."
+        ],
+        "testable_prediction": "In a randomized evaluation using identical scientific-literature packets, hypotheses generated with claim-level passage links and explicit unsupported-claim labels will have a lower rate of independently adjudicated fabricated or source-misaligned factual claims than hypotheses generated without those requirements, without a corresponding increase in unsupported citations.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Grounding is supported by identification of fabrication and factual errors in the classification study and ongoing research reviewed in the survey, but lacks direct evidence for claim-level provenance reducing fabricated support. Testability and feasibility are clear with randomized comparison design. Reasoning is plausible as provenance could enhance claim validity and distinguish speculation, but literature lacks confirmation."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Verified claim-level provenance reduces unsupported premises without relabeling speculation as fact",
+        "description": "For scientific-hypothesis generation, requiring each factual premise to be linked to retrieved evidence and independently checked for whether the source actually supports the premise will reduce unsupported factual premises relative to providing the same retrieved sources without a claim-level evidence ledger. Premises that are conjectural rather than established facts must instead be explicitly labeled as speculative. This is a proposed effect, not one established by the supplied literature.",
+        "reasoning": "A citation alone may create an appearance of support without entailing the associated claim. The intervention therefore combines claim-to-source mapping with a support check, and separates factual background claims from speculative assumptions used to formulate a novel hypothesis. To isolate the ledger\u2019s contribution, comparison conditions should use the same retrieval corpus, model, and output format. The supplied literature establishes that factual errors and unfounded fabrication occur, but does not establish the effectiveness of this intervention.",
+        "supporting_evidence": [
+          "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d coded 243 instances and identified factual errors and unfounded fabrication among its first-level error types.",
+          "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d reviews hallucination detection and mitigation approaches and describes hallucination as a reliability challenge."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report a controlled evaluation of claim-level provenance for scientific-hypothesis generation.",
+          "Retrieved sources can be incomplete, incorrect, or only weakly related to a claim; a provenance requirement could therefore add unsupported claims with misleading citations rather than prevent them.",
+          "Treating speculative assumptions as errors could suppress useful novelty, even when those assumptions are clearly labeled and testable."
+        ],
+        "testable_prediction": "Randomize scientific prompts across otherwise matched conditions: (A) retrieved sources plus a claim-level ledger that labels each premise as supported, unsupported, or speculative and requires a source-support check; and (B) the same sources and model without the ledger. Use a pre-specified claim-annotation guide: count as a factual premise a statement presented as established background, and count it as unsupported if blinded domain experts cannot verify it from the cited source or an agreed reference set; do not count explicitly labeled predictions or assumptions as factual errors. Report unsupported factual premises per 100 factual premises, citation-support precision (fraction of cited premises actually supported), and the rate of speculative premises misrepresented as facts. Use at least two blinded raters, report inter-rater agreement, and adjudicate disagreements. Separately measure hypothesis count, novelty, testability, and expert-rated usefulness, including quality at matched output length, to assess whether lower error rates reflect reduced or less useful output. The predicted primary effect is a lower unsupported-premise rate in condition A; no efficacy is assumed in advance.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is well grounded on the classification of error types and survey coverage of mitigation but without direct empirical support. The test design is described with precise metrics, making it testable and feasible. Reasoning is strong in emphasizing that citations alone may not guarantee support and incorporating speculation labeling, but the literature notes possible limitations and risks of suppressing novelty."
+      },
+      "overall": 4
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1157,
+    "output_tokens": 669,
+    "elapsed_seconds": 8.95
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 14055,
+    "output_tokens": 7935,
+    "elapsed_seconds": 68.9
+  },
+  "iterative_usage": {
+    "calls": 6,
+    "input_tokens": 11607,
+    "output_tokens": 7738,
+    "elapsed_seconds": 59.63
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 3755,
+    "output_tokens": 653,
+    "elapsed_seconds": 9.18
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H1",
+          "title": "Claim-level evidence provenance reduces unsupported scientific hypotheses",
+          "description": "Scientific-hypothesis generation systems that require each factual premise in a proposed hypothesis to be linked to retrieved evidence, and label unsupported premises as speculative, will produce fewer factual errors and unfounded fabrications than systems that generate hypotheses without claim-level provenance.",
+          "reasoning": "A claim-level evidence ledger could make unsupported steps visible before they are presented as established knowledge. This targets error types identified in the 2024 classification, particularly factual errors and unfounded fabrication. The literature motivates this intervention but does not establish its effectiveness; the predicted benefit is speculative.",
+          "supporting_evidence": [
+            "The 2024 study identifies unfounded fabrication and factual errors among eight first-level categories of distorted information in AI-generated content.",
+            "The 2025 survey describes hallucination as a significant reliability challenge and reviews mitigation approaches, supporting the relevance of testing interventions."
+          ],
+          "contradictory_evidence": [
+            "Retrieved literature does not report a controlled test of claim-level provenance for scientific-hypothesis generation.",
+            "Retrieved sources may be incomplete or incorrect, and requiring citations could produce source-matching errors or discourage genuinely novel hypotheses."
+          ],
+          "testable_prediction": "In a randomized comparison on scientific prompts, systems required to attach a source or an explicit speculation label to each factual premise will have a lower rate of unsupported factual claims, as judged by blinded domain experts, than otherwise identical systems; evaluate novelty separately to detect any loss in useful hypotheses.",
+          "elo_rating": 1031.263693206478,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Evidence-sufficiency-based abstention reduces fabricated specificity",
+          "description": "If a hypothesis-generation system is allowed to state that available evidence is insufficient and to leave details unresolved, it will make fewer fabricated specific claims than a system instructed to provide a complete, confident answer in every case.",
+          "reasoning": "The 2024 classification includes unfounded fabrication and other distorted outputs, while the 2025 survey identifies hallucination as divergence from input, context, or established knowledge. A mechanism that permits abstention or qualified uncertainty could reduce pressure to fill gaps with unsupported detail. This proposed effect is speculative; the retrieved abstracts do not directly test abstention in scientific hypothesis generation.",
+          "supporting_evidence": [
+            "The 2024 study identifies unfounded fabrication as a category of distorted AI-generated information.",
+            "The 2025 survey characterizes hallucination as content that can diverge from user input, prior context, or established world knowledge."
+          ],
+          "contradictory_evidence": [
+            "Retrieved literature does not establish that abstention reduces hallucinations in scientific hypothesis generation.",
+            "Excessive abstention or qualification could make a system less useful and could suppress plausible, testable ideas when evidence is sparse."
+          ],
+          "testable_prediction": "For prompts with deliberately limited or ambiguous evidence, systems instructed to abstain from unsupported specifics or explicitly mark uncertainty will produce fewer expert-rated fabricated details than systems required to answer confidently, while the number and testability of proposed hypotheses are measured as secondary outcomes.",
+          "elo_rating": 1000.7023986633528,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Error-taxonomy-aware review catches distinct classes of hypothesis defects",
+          "description": "A generation pipeline that reviews proposed scientific hypotheses with separate checks for factual support, reasoning and logic, and mathematical consistency will produce fewer flawed hypotheses than a single undifferentiated review pass.",
+          "reasoning": "The 2024 classification distinguishes several kinds of distorted information, including factual, reasoning, logic, and mathematical errors. This suggests that a review process organized around distinct error types may catch defects that a general-purpose critique overlooks. Whether specialized checks improve scientific hypothesis quality is a testable extrapolation, not an established result in the retrieved literature.",
+          "supporting_evidence": [
+            "The 2024 content-analysis study identifies factual errors, reasoning errors, logic errors, and mathematical errors as separate first-level categories of distorted information.",
+            "The 2025 survey reviews hallucination detection and mitigation and highlights the challenge of LLM reliability, though its abstract does not establish the efficacy of taxonomy-specific review."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not compare taxonomy-specific review with a general review for scientific hypotheses.",
+            "Separate checks may be redundant, may miss errors outside the selected categories, or may introduce false alarms that remove valid ideas."
+          ],
+          "testable_prediction": "Across a blinded benchmark of generated scientific hypotheses, a pipeline using separate factual, reasoning/logic, and mathematical review checks will yield a lower proportion of expert-identified errors than a pipeline using one general review prompt, at matched generation length and review budget.",
+          "elo_rating": 968.0339081301692,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H1",
+        "H3"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The proposed intervention directly targets unsupported factual premises and has a clear comparison against a system without claim-level provenance.",
+            "The prediction is empirically testable, and measuring novelty separately acknowledges a plausible trade-off.",
+            "The hypothesis appropriately describes the expected benefit as speculative rather than established."
+          ],
+          "weaknesses": [
+            "The cited findings establish that factual errors and fabrication occur, but do not show that claim-level provenance will reduce them.",
+            "A source attached to a claim does not necessarily support that claim; citation presence could be mistaken for evidential support.",
+            "The hypothesis may conflate factual premises with speculative but legitimate assumptions that enable novel hypotheses."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The primary outcome, \u201cunsupported factual claims,\u201d requires a reliable definition and blinded expert assessment; inter-rater agreement and adjudication would matter.",
+            "Source retrieval quality and the quality of the provenance-checking process could drive results, making it difficult to isolate the effect of requiring an evidence ledger.",
+            "A reduction in unsupported claims could reflect more conservative or less novel outputs rather than better hypothesis generation; novelty and usefulness measures may not fully capture that trade-off."
+          ],
+          "recommendation": "Worth testing, but the supporting evidence establishes the problem rather than the efficacy of this intervention. Treat citation accuracy and the distinction between unsupported factual claims and explicitly labeled speculation as central evaluation issues."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The hypothesis proposes a direct comparison and controls for review budget and generation length, which could reduce some obvious confounds.",
+            "It recognizes that review prompts may have different effects across error types and that false alarms are possible.",
+            "The predicted outcome\u2014expert-identified errors\u2014is relevant to the stated goal, provided error categories are operationalized consistently."
+          ],
+          "weaknesses": [
+            "The cited taxonomy shows that error categories can be distinguished; it does not support the inference that separate checks will detect them better than a general review.",
+            "The proposed checks are not fully distinct: reasoning and logic overlap, while mathematical consistency may be irrelevant for many hypotheses.",
+            "A single general review could already address all listed error classes, so the hypothesized advantage is not established by the reasoning."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "Matching review budget may be difficult if separate checks require multiple prompts or more total attention than one general pass.",
+            "The benchmark must contain enough examples of each error class to distinguish improved detection from differences in category prevalence.",
+            "Reviewers could agree with the specialized prompts\u2019 framing or flag more issues without improving correctness; error detection should be distinguished from false-positive rejection."
+          ],
+          "recommendation": "A feasible comparison, but the argument for a benefit rests mainly on an untested analogy from error classification to review design. The result may depend strongly on prompt wording, category overlap, and how false positives are counted."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The mechanism is plausible: permitting uncertainty or abstention could reduce pressure to supply details unsupported by limited evidence.",
+            "The prediction includes outcomes related to both error reduction and potential loss of utility.",
+            "The proposed limited or ambiguous evidence condition is relevant to the claimed mechanism."
+          ],
+          "weaknesses": [
+            "The supporting evidence identifies hallucination as a problem but does not establish that abstention reduces fabricated specificity in this setting.",
+            "Abstaining and explicitly qualifying uncertainty are distinct interventions and may have different effects.",
+            "A lower count of fabricated details could arise simply because the system produces fewer details or fewer hypotheses, not because its remaining claims are more reliable."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "\u201cFabricated specific claims\u201d and \u201cevidence insufficient\u201d need operational definitions to avoid subjective or post hoc scoring.",
+            "The confident-answer comparison changes response instructions and may affect verbosity, coverage, and hypothesis quantity; these differences complicate interpretation of the main outcome.",
+            "Results on deliberately ambiguous prompts may not generalize to ordinary scientific hypothesis generation or cases where evidence is sparse but useful inference remains possible."
+          ],
+          "recommendation": "The proposed effect is plausible and testable, but it is an established general uncertainty-management intuition applied to a specific domain rather than a clearly novel mechanism. Reduced fabrication should be assessed alongside output quantity and quality to rule out simple under-answering."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.3,
+          "explanation": "Both aim to reduce flawed scientific hypotheses through review of factual support, but H1 requires claim-level evidence provenance while H2 uses separate checks for factual, logical, and mathematical defects."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.58,
+          "explanation": "Both use evidence limitations to prevent unsupported or fabricated claims. H1 links premises to retrieved evidence and labels unsupported ones as speculative; H3 allows abstention or unresolved details when evidence is insufficient."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.2,
+          "explanation": "Both seek to reduce defects in generated hypotheses, but H2 emphasizes categorized post-generation review, whereas H3 emphasizes abstaining from unsupported specificity."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Verified claim-level provenance reduces unsupported premises without relabeling speculation as fact",
+          "description": "For scientific-hypothesis generation, requiring each factual premise to be linked to retrieved evidence and independently checked for whether the source actually supports the premise will reduce unsupported factual premises relative to providing the same retrieved sources without a claim-level evidence ledger. Premises that are conjectural rather than established facts must instead be explicitly labeled as speculative. This is a proposed effect, not one established by the supplied literature.",
+          "reasoning": "A citation alone may create an appearance of support without entailing the associated claim. The intervention therefore combines claim-to-source mapping with a support check, and separates factual background claims from speculative assumptions used to formulate a novel hypothesis. To isolate the ledger\u2019s contribution, comparison conditions should use the same retrieval corpus, model, and output format. The supplied literature establishes that factual errors and unfounded fabrication occur, but does not establish the effectiveness of this intervention.",
+          "supporting_evidence": [
+            "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d coded 243 instances and identified factual errors and unfounded fabrication among its first-level error types.",
+            "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d reviews hallucination detection and mitigation approaches and describes hallucination as a reliability challenge."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not report a controlled evaluation of claim-level provenance for scientific-hypothesis generation.",
+            "Retrieved sources can be incomplete, incorrect, or only weakly related to a claim; a provenance requirement could therefore add unsupported claims with misleading citations rather than prevent them.",
+            "Treating speculative assumptions as errors could suppress useful novelty, even when those assumptions are clearly labeled and testable."
+          ],
+          "testable_prediction": "Randomize scientific prompts across otherwise matched conditions: (A) retrieved sources plus a claim-level ledger that labels each premise as supported, unsupported, or speculative and requires a source-support check; and (B) the same sources and model without the ledger. Use a pre-specified claim-annotation guide: count as a factual premise a statement presented as established background, and count it as unsupported if blinded domain experts cannot verify it from the cited source or an agreed reference set; do not count explicitly labeled predictions or assumptions as factual errors. Report unsupported factual premises per 100 factual premises, citation-support precision (fraction of cited premises actually supported), and the rate of speculative premises misrepresented as facts. Use at least two blinded raters, report inter-rater agreement, and adjudicate disagreements. Separately measure hypothesis count, novelty, testability, and expert-rated usefulness, including quality at matched output length, to assess whether lower error rates reflect reduced or less useful output. The predicted primary effect is a lower unsupported-premise rate in condition A; no efficacy is assumed in advance.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Local evidence-based abstention reduces false factual specificity while preserving testable conjectures",
+          "description": "When a scientific-generation system encounters a factual detail that a pre-specified evidence dossier cannot support, allowing it to omit that detail or mark it unresolved\u2014while still permitting clearly labeled conjectures and testable predictions\u2014will reduce unsupported factual specificity compared with requiring a definite factual answer. This hypothesis concerns abstention on individual factual details, not blanket refusal to generate a hypothesis, and its predicted benefit remains untested in the supplied literature.",
+          "reasoning": "A system pressured to complete every factual detail may fill evidence gaps with fabricated specificity. Local abstention could avoid that pressure without requiring the system to suppress plausible, explicitly speculative ideas. Abstention and uncertainty qualification can have different effects, so the proposed test treats them as separate response options within the intervention and records which is used. To rule out an apparent benefit caused simply by generating fewer claims, evaluate error against coverage and retain hypothesis quantity and quality as outcomes. The supplied literature identifies hallucination and fabrication as problems but does not demonstrate that abstention solves them in scientific hypothesis generation.",
+          "supporting_evidence": [
+            "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d identifies unfounded fabrication and factual errors as categories of distorted AI-generated information.",
+            "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d characterizes hallucinations as content that can diverge from input, context, or established knowledge and surveys mitigation research."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not establish that abstention or uncertainty qualification reduces fabricated specificity in scientific hypothesis generation.",
+            "Broad or excessive abstention could reduce the number, detail, or usefulness of hypotheses, particularly when evidence is sparse but still permits a worthwhile conjecture.",
+            "An apparent reduction in false details may result from lower claim coverage or fewer hypotheses rather than improved reliability of the claims that remain."
+          ],
+          "testable_prediction": "Construct prompt dossiers whose factual details have been independently classified in advance as supported, contradicted, or unresolved by a reference panel. Randomize prompts to (A) local abstention/qualification instructions, allowing unresolved factual details to be omitted or marked unresolved while permitting labeled conjectures, or (B) instructions requiring a definite factual response. Hold model, retrieval, and output structure constant and impose the same target length and hypothesis-count range. Blinded raters should classify each factual assertion using the pre-registered dossier-based criteria; explicitly labeled conjectures and predictions are scored separately. Measure unsupported or contradicted factual assertions per 100 factual assertions, selective risk (the fraction of asserted factual details that are unsupported or contradicted) at matched factual-claim coverage, factual-claim coverage, abstention rate, and hypothesis count. Also score testability and expert-rated usefulness. The prediction is lower selective risk in condition A, without a material reduction in testable hypotheses or usefulness; report any trade-off rather than treating fewer assertions alone as evidence of improvement.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How can AI systems reduce hallucinations when generating scientific hypotheses?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Local evidence-based abstention reduces false factual specificity while preserving testable conjectures",
+        "description": "When a scientific-generation system encounters a factual detail that a pre-specified evidence dossier cannot support, allowing it to omit that detail or mark it unresolved\u2014while still permitting clearly labeled conjectures and testable predictions\u2014will reduce unsupported factual specificity compared with requiring a definite factual answer. This hypothesis concerns abstention on individual factual details, not blanket refusal to generate a hypothesis, and its predicted benefit remains untested in the supplied literature.",
+        "reasoning": "A system pressured to complete every factual detail may fill evidence gaps with fabricated specificity. Local abstention could avoid that pressure without requiring the system to suppress plausible, explicitly speculative ideas. Abstention and uncertainty qualification can have different effects, so the proposed test treats them as separate response options within the intervention and records which is used. To rule out an apparent benefit caused simply by generating fewer claims, evaluate error against coverage and retain hypothesis quantity and quality as outcomes. The supplied literature identifies hallucination and fabrication as problems but does not demonstrate that abstention solves them in scientific hypothesis generation.",
+        "supporting_evidence": [
+          "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d identifies unfounded fabrication and factual errors as categories of distorted AI-generated information.",
+          "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d characterizes hallucinations as content that can diverge from input, context, or established knowledge and surveys mitigation research."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish that abstention or uncertainty qualification reduces fabricated specificity in scientific hypothesis generation.",
+          "Broad or excessive abstention could reduce the number, detail, or usefulness of hypotheses, particularly when evidence is sparse but still permits a worthwhile conjecture.",
+          "An apparent reduction in false details may result from lower claim coverage or fewer hypotheses rather than improved reliability of the claims that remain."
+        ],
+        "testable_prediction": "Construct prompt dossiers whose factual details have been independently classified in advance as supported, contradicted, or unresolved by a reference panel. Randomize prompts to (A) local abstention/qualification instructions, allowing unresolved factual details to be omitted or marked unresolved while permitting labeled conjectures, or (B) instructions requiring a definite factual response. Hold model, retrieval, and output structure constant and impose the same target length and hypothesis-count range. Blinded raters should classify each factual assertion using the pre-registered dossier-based criteria; explicitly labeled conjectures and predictions are scored separately. Measure unsupported or contradicted factual assertions per 100 factual assertions, selective risk (the fraction of asserted factual details that are unsupported or contradicted) at matched factual-claim coverage, factual-claim coverage, abstention rate, and hypothesis count. Also score testability and expert-rated usefulness. The prediction is lower selective risk in condition A, without a material reduction in testable hypotheses or usefulness; report any trade-off rather than treating fewer assertions alone as evidence of improvement.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Verified claim-level provenance reduces unsupported premises without relabeling speculation as fact",
+        "description": "For scientific-hypothesis generation, requiring each factual premise to be linked to retrieved evidence and independently checked for whether the source actually supports the premise will reduce unsupported factual premises relative to providing the same retrieved sources without a claim-level evidence ledger. Premises that are conjectural rather than established facts must instead be explicitly labeled as speculative. This is a proposed effect, not one established by the supplied literature.",
+        "reasoning": "A citation alone may create an appearance of support without entailing the associated claim. The intervention therefore combines claim-to-source mapping with a support check, and separates factual background claims from speculative assumptions used to formulate a novel hypothesis. To isolate the ledger\u2019s contribution, comparison conditions should use the same retrieval corpus, model, and output format. The supplied literature establishes that factual errors and unfounded fabrication occur, but does not establish the effectiveness of this intervention.",
+        "supporting_evidence": [
+          "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d coded 243 instances and identified factual errors and unfounded fabrication among its first-level error types.",
+          "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d reviews hallucination detection and mitigation approaches and describes hallucination as a reliability challenge."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report a controlled evaluation of claim-level provenance for scientific-hypothesis generation.",
+          "Retrieved sources can be incomplete, incorrect, or only weakly related to a claim; a provenance requirement could therefore add unsupported claims with misleading citations rather than prevent them.",
+          "Treating speculative assumptions as errors could suppress useful novelty, even when those assumptions are clearly labeled and testable."
+        ],
+        "testable_prediction": "Randomize scientific prompts across otherwise matched conditions: (A) retrieved sources plus a claim-level ledger that labels each premise as supported, unsupported, or speculative and requires a source-support check; and (B) the same sources and model without the ledger. Use a pre-specified claim-annotation guide: count as a factual premise a statement presented as established background, and count it as unsupported if blinded domain experts cannot verify it from the cited source or an agreed reference set; do not count explicitly labeled predictions or assumptions as factual errors. Report unsupported factual premises per 100 factual premises, citation-support precision (fraction of cited premises actually supported), and the rate of speculative premises misrepresented as facts. Use at least two blinded raters, report inter-rater agreement, and adjudicate disagreements. Separately measure hypothesis count, novelty, testability, and expert-rated usefulness, including quality at matched output length, to assess whether lower error rates reflect reduced or less useful output. The predicted primary effect is a lower unsupported-premise rate in condition A; no efficacy is assumed in advance.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The proposed intervention directly targets unsupported factual premises and has a clear comparison against a system without claim-level provenance.",
+          "The prediction is empirically testable, and measuring novelty separately acknowledges a plausible trade-off.",
+          "The hypothesis appropriately describes the expected benefit as speculative rather than established."
+        ],
+        "weaknesses": [
+          "The cited findings establish that factual errors and fabrication occur, but do not show that claim-level provenance will reduce them.",
+          "A source attached to a claim does not necessarily support that claim; citation presence could be mistaken for evidential support.",
+          "The hypothesis may conflate factual premises with speculative but legitimate assumptions that enable novel hypotheses."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The primary outcome, \u201cunsupported factual claims,\u201d requires a reliable definition and blinded expert assessment; inter-rater agreement and adjudication would matter.",
+          "Source retrieval quality and the quality of the provenance-checking process could drive results, making it difficult to isolate the effect of requiring an evidence ledger.",
+          "A reduction in unsupported claims could reflect more conservative or less novel outputs rather than better hypothesis generation; novelty and usefulness measures may not fully capture that trade-off."
+        ],
+        "recommendation": "Worth testing, but the supporting evidence establishes the problem rather than the efficacy of this intervention. Treat citation accuracy and the distinction between unsupported factual claims and explicitly labeled speculation as central evaluation issues."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The hypothesis proposes a direct comparison and controls for review budget and generation length, which could reduce some obvious confounds.",
+          "It recognizes that review prompts may have different effects across error types and that false alarms are possible.",
+          "The predicted outcome\u2014expert-identified errors\u2014is relevant to the stated goal, provided error categories are operationalized consistently."
+        ],
+        "weaknesses": [
+          "The cited taxonomy shows that error categories can be distinguished; it does not support the inference that separate checks will detect them better than a general review.",
+          "The proposed checks are not fully distinct: reasoning and logic overlap, while mathematical consistency may be irrelevant for many hypotheses.",
+          "A single general review could already address all listed error classes, so the hypothesized advantage is not established by the reasoning."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Matching review budget may be difficult if separate checks require multiple prompts or more total attention than one general pass.",
+          "The benchmark must contain enough examples of each error class to distinguish improved detection from differences in category prevalence.",
+          "Reviewers could agree with the specialized prompts\u2019 framing or flag more issues without improving correctness; error detection should be distinguished from false-positive rejection."
+        ],
+        "recommendation": "A feasible comparison, but the argument for a benefit rests mainly on an untested analogy from error classification to review design. The result may depend strongly on prompt wording, category overlap, and how false positives are counted."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The mechanism is plausible: permitting uncertainty or abstention could reduce pressure to supply details unsupported by limited evidence.",
+          "The prediction includes outcomes related to both error reduction and potential loss of utility.",
+          "The proposed limited or ambiguous evidence condition is relevant to the claimed mechanism."
+        ],
+        "weaknesses": [
+          "The supporting evidence identifies hallucination as a problem but does not establish that abstention reduces fabricated specificity in this setting.",
+          "Abstaining and explicitly qualifying uncertainty are distinct interventions and may have different effects.",
+          "A lower count of fabricated details could arise simply because the system produces fewer details or fewer hypotheses, not because its remaining claims are more reliable."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "\u201cFabricated specific claims\u201d and \u201cevidence insufficient\u201d need operational definitions to avoid subjective or post hoc scoring.",
+          "The confident-answer comparison changes response instructions and may affect verbosity, coverage, and hypothesis quantity; these differences complicate interpretation of the main outcome.",
+          "Results on deliberately ambiguous prompts may not generalize to ordinary scientific hypothesis generation or cases where evidence is sparse but useful inference remains possible."
+        ],
+        "recommendation": "The proposed effect is plausible and testable, but it is an established general uncertainty-management intuition applied to a specific domain rather than a clearly novel mechanism. Reduced fabrication should be assessed alongside output quantity and quality to rule out simple under-answering."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The proposed mechanism is coherent: mapping premises to sources and checking support could expose citations that do not actually substantiate claims.",
+          "The comparison holds retrieval sources and model constant, and the evaluation distinguishes unsupported factual premises from explicitly labeled conjectures.",
+          "The plan includes blinded annotation, inter-rater agreement, and output-quality measures, which helps detect whether apparent gains come at the cost of less useful output."
+        ],
+        "weaknesses": [
+          "The supporting literature establishes that hallucinations occur, but does not provide direct evidence that a claim-level ledger will reduce them in scientific hypothesis generation.",
+          "The intervention bundles claim-to-source mapping, source-support verification, and speculation labeling, so a positive result would not identify which component caused the effect.",
+          "The outcome depends on judgments about what counts as a factual premise and whether a source supports it; agreed reference sets and expert adjudication may still leave difficult borderline cases."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A ledger may improve citation traceability without improving factual accuracy, especially if the retrieved corpus is incomplete, low quality, or misleadingly related to claims.",
+          "The intervention could change the number or type of factual premises, making the per-100-premises outcome sensitive to composition even when additional quality measures are reported.",
+          "The cited sources are described only as broad work on hallucination; they do not substantiate the specific intervention or its predicted effect."
+        ],
+        "recommendation": "A clearly testable and reasonable hypothesis, but its effect is not established by the cited evidence. Interpret any reduction cautiously, particularly if claim composition or output quality differs across conditions."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "Local abstention targets a plausible source of fabricated detail: pressure to provide definite answers where evidence is unavailable.",
+          "The hypothesis distinguishes unresolved factual details from conjectures and predictions, avoiding an assumption that all uncertainty should suppress hypothesis generation.",
+          "The proposed evaluation includes coverage, selective risk, hypothesis count, and usefulness, addressing the risk that fewer claims alone could look like improved reliability."
+        ],
+        "weaknesses": [
+          "The supplied evidence concerns hallucination generally and does not show that local abstention improves reliability in scientific hypothesis generation.",
+          "Abstention and uncertainty qualification are distinct behaviors with potentially different effects; recording which occurs may not fully resolve the fact that they are combined in one intervention.",
+          "A condition requiring definite answers may induce errors more strongly than a realistic baseline, potentially exaggerating the benefit of abstention."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The claimed preservation of testable conjectures and usefulness is a separate empirical prediction, not a consequence guaranteed by reduced factual specificity.",
+          "Selective-risk comparisons at matched claim coverage may be difficult to achieve and interpret if the intervention changes what details are asserted or which prompts receive assertions.",
+          "The description of the supporting literature provides no specific experimental results on abstention, uncertainty qualification, or the proposed setting."
+        ],
+        "recommendation": "Worth testing as a targeted reliability intervention, but it is an adaptation of familiar abstention approaches rather than a clearly novel mechanism. The control condition and any coverage-related trade-offs will strongly affect interpretation."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4402923059",
+        "title": "AI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content",
+        "abstract": "Amidst the burgeoning information age, the rapid development of artificial intelligence-generated content (AIGC) has brought forth challenges regarding information authenticity. The proliferation of distorted information significantly impacts users negatively. This study aims to systematically categorize distorted information within AIGC, delve into its internal characteristics, and provide theoretical guidance for its management. Utilizing ChatGPT as a case study, we conducted empirical content analysis on 243 instances of distorted information collected, comprising both questions and answers. Three coders meticulously interpreted each instance of distorted information, encoding error points based on a predefined coding scheme and categorizing them according to error type. Our objective was to refine and validate the distorted information category list derived from the review through multiple rounds of pre-coding and test coding, thereby yielding a comprehensive and clearly delineated category list of distorted information in AIGC. The findings identified 8 first-level error types: \u201cOverfitting\u201d; \u201cLogic errors\u201d; \u201cReasoning errors\u201d; \u201cMathematical errors\u201d; \u201cUnfounded fabrication\u201d; \u201cFactual errors\u201d; \u201cText output errors\u201d; and \u201cOther errors\u201d, further subdivided into 31 second-level error types. This classification list not only lays a solid foundation for studying risks associated with AIGC but also holds significant practical implications for helping users identify distorted information and enabling developers to enhance the quality of AI-generated tools.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.1057/s41599-024-03811-x",
+        "cited_by_count": 329
+      },
+      {
+        "id": "https://openalex.org/W4412158322",
+        "title": "\ud83e\udddcSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models",
+        "abstract": "Abstract While large language models (LLMs) have demonstrated remarkable capabilities across a range of downstream tasks, a significant concern revolves around their propensity to exhibit hallucinations: LLMs occasionally generate content that diverges from the user input, contradicts previously generated context, or misaligns with established world knowledge. This phenomenon poses a substantial challenge to the reliability of LLMs in real-world scenarios. In this article, we survey recent efforts on the detection, explanation, and mitigation of hallucination, with an emphasis on the unique challenges posed by LLMs. We present taxonomies of the LLM hallucination phenomena and evaluation benchmarks, analyze existing approaches aiming at mitigating LLM hallucination, and discuss potential directions for future research.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.1162/coli.a.16",
+        "cited_by_count": 535
+      },
+      {
+        "id": "https://openalex.org/W4412637191",
+        "title": "EFFECTS OF AI HALLUCINATIONS ON MILITARY SYSTEMS",
+        "abstract": "This article examines the effects of AI hallucinations across three critical military domains: weapons systems, intelligence, surveillance, and reconnaissance (ISR) systems, and command and control systems. By analyzing the specific vulnerabilities, potential consequences, and mitigation strategies in each domain, we aim to provide military personnel and policymakers with a comprehensive understanding of this emerging challenge. The article concludes with policy recommendations designed to address the risks of AI hallucinations while preserving the benefits of AI integration in military applications.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.56082/annalsarscimilit.2025.2.13",
+        "cited_by_count": 1
+      },
+      {
+        "id": "https://openalex.org/W4407602158",
+        "title": "Hallucination in AI-generated financial literature reviews: evaluating bibliographic accuracy",
+        "abstract": "",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.1007/s41060-025-00731-0",
+        "cited_by_count": 10
+      },
+      {
+        "id": "https://openalex.org/W7221625376",
+        "title": "Naming Is Not Explaining: Intelligence, Consciousness, and Hallucination in AI Research",
+        "abstract": "",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.2139/ssrn.7604119",
+        "cited_by_count": 0
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.3,
+        "explanation": "Both aim to reduce flawed scientific hypotheses through review of factual support, but H1 requires claim-level evidence provenance while H2 uses separate checks for factual, logical, and mathematical defects."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.58,
+        "explanation": "Both use evidence limitations to prevent unsupported or fabricated claims. H1 links premises to retrieved evidence and labels unsupported ones as speculative; H3 allows abstention or unresolved details when evidence is insufficient."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.2,
+        "explanation": "Both seek to reduce defects in generated hypotheses, but H2 emphasizes categorized post-generation review, whereas H3 emphasizes abstaining from unsupported specificity."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.68,
+        "explanation": "Both propose reducing unsupported factual claims in scientific generation while preserving clearly identified speculation or testable conjectures. They differ in the primary intervention: E1_1 requires claim-level evidence linkage and source-support verification, whereas E1_2 allows omission or unresolved labeling of individual details that lack dossier support."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how AI systems can reduce hallucinations when generating scientific hypotheses without suppressing useful, testable ideas.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "When evidence does not support a particular factual detail, allowing the system to omit it or mark it unresolved\u2014while still permitting clearly labeled conjectures and testable predictions\u2014may reduce unsupported factual specificity compared with requiring a definite factual answer. This is a proposed effect, not one established by the evidence supplied.",
+      "why_it_is_promising": [
+        "It targets a plausible failure mechanism: pressure to provide a definite factual answer may encourage invented details where evidence is missing.",
+        "It distinguishes factual claims from speculation, leaving room for novel hypotheses rather than requiring blanket refusal.",
+        "Its proposed evaluation measures coverage, hypothesis quantity, and usefulness alongside error rates, helping distinguish improved reliability from simply producing less content.",
+        "The reviewers rated it plausible and testable, while emphasizing that its effect in scientific hypothesis generation remains untested."
+      ],
+      "major_remaining_concerns": [
+        "The evidence described in the review establishes hallucination as a problem, but does not show that local abstention or uncertainty qualification reduces it in this setting.",
+        "Abstaining and qualifying uncertainty are distinct behaviors. Combining them in one intervention would make it difficult to tell which, if either, produces an effect.",
+        "A requirement to answer every detail could be an unusually error-inducing comparison. The result may overstate benefits relative to ordinary generation instructions.",
+        "Lower unsupported-claim counts could reflect lower factual-claim coverage or changed claim composition. Risk should therefore be reported alongside coverage and at comparable coverage levels where feasible.",
+        "Preserving hypothesis quantity, testability, and usefulness is an additional empirical prediction, not a guaranteed consequence of reducing unsupported factual details.",
+        "Expert judgments about whether a detail is factual, unresolved, or unsupported can be difficult; criteria, blinding, agreement reporting, and adjudication are important."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: A claim-level evidence ledger, with each factual premise mapped to a source and checked for actual support, may reduce unsupported premises. It is a strong alternative because it directly addresses citation-to-claim mismatch, though the proposed intervention bundles provenance mapping, support checking, and speculation labeling.",
+        "Specialized review passes for distinct error types may improve error detection compared with a general review. This is testable, but the reviews noted that the error categories can overlap and that classification alone does not establish that specialized checks outperform a general pass."
+      ],
+      "unresolved_questions": [
+        "Does local abstention reduce unsupported factual assertions in ordinary scientific-generation tasks, or only under deliberately sparse or ambiguous evidence?",
+        "Does explicit uncertainty qualification work differently from omission, and do either improve reliability without reducing useful coverage?",
+        "At comparable factual-claim coverage, does the intervention lower selective risk?",
+        "Does it preserve the number, testability, novelty, and expert-rated usefulness of generated hypotheses?",
+        "How robust are results to evidence-dossier quality, prompt wording, scientific domain, and the operational definition of support?"
+      ],
+      "recommended_experiment": "Run a preregistered, randomized comparison using scientific prompts with dossiers whose relevant factual details have been independently classified in advance as supported, contradicted, or unresolved. Keep the model, retrieval materials, and output format constant. Compare ordinary generation instructions with a local-abstention condition; add a separate uncertainty-qualification condition to distinguish omission from qualification. A definite-answer condition may be included as a diagnostic stress test, but should not be the sole baseline. Blind domain experts to condition and have them classify factual assertions using pre-registered criteria, with agreement reported and disagreements adjudicated. Measure unsupported or contradicted factual assertions per 100 factual assertions, selective risk, factual-claim coverage, abstention and qualification rates, and hypothesis count. Separately score testability, novelty, and usefulness. Report coverage-risk trade-offs and compare reliability at matched coverage where feasible; do not treat fewer assertions alone as evidence of improvement.",
+      "overall_assessment": "E1_2 is the strongest overall lead because it offers a clear, localized intervention and explicitly addresses the risk that reliability gains could come from suppressing output. Its scientific promise is mechanistic and testable, not yet empirically demonstrated by the supplied material. A controlled experiment should distinguish abstention from qualification and use a realistic baseline, while measuring both factual reliability and the value of the hypotheses produced. E1_1 is a credible complementary or alternative intervention, particularly if the central failure is unsupported claims that appear sourced."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H1",
+            "title": "Claim-level evidence provenance reduces unsupported scientific hypotheses",
+            "description": "Scientific-hypothesis generation systems that require each factual premise in a proposed hypothesis to be linked to retrieved evidence, and label unsupported premises as speculative, will produce fewer factual errors and unfounded fabrications than systems that generate hypotheses without claim-level provenance.",
+            "reasoning": "A claim-level evidence ledger could make unsupported steps visible before they are presented as established knowledge. This targets error types identified in the 2024 classification, particularly factual errors and unfounded fabrication. The literature motivates this intervention but does not establish its effectiveness; the predicted benefit is speculative.",
+            "supporting_evidence": [
+              "The 2024 study identifies unfounded fabrication and factual errors among eight first-level categories of distorted information in AI-generated content.",
+              "The 2025 survey describes hallucination as a significant reliability challenge and reviews mitigation approaches, supporting the relevance of testing interventions."
+            ],
+            "contradictory_evidence": [
+              "Retrieved literature does not report a controlled test of claim-level provenance for scientific-hypothesis generation.",
+              "Retrieved sources may be incomplete or incorrect, and requiring citations could produce source-matching errors or discourage genuinely novel hypotheses."
+            ],
+            "testable_prediction": "In a randomized comparison on scientific prompts, systems required to attach a source or an explicit speculation label to each factual premise will have a lower rate of unsupported factual claims, as judged by blinded domain experts, than otherwise identical systems; evaluate novelty separately to detect any loss in useful hypotheses.",
+            "elo_rating": 1031.263693206478,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Evidence-sufficiency-based abstention reduces fabricated specificity",
+            "description": "If a hypothesis-generation system is allowed to state that available evidence is insufficient and to leave details unresolved, it will make fewer fabricated specific claims than a system instructed to provide a complete, confident answer in every case.",
+            "reasoning": "The 2024 classification includes unfounded fabrication and other distorted outputs, while the 2025 survey identifies hallucination as divergence from input, context, or established knowledge. A mechanism that permits abstention or qualified uncertainty could reduce pressure to fill gaps with unsupported detail. This proposed effect is speculative; the retrieved abstracts do not directly test abstention in scientific hypothesis generation.",
+            "supporting_evidence": [
+              "The 2024 study identifies unfounded fabrication as a category of distorted AI-generated information.",
+              "The 2025 survey characterizes hallucination as content that can diverge from user input, prior context, or established world knowledge."
+            ],
+            "contradictory_evidence": [
+              "Retrieved literature does not establish that abstention reduces hallucinations in scientific hypothesis generation.",
+              "Excessive abstention or qualification could make a system less useful and could suppress plausible, testable ideas when evidence is sparse."
+            ],
+            "testable_prediction": "For prompts with deliberately limited or ambiguous evidence, systems instructed to abstain from unsupported specifics or explicitly mark uncertainty will produce fewer expert-rated fabricated details than systems required to answer confidently, while the number and testability of proposed hypotheses are measured as secondary outcomes.",
+            "elo_rating": 1000.7023986633528,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Error-taxonomy-aware review catches distinct classes of hypothesis defects",
+            "description": "A generation pipeline that reviews proposed scientific hypotheses with separate checks for factual support, reasoning and logic, and mathematical consistency will produce fewer flawed hypotheses than a single undifferentiated review pass.",
+            "reasoning": "The 2024 classification distinguishes several kinds of distorted information, including factual, reasoning, logic, and mathematical errors. This suggests that a review process organized around distinct error types may catch defects that a general-purpose critique overlooks. Whether specialized checks improve scientific hypothesis quality is a testable extrapolation, not an established result in the retrieved literature.",
+            "supporting_evidence": [
+              "The 2024 content-analysis study identifies factual errors, reasoning errors, logic errors, and mathematical errors as separate first-level categories of distorted information.",
+              "The 2025 survey reviews hallucination detection and mitigation and highlights the challenge of LLM reliability, though its abstract does not establish the efficacy of taxonomy-specific review."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not compare taxonomy-specific review with a general review for scientific hypotheses.",
+              "Separate checks may be redundant, may miss errors outside the selected categories, or may introduce false alarms that remove valid ideas."
+            ],
+            "testable_prediction": "Across a blinded benchmark of generated scientific hypotheses, a pipeline using separate factual, reasoning/logic, and mathematical review checks will yield a lower proportion of expert-identified errors than a pipeline using one general review prompt, at matched generation length and review budget.",
+            "elo_rating": 968.0339081301692,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H1",
+          "H3"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The proposed intervention directly targets unsupported factual premises and has a clear comparison against a system without claim-level provenance.",
+              "The prediction is empirically testable, and measuring novelty separately acknowledges a plausible trade-off.",
+              "The hypothesis appropriately describes the expected benefit as speculative rather than established."
+            ],
+            "weaknesses": [
+              "The cited findings establish that factual errors and fabrication occur, but do not show that claim-level provenance will reduce them.",
+              "A source attached to a claim does not necessarily support that claim; citation presence could be mistaken for evidential support.",
+              "The hypothesis may conflate factual premises with speculative but legitimate assumptions that enable novel hypotheses."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The primary outcome, \u201cunsupported factual claims,\u201d requires a reliable definition and blinded expert assessment; inter-rater agreement and adjudication would matter.",
+              "Source retrieval quality and the quality of the provenance-checking process could drive results, making it difficult to isolate the effect of requiring an evidence ledger.",
+              "A reduction in unsupported claims could reflect more conservative or less novel outputs rather than better hypothesis generation; novelty and usefulness measures may not fully capture that trade-off."
+            ],
+            "recommendation": "Worth testing, but the supporting evidence establishes the problem rather than the efficacy of this intervention. Treat citation accuracy and the distinction between unsupported factual claims and explicitly labeled speculation as central evaluation issues."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The hypothesis proposes a direct comparison and controls for review budget and generation length, which could reduce some obvious confounds.",
+              "It recognizes that review prompts may have different effects across error types and that false alarms are possible.",
+              "The predicted outcome\u2014expert-identified errors\u2014is relevant to the stated goal, provided error categories are operationalized consistently."
+            ],
+            "weaknesses": [
+              "The cited taxonomy shows that error categories can be distinguished; it does not support the inference that separate checks will detect them better than a general review.",
+              "The proposed checks are not fully distinct: reasoning and logic overlap, while mathematical consistency may be irrelevant for many hypotheses.",
+              "A single general review could already address all listed error classes, so the hypothesized advantage is not established by the reasoning."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "Matching review budget may be difficult if separate checks require multiple prompts or more total attention than one general pass.",
+              "The benchmark must contain enough examples of each error class to distinguish improved detection from differences in category prevalence.",
+              "Reviewers could agree with the specialized prompts\u2019 framing or flag more issues without improving correctness; error detection should be distinguished from false-positive rejection."
+            ],
+            "recommendation": "A feasible comparison, but the argument for a benefit rests mainly on an untested analogy from error classification to review design. The result may depend strongly on prompt wording, category overlap, and how false positives are counted."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The mechanism is plausible: permitting uncertainty or abstention could reduce pressure to supply details unsupported by limited evidence.",
+              "The prediction includes outcomes related to both error reduction and potential loss of utility.",
+              "The proposed limited or ambiguous evidence condition is relevant to the claimed mechanism."
+            ],
+            "weaknesses": [
+              "The supporting evidence identifies hallucination as a problem but does not establish that abstention reduces fabricated specificity in this setting.",
+              "Abstaining and explicitly qualifying uncertainty are distinct interventions and may have different effects.",
+              "A lower count of fabricated details could arise simply because the system produces fewer details or fewer hypotheses, not because its remaining claims are more reliable."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "\u201cFabricated specific claims\u201d and \u201cevidence insufficient\u201d need operational definitions to avoid subjective or post hoc scoring.",
+              "The confident-answer comparison changes response instructions and may affect verbosity, coverage, and hypothesis quantity; these differences complicate interpretation of the main outcome.",
+              "Results on deliberately ambiguous prompts may not generalize to ordinary scientific hypothesis generation or cases where evidence is sparse but useful inference remains possible."
+            ],
+            "recommendation": "The proposed effect is plausible and testable, but it is an established general uncertainty-management intuition applied to a specific domain rather than a clearly novel mechanism. Reduced fabrication should be assessed alongside output quantity and quality to rule out simple under-answering."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.3,
+            "explanation": "Both aim to reduce flawed scientific hypotheses through review of factual support, but H1 requires claim-level evidence provenance while H2 uses separate checks for factual, logical, and mathematical defects."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.58,
+            "explanation": "Both use evidence limitations to prevent unsupported or fabricated claims. H1 links premises to retrieved evidence and labels unsupported ones as speculative; H3 allows abstention or unresolved details when evidence is insufficient."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.2,
+            "explanation": "Both seek to reduce defects in generated hypotheses, but H2 emphasizes categorized post-generation review, whereas H3 emphasizes abstaining from unsupported specificity."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Verified claim-level provenance reduces unsupported premises without relabeling speculation as fact",
+            "description": "For scientific-hypothesis generation, requiring each factual premise to be linked to retrieved evidence and independently checked for whether the source actually supports the premise will reduce unsupported factual premises relative to providing the same retrieved sources without a claim-level evidence ledger. Premises that are conjectural rather than established facts must instead be explicitly labeled as speculative. This is a proposed effect, not one established by the supplied literature.",
+            "reasoning": "A citation alone may create an appearance of support without entailing the associated claim. The intervention therefore combines claim-to-source mapping with a support check, and separates factual background claims from speculative assumptions used to formulate a novel hypothesis. To isolate the ledger\u2019s contribution, comparison conditions should use the same retrieval corpus, model, and output format. The supplied literature establishes that factual errors and unfounded fabrication occur, but does not establish the effectiveness of this intervention.",
+            "supporting_evidence": [
+              "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d coded 243 instances and identified factual errors and unfounded fabrication among its first-level error types.",
+              "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d reviews hallucination detection and mitigation approaches and describes hallucination as a reliability challenge."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not report a controlled evaluation of claim-level provenance for scientific-hypothesis generation.",
+              "Retrieved sources can be incomplete, incorrect, or only weakly related to a claim; a provenance requirement could therefore add unsupported claims with misleading citations rather than prevent them.",
+              "Treating speculative assumptions as errors could suppress useful novelty, even when those assumptions are clearly labeled and testable."
+            ],
+            "testable_prediction": "Randomize scientific prompts across otherwise matched conditions: (A) retrieved sources plus a claim-level ledger that labels each premise as supported, unsupported, or speculative and requires a source-support check; and (B) the same sources and model without the ledger. Use a pre-specified claim-annotation guide: count as a factual premise a statement presented as established background, and count it as unsupported if blinded domain experts cannot verify it from the cited source or an agreed reference set; do not count explicitly labeled predictions or assumptions as factual errors. Report unsupported factual premises per 100 factual premises, citation-support precision (fraction of cited premises actually supported), and the rate of speculative premises misrepresented as facts. Use at least two blinded raters, report inter-rater agreement, and adjudicate disagreements. Separately measure hypothesis count, novelty, testability, and expert-rated usefulness, including quality at matched output length, to assess whether lower error rates reflect reduced or less useful output. The predicted primary effect is a lower unsupported-premise rate in condition A; no efficacy is assumed in advance.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Local evidence-based abstention reduces false factual specificity while preserving testable conjectures",
+            "description": "When a scientific-generation system encounters a factual detail that a pre-specified evidence dossier cannot support, allowing it to omit that detail or mark it unresolved\u2014while still permitting clearly labeled conjectures and testable predictions\u2014will reduce unsupported factual specificity compared with requiring a definite factual answer. This hypothesis concerns abstention on individual factual details, not blanket refusal to generate a hypothesis, and its predicted benefit remains untested in the supplied literature.",
+            "reasoning": "A system pressured to complete every factual detail may fill evidence gaps with fabricated specificity. Local abstention could avoid that pressure without requiring the system to suppress plausible, explicitly speculative ideas. Abstention and uncertainty qualification can have different effects, so the proposed test treats them as separate response options within the intervention and records which is used. To rule out an apparent benefit caused simply by generating fewer claims, evaluate error against coverage and retain hypothesis quantity and quality as outcomes. The supplied literature identifies hallucination and fabrication as problems but does not demonstrate that abstention solves them in scientific hypothesis generation.",
+            "supporting_evidence": [
+              "The 2024 study, \u201cAI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content,\u201d identifies unfounded fabrication and factual errors as categories of distorted AI-generated information.",
+              "The 2025 survey, \u201cSiren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models,\u201d characterizes hallucinations as content that can diverge from input, context, or established knowledge and surveys mitigation research."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not establish that abstention or uncertainty qualification reduces fabricated specificity in scientific hypothesis generation.",
+              "Broad or excessive abstention could reduce the number, detail, or usefulness of hypotheses, particularly when evidence is sparse but still permits a worthwhile conjecture.",
+              "An apparent reduction in false details may result from lower claim coverage or fewer hypotheses rather than improved reliability of the claims that remain."
+            ],
+            "testable_prediction": "Construct prompt dossiers whose factual details have been independently classified in advance as supported, contradicted, or unresolved by a reference panel. Randomize prompts to (A) local abstention/qualification instructions, allowing unresolved factual details to be omitted or marked unresolved while permitting labeled conjectures, or (B) instructions requiring a definite factual response. Hold model, retrieval, and output structure constant and impose the same target length and hypothesis-count range. Blinded raters should classify each factual assertion using the pre-registered dossier-based criteria; explicitly labeled conjectures and predictions are scored separately. Measure unsupported or contradicted factual assertions per 100 factual assertions, selective risk (the fraction of asserted factual details that are unsupported or contradicted) at matched factual-claim coverage, factual-claim coverage, abstention rate, and hypothesis count. Also score testability and expert-rated usefulness. The prediction is lower selective risk in condition A, without a material reduction in testable hypotheses or usefulness; report any trade-off rather than treating fewer assertions alone as evidence of improvement.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

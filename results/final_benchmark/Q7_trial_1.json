@@ -1,0 +1,876 @@
+{
+  "question_id": "Q7",
+  "research_goal": "How should LLMs handle contradictory scientific evidence?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4417088765",
+      "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents",
+      "abstract": "As scientific research becomes increasingly complex, innovative tools are needed to manage vast data, facilitate interdisciplinary collaboration, and accelerate discovery. Large language models (LLMs) are now evolving into LLM-based scientific agents that automate critical tasks ranging from hypothesis generation and experiment design to data analysis and simulation. Unlike general-purpose LLMs, these specialized agents integrate domain-specific knowledge, advanced tool sets, and robust validation mechanisms, enabling them to handle complex data types, ensure reproducibility, and drive scientific breakthroughs. This survey provides a focused review of the architectures, design, benchmarks, applications, and ethical considerations surrounding LLM-based scientific agents. We highlight why they differ from general agents and the ways in which they advance research across various scientific fields. By examining their development and challenges, this survey offers a comprehensive roadmap for researchers and practitioners to harness these agents for more efficient, reliable, and ethically sound scientific discovery.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2503.24047",
+      "cited_by_count": 181
+    },
+    {
+      "id": "https://openalex.org/W4405253355",
+      "title": "LLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods",
+      "abstract": "The rapid advancement of Large Language Models (LLMs) has driven their expanding application across various fields. One of the most promising applications is their role as evaluators based on natural language responses, referred to as ''LLMs-as-judges''. This framework has attracted growing attention from both academia and industry due to their excellent effectiveness, ability to generalize across tasks, and interpretability in the form of natural language. This paper presents a comprehensive survey of the LLMs-as-judges paradigm from five key perspectives: Functionality, Methodology, Applications, Meta-evaluation, and Limitations. We begin by providing a systematic definition of LLMs-as-Judges and introduce their functionality (Why use LLM judges?). Then we address methodology to construct an evaluation system with LLMs (How to use LLM judges?). Additionally, we investigate the potential domains for their application (Where to use LLM judges?) and discuss methods for evaluating them in various contexts (How to evaluate LLM judges?). Finally, we provide a detailed analysis of the limitations of LLM judges and discuss potential future directions. Through a structured and comprehensive analysis, we aim aims to provide insights on the development and application of LLMs-as-judges in both research and practice. We will continue to maintain the relevant resource list at https://github.com/CSHaitao/Awesome-LLMs-as-Judges.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2412.05579",
+      "cited_by_count": 941
+    },
+    {
+      "id": "https://openalex.org/W4402671039",
+      "title": "How Johnny Can Persuade LLMs to Jailbreak Them: Rethinking Persuasion to Challenge AI Safety by Humanizing LLMs",
+      "abstract": "Most traditional AI safety research views models as machines and centers on algorithm-focused attacks developed by security experts. As large language models (LLMs) become increasingly common and competent, non-expert users can also impose risks during daily interactions. Observing this, we shift the perspective, by treating LLMs as human-like communicators to examine the interplay between everyday language interaction and AI safety. Specifically, we study how to persuade LLMs to jailbreak them. First, we propose a persuasion taxonomy derived from decades of social science research. Then, we apply the taxonomy to automatically generate persuasive adversarial prompts (PAP) to jailbreak LLMs. Results show that persuasion significantly increases the jailbreak risk across all risk categories: PAP consistently achieves an attack success rate of over 92% on Llama-2-7b-Chat, GPT-3.5, and GPT-4 in 10 trials, surpassing recent algorithm-focused attacks. On the defense side, we explore various mechanisms against PAP, find a significant gap in existing defenses, and advocate for more fundamental solutions for AI safety.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.acl-long.773",
+      "cited_by_count": 942
+    },
+    {
+      "id": "https://openalex.org/W7161678091",
+      "title": "Reconciling Contradictory Views on the Effectiveness of SFT in LLMs: An Interaction Perspective",
+      "abstract": "This paper explores a scientific question in supervised fine-tuning (SFT): why SFT is broadly effective for small-scale deep neural networks, yet can produce inconsistent or even detrimental effects when applied to large language models (LLMs). Recent advances in interaction-based explanations suggest that interactions between words/tokens provide a faithful metric for quantifying the inference patterns encoded by LLMs. We find that the evolution of interactions during SFT can effectively explain the inconsistent effectiveness of SFT for LLMs. Specifically, we find that (1) SFT primarily removes noise-like interactions, while rarely acquiring reliable new interactions. (2) This denoising stage is extremely brief, after which continued fine-tuning tends to introduce overfitted interactions. We validate these findings across multiple LLMs and datasets. Our findings provide new insights into early stopping and offer practical guidance for LLM training.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2605.17967",
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7163676492",
+      "title": "SHALA-LLM: Smartly Handling Ambiguous Labels in Aligning LLMs",
+      "abstract": "Many human-centered tasks, including natural language inference (NLI) and emotion recognition (ER), have multiple plausible interpretations, leading to label ambiguity and challenging disagreements across human annotators. As LLMs are increasingly deployed in real-world settings, faithfully modeling such ambiguity is essential to identify contested inputs, preserve variability in ambiguous cases, and capture the full distribution of human judgments. Yet, existing LLM alignment approaches have predominantly assumed a single correct label, excluding annotator disagreement during optimization. Instead of treating this ambiguity as noise, we show how to treat it as information that improves model behavior through a new algorithm called SMARTLY HANDLING AMBIGUOUS LABELS IN ALIGNING LLMS (SHALA-LLM). This reinforcement learning framework provides a new way for LLMs to learn directly from annotator distributions while dynamically prioritizing highly ambiguous samples during optimization. Experiments on ambiguity-sensitive NLI and ER benchmarks, including ChaosNLI, GoEmotions, and MSP-Podcast, demonstrate that SHALA-LLM improves agreement with annotator label distributions, e.g. on ChaosNLI, it reduces Jensen-Shannon Distance by up to 62.1%. At the same time, SHALA-LLM improves F1 by up to 16.7%, showing that modeling annotator disagreement can also strengthen classification performance.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2606.05376",
+      "cited_by_count": 3
+    }
+  ],
+  "records": [
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2R",
+        "title": "Evidence-weighted synthesis prompts reduce unsupported certainty without creating false balance",
+        "description": "For scientific dossiers in which findings or interpretations conflict, prompting an LLM to identify the leading interpretations, trace supporting and limiting evidence for each, compare evidence strength, and give a scoped conclusion will produce summaries that better reflect the dossier than a prompt requesting only one conclusion, without increasing false balance.",
+        "reasoning": "The prior hypothesis risked treating expert disagreement as a proxy for scientific truth and did not clearly separate faithful representation from false balance. The revised claim treats expert ratings as one fallible evaluation reference and assesses evidence attribution, relative-support judgments, and false balance separately. The supplied SHALA-LLM abstract reports better agreement with annotator judgment distributions on ambiguity-sensitive NLI and emotion-recognition tasks, which offers indirect motivation for preserving ambiguity; it does not establish transfer to scientific synthesis or justify equal weighting of interpretations.",
+        "supporting_evidence": [
+          "The supplied SHALA-LLM abstract reports improved agreement with annotator judgment distributions on its stated ambiguity-sensitive benchmarks when ambiguity is modeled rather than reduced to one label; this is indirect evidence only.",
+          "The supplied survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods,\u201d discusses limitations of LLM judges, supporting the use of independent human assessment rather than model self-evaluation."
+        ],
+        "contradictory_evidence": [
+          "The supplied SHALA-LLM results concern NLI and emotion-recognition benchmarks, not scientific evidence synthesis.",
+          "Presenting multiple interpretations may create false balance where evidence strongly favors one view, and reviewers can disagree because of differences in expertise or interpretation."
+        ],
+        "testable_prediction": "Select scientific dossiers that include both substantial expert disagreement and relatively asymmetric evidence, and have independent reviewers rate, with reasons, whether summaries accurately represent claims and source support, characterize relative evidential strength, and create false balance. Compare outputs from the same model and source set under (a) a single-conclusion prompt and (b) an evidence-weighted prompt requiring competing interpretations, evidence for and against each, and a scoped conclusion; hold response-length limits constant. The evidence-weighted condition is predicted to improve reviewer-rated fidelity to the dossier and claim-to-source accuracy, especially on contested dossiers, while not increasing false-balance ratings on asymmetric-evidence dossiers. Analyze those outcome dimensions separately and report reviewer disagreement; do not interpret reviewer consensus as definitive scientific ground truth.",
+        "elo_rating": 1000.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is partly supported by SHALA-LLM evidence showing benefits of modeling ambiguity, but that research is outside scientific synthesis. The test involves human reviewers which is clear but needs careful design. The experiment seems feasible given existing LLM methods and human review. Reasoning is mostly clear, linking ambiguity modeling improvements to synthesis quality without increasing false balance, acknowledging remaining uncertainties."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Study-level provenance and context improve LLM handling of apparent contradictions",
+        "description": "LLMs will distinguish genuine scientific disagreement from differences in study context more accurately when evidence is represented as structured, study-level records\u2014including population, intervention or exposure, outcome, methods, and uncertainty\u2014rather than as an undifferentiated collection of prose claims.",
+        "reasoning": "Contradictory findings may reflect differences in study design or scope rather than incompatible conclusions about the same conditions. The retrieved survey emphasizes validation and reproducibility as needs for scientific agents, while the literature on ambiguous labels suggests that collapsing disagreement into one answer can discard useful information. It is plausible, but not established by the retrieved evidence, that making provenance and context explicit will help an LLM compare like with like.",
+        "supporting_evidence": [
+          "The 2025 survey describes validation mechanisms, domain-specific knowledge, and reproducibility as important aspects of LLM-based scientific agents.",
+          "The SHALA-LLM abstract reports that preserving ambiguity in annotator judgments can improve agreement with their distributions; this supports preserving distinctions in evidence, though it does not directly test scientific study synthesis."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not directly compare structured study-level evidence with prose-only evidence for resolving scientific contradictions.",
+          "Structured metadata may be incomplete, inconsistent, or incorrectly extracted, and could therefore introduce errors rather than resolve disagreement."
+        ],
+        "testable_prediction": "On a benchmark of evidence reviews with known study populations, methods, and outcomes, an LLM given structured study-level records will more accurately identify whether findings conflict under comparable conditions, and will make fewer unsupported global claims, than the same LLM given the same evidence as unstructured prose. The advantage should be largest when contradictory results arise from differing populations or methods.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Grounding is moderate: it aligns with the idea that structured context aids validation and ambiguity preservation, but no direct evidence. Testability is reasonable with defined benchmarks but needs explicit structured data and unstructured data comparisons. Feasible given current capabilities of LLMs and datasets. Reasoning is logical, but assumes without direct proof that structured records improve handling contradictions."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1R",
+        "title": "Verified study-comparison tables improve classification of apparent scientific conflicts",
+        "description": "For dossiers containing studies with apparently conflicting findings, an LLM given a source-linked table of verified study characteristics will more accurately distinguish direct disagreement from differences that may reflect study context or from cases that remain indeterminate than an LLM given the same facts and links in prose.",
+        "reasoning": "The prior version did not specify how to distinguish a genuine contradiction from a merely plausible contextual explanation, and could conflate better formatting with access to more information. A controlled comparison can isolate the effect of representation by holding verified facts, source links, model, and output requirements constant. The supplied scientific-agents survey motivates attention to validation and reproducibility, but does not show that tables improve evidence synthesis; the proposal is therefore a testable design hypothesis, not an established result. Contextual differences should not be treated as proof that they caused the conflicting findings.",
+        "supporting_evidence": [
+          "The supplied survey, \u201cTowards Scientific Intelligence: A Survey of LLM-based Scientific Agents,\u201d identifies validation and reproducibility as concerns for scientific agents; this motivates testing source traceability, but does not directly support a benefit from tables.",
+          "The supplied survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods,\u201d discusses limitations of LLM-based evaluation, motivating assessment by independent human reviewers."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly evaluate study-comparison tables or LLM classification of scientific conflicts.",
+          "Tables may omit relevant characteristics, encode uncertain extraction as fact, or make contextual differences appear explanatory; formatting may not help when the underlying evidence is ambiguous."
+        ],
+        "testable_prediction": "Construct a preregistered set of scientific dossiers with conflicting reported findings. Have independent domain reviewers, blinded to model outputs and condition, apply a rubric to classify each dossier as direct disagreement, potentially context-dependent difference, or indeterminate; document disagreements and use a prespecified adjudication procedure. Give the same model the same verified facts and source links either as a table or as prose, with matched output instructions and comparable input/output limits. Compare classification agreement with the adjudicated reference, source-claim attribution accuracy, and unwarranted claims that a study characteristic explains the conflict. The table condition is predicted to improve classification agreement and attribution accuracy without increasing unwarranted causal explanations. Report reviewer disagreement and indeterminate cases rather than treating the adjudicated labels as unquestionable truth.",
+        "elo_rating": 1000.0,
+        "generation": 5
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Hypothesis is grounded moderately in survey evidence motivating validation and reproducibility, though tables specifically are not studied. Testability is strong: controlled preregistered design with blinded reviewers and matched inputs. Feasibility is good leveraging existing data and LLMs. Reasoning is clear about isolating effects of tables on classification accuracy, clearly distinguishing this from data quantity."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Quality-weighted study-level reporting improves evidence-state calibration without hiding disagreement",
+        "description": "When studies reach conflicting conclusions, an LLM that reports study-linked claims alongside an explicit, quality- and relevance-aware evidence appraisal will better communicate the current evidence state than one forced to give a single unqualified answer. The output should distinguish findings, uncertainty, and evidence limitations; it should not treat the number of studies or a distribution over claims as a substitute for assessing study quality.",
+        "reasoning": "A structured account can make disagreement visible, but structure alone does not ensure calibration or appropriate weighting. The hypothesis therefore tests a specific, quality-aware reporting procedure against a forced-answer baseline and evaluates factual accuracy and evidence appraisal as well as uncertainty. Expert assessments are an imperfect reference, so the evaluation should use independently obtained ratings, retain their dispersion, and assess agreement with the panel rather than assume a unique expert probability distribution.",
+        "supporting_evidence": [
+          "The 2024 survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods\u201d (doi:10.48550/arxiv.2412.05579), reviews limitations and meta-evaluation of LLM judges. This supports caution in relying on a single model judgment, but does not directly test scientific evidence synthesis.",
+          "SHALA-LLM (2026; doi:10.48550/arxiv.2606.05376) reports improved agreement with human label distributions on ambiguity-sensitive classification benchmarks. This is an analogy about preserving disagreement, not evidence that annotator distributions transfer to weighting scientific studies."
+        ],
+        "contradictory_evidence": [
+          "Human-label ambiguity differs from study disagreement: scientific findings require appraisal of relevance, sample size, bias, and design, so preserving disagreement alone may mislead.",
+          "A detailed or cautious answer can still misstate findings or give undue prominence to weak evidence; the supplied literature does not directly establish that structured reporting improves calibration."
+        ],
+        "testable_prediction": "Create a preregistered set of scientific questions with conflicting study results, including clear-consensus and genuinely uncertain cases. A blinded expert panel independently rates the certainty of the overall evidence on a fixed ordinal scale, identifies relevant limitations, and records study-level relevance and quality judgments; report panel dispersion rather than converting it to a single assumed probability target. Compare a structured-output condition (study-linked results, explicit quality/relevance appraisal, and a certainty rating) with a forced single-answer condition, keeping model, evidence packet, and response-length budget fixed. Measure ordinal calibration error against panel ratings, the fraction of high-confidence claims contradicted by the evidence packet, extraction accuracy for study findings, and accuracy of identifying higher-quality or more relevant evidence under the panel rubric. The prediction is that structured output improves calibration and reduces high-confidence unsupported claims without reducing study-finding accuracy; it should not improve calibration by simply assigning equal weight to studies, and its benefit should be smaller on clear-consensus cases.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Grounding is moderate; literature supports caution with model judgments and preserving ambiguity but doesn't directly show quality weighting improves calibration. Testability involves expert panels and comparison conditions, which is well-specified. Feasibility is reasonable for such an expert assessment study. Reasoning clearly addresses potential caveats and the need for quality-aware evidence appraisal beyond mere structure."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Explicitly representing unresolved disagreement improves calibrated scientific answers",
+        "description": "When evidence remains inconsistent after accounting for study context, LLMs that present competing findings and calibrated uncertainty will produce better-calibrated scientific answers than LLMs prompted to provide a single synthesized conclusion.",
+        "reasoning": "Some disagreements may be genuine or unresolved with the available evidence. Forcing a single conclusion can hide the distribution of findings and make uncertainty difficult for users to assess. The retrieved work on ambiguous labels provides indirect motivation for treating disagreement as information rather than noise; applying this principle to scientific evidence is a testable extrapolation, not a result established by the provided literature.",
+        "supporting_evidence": [
+          "The SHALA-LLM abstract argues that annotator disagreement can contain useful information and reports improved agreement with annotator distributions when ambiguity is modeled.",
+          "The survey of LLM-based scientific agents identifies robust validation and reliable scientific workflows as important challenges."
+        ],
+        "contradictory_evidence": [
+          "The retrieved literature does not evaluate whether presenting competing scientific findings improves user calibration or answer quality.",
+          "More qualified answers could be less useful if uncertainty language is poorly calibrated or if evidence is actually strong enough to support a clear conclusion."
+        ],
+        "testable_prediction": "In a preregistered user study using evidence summaries with both concordant and genuinely conflicting findings, participants receiving LLM answers that enumerate the main competing results and state calibrated uncertainty will better estimate the strength and direction of the evidence than participants receiving single-conclusion answers, without a corresponding decrease in accuracy on concordant-evidence cases.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 3,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Limited direct grounding; related SHALA-LLM evidence supports treating disagreement as information but not scientific answer calibration. Testability through preregistered user studies is clear. Feasibility is plausible with appropriate participant recruitment and experimental design. Reasoning is sound\u2014presenting competing findings likely improves calibration, though risk of miscalibration is acknowledged."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Prespecified condition-aware synthesis improves judgments of study compatibility",
+        "description": "For scientific questions with apparently conflicting results, an LLM that extracts prespecified study characteristics and evaluates findings conditional on those characteristics will judge compatibility more accurately than an LLM producing an overall conclusion, provided both systems receive the same studies and use outputs matched for length and metadata availability. Conditional explanations should be limited to factors specified before evaluation, not inferred post hoc to reconcile results.",
+        "reasoning": "Population, intervention, outcome measurement, and study design can define contexts in which findings are comparable or differ meaningfully. The testable contribution is not the established practice of assessing heterogeneity itself, but whether an LLM can apply prespecified compatibility criteria reliably, and whether the benefit is due to conditional reasoning rather than simply extracting more information. Because compatibility can be graded and expert judgments can differ, the reference should retain individual expert ratings and their uncertainty rather than impose an unexplained binary gold label.",
+        "supporting_evidence": [
+          "The 2025 survey, \u201cTowards Scientific Intelligence: A Survey of LLM-based Scientific Agents\u201d (doi:10.48550/arxiv.2503.24047), describes domain knowledge and validation mechanisms as components of scientific agents; it does not directly test condition-aware synthesis.",
+          "The supplied literature contains no direct experimental evidence that condition-aware LLM synthesis improves scientific literature reviews. The mechanism is motivated by evidence-synthesis practice, not established here by the cited studies."
+        ],
+        "contradictory_evidence": [
+          "Differences in study conditions may be irrelevant, inadequately reported, or insufficient to account for inconsistent findings; condition-aware explanations could create spurious reconciliation.",
+          "The supplied survey is general and does not establish the effectiveness of this method, and compatibility judgments may remain disputed even among experts."
+        ],
+        "testable_prediction": "On a preregistered benchmark of study sets, independent domain experts will rate compatibility on an ordinal scale with written, prespecified criteria covering population, intervention, outcome measurement, and design; retain each expert\u2019s rating and report agreement. Compare (A) a condition-aware LLM prompted to extract and apply those criteria, (B) the same model given the extracted metadata but instructed to provide an unconditional synthesis, and (C) a length-matched unconditional baseline. Keep study texts, model, and token budgets fixed; separately score metadata extraction against the benchmark annotations. The prediction is that A will reduce ordinal disagreement with the panel aggregate and improve macro-F1 on benchmark cases explicitly labeled compatible, condition-dependent, or unresolved, relative to B and C, while not reducing factual claim accuracy on consistent-evidence cases. Test separately on cases where the prespecified factors do and do not distinguish study conditions.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 3,
+        "testability": 5,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Grounding is moderate based on survey describing scientific agents' capabilities, but no direct validation of condition-aware synthesis. Testability is strong with detailed preregistered benchmark and comparison conditions. Feasibility is good given existing methodologies; expert evaluations and metadata extraction are achievable. Reasoning clearly differentiates conditional evaluation from post hoc explanations, acknowledging expert disagreement and limitations."
+      },
+      "overall": 4
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1778,
+    "output_tokens": 949,
+    "elapsed_seconds": 8.33
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 15458,
+    "output_tokens": 7709,
+    "elapsed_seconds": 69.95
+  },
+  "iterative_usage": {
+    "calls": 6,
+    "input_tokens": 14998,
+    "output_tokens": 7524,
+    "elapsed_seconds": 59.99
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4444,
+    "output_tokens": 632,
+    "elapsed_seconds": 12.33
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H1",
+          "title": "Condition-aware evidence synthesis will outperform forced consensus",
+          "description": "When scientific studies appear to contradict one another, LLMs should first identify differences in population, intervention, measurement, and study design, then state conclusions conditionally rather than collapsing the findings into a single claim.",
+          "reasoning": "Apparent contradictions may reflect different conditions rather than mutually exclusive results. Organizing claims by the conditions under which they were observed could preserve valid findings and make the synthesis more scientifically informative. The survey of LLM-based scientific agents emphasizes domain-specific knowledge and validation mechanisms, which are compatible with structured, evidence-aware synthesis.",
+          "supporting_evidence": [
+            "The 2025 survey describes scientific agents as integrating domain-specific knowledge and robust validation mechanisms for complex research tasks.",
+            "The SHALA-LLM abstract reports that preserving multiple plausible human interpretations as a distribution can be preferable to assuming a single correct label; by analogy, an evidence synthesis need not force a single conclusion when findings may depend on context."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not directly test condition-aware synthesis of contradictory scientific studies.",
+            "Differences in study conditions may be unreported or too small to explain a genuine conflict, and extracting them reliably may be difficult for an LLM."
+          ],
+          "testable_prediction": "On a benchmark of scientific question\u2013study pairs with known design and population differences, LLMs prompted or trained to extract and condition conclusions on these factors will more accurately identify when findings are compatible than LLMs instructed to produce one overall conclusion, without reducing factual accuracy on consistent-evidence cases.",
+          "elo_rating": 1031.263693206478,
+          "generation": 0
+        },
+        {
+          "id": "H2",
+          "title": "Representing evidential disagreement explicitly will reduce overconfident conclusions",
+          "description": "LLMs should represent conflicting findings as a structured distribution or set of study-level claims, with uncertainty, rather than selecting one finding as the definitive answer whenever the literature is divided.",
+          "reasoning": "A system that retains the extent and structure of disagreement can communicate what is supported, contested, or unknown without concealing minority evidence. The SHALA-LLM abstract provides relevant, though indirect, evidence that modeling distributions of judgments rather than imposing a single label can improve agreement with the underlying distribution. The LLMs-as-judges survey also identifies limitations of LLM evaluators, suggesting caution about treating a model's single judgment as authoritative.",
+          "supporting_evidence": [
+            "The SHALA-LLM abstract argues that annotator disagreement can be informative and reports improved agreement with annotator label distributions on ambiguity-sensitive benchmarks.",
+            "The LLMs-as-judges survey reviews limitations and meta-evaluation of LLM-based judgments, relevant to avoiding unqualified reliance on one model-selected conclusion."
+          ],
+          "contradictory_evidence": [
+            "The cited ambiguity work concerns human labels, not scientific evidence, so its results may not transfer to weighing studies with different rigor or relevance.",
+            "A distribution over claims can be misleading if it treats low-quality and high-quality evidence equally or obscures a clear consensus."
+          ],
+          "testable_prediction": "For questions with deliberately conflicting study results, systems that output study-linked claims and calibrated uncertainty will have lower overconfidence and better calibration against expert assessments of the evidence state than systems required to give one unqualified answer; this advantage should be largest when expert assessments indicate genuine uncertainty.",
+          "elo_rating": 1000.0339081301692,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Evidence conflicts should trigger targeted validation or experiment proposals",
+          "description": "When an LLM detects a consequential contradiction that cannot be resolved from available study metadata, it should identify what information or experiment would discriminate among explanations, and avoid presenting a definitive synthesis until that check is performed.",
+          "reasoning": "Scientific-agent systems are described in the retrieved survey as using tools and validation mechanisms for tasks including experiment design and data analysis. This suggests that handling contradictions can be framed as an iterative research task, not only a text-generation task. However, whether LLMs can reliably choose useful discriminating tests remains an empirical question.",
+          "supporting_evidence": [
+            "The 2025 survey describes LLM-based scientific agents as supporting hypothesis generation, experiment design, data analysis, and validation.",
+            "The survey presents reproducibility and robust validation as important features of scientific agents."
+          ],
+          "contradictory_evidence": [
+            "The retrieved survey abstract does not evaluate whether contradiction-triggered experiment proposals improve evidence synthesis.",
+            "Proposing a new experiment may be impractical or unnecessary when the conflict can be resolved by careful appraisal of existing evidence; LLM-generated proposals may also be infeasible or fail to distinguish explanations."
+          ],
+          "testable_prediction": "In benchmark cases where experts identify an unresolved conflict and specify a discriminating follow-up test, LLMs instructed to propose a test and state what outcomes would favor each explanation will produce more expert-rated informative recommendations and fewer unsupported definitive answers than LLMs asked only to summarize the literature.",
+          "elo_rating": 968.7023986633528,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H1",
+        "H2"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The proposed mechanism is scientifically reasonable: differences in population, intervention, measurement, and design can make apparently conflicting findings conditional rather than truly contradictory.",
+            "The prediction identifies a comparison condition\u2014cases with consistent evidence\u2014so it can test whether conditional synthesis has costs as well as benefits."
+          ],
+          "weaknesses": [
+            "The supporting evidence is indirect: a survey describing scientific agents and work on human-label distributions do not establish that condition-aware synthesis improves literature reviews.",
+            "\u201cMore accurately identify when findings are compatible\u201d needs a defined reference standard; expert judgments may themselves disagree, and compatibility is not always a binary property.",
+            "Improvement could result from prompting models to extract more metadata or provide more detailed answers, rather than from conditional synthesis specifically."
+          ],
+          "plausibility_score": 7.0,
+          "novelty_score": 3.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The hypothesis is close to established practices in evidence synthesis, including subgroup analysis, effect-modifier assessment, and structured appraisal of study heterogeneity; novelty is primarily its application to LLM behavior.",
+            "The cited sources are described without enough bibliographic or methodological detail to verify the specific claims, and neither directly tests this hypothesis.",
+            "Study-condition differences may be post hoc explanations for inconsistency; the proposed approach could encourage spurious reconciliation unless factors and decision criteria are specified in advance."
+          ],
+          "recommendation": "Plausible and testable as an LLM evaluation question, but the evidence offered is analogical and the novelty is limited. Require a prespecified benchmark, transparent compatibility criteria, and controls for added prompting or answer length before treating a positive result as support."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The hypothesis addresses a real failure mode: a single unqualified answer can conceal disagreement and uncertainty in the underlying evidence.",
+            "The proposed comparison with expert assessments and calibration is more informative than evaluating answer preference alone.",
+            "The description acknowledges important boundary conditions, including evidence quality and cases with clear consensus."
+          ],
+          "weaknesses": [
+            "Representing disagreement as a distribution or set of claims does not itself ensure that uncertainty is calibrated or that evidence is weighted appropriately.",
+            "\u201cLower overconfidence\u201d and \u201cbetter calibration\u201d require operational definitions, and expert assessments are an imperfect reference that may not provide a unique target distribution.",
+            "A structured output may appear more cautious while still misrepresenting the evidence, for example by giving equal weight to studies with very different rigor."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 3.0,
+          "testability_score": 7.0,
+          "major_concerns": [
+            "The analogy to distributions over annotator labels is weak: annotator disagreement and disagreement among studies differ in how reliability, sample size, bias, and relevance should affect conclusions.",
+            "The hypothesis overlaps substantially with established uncertainty communication and evidence-grading practices; the distinct contribution is not clearly specified.",
+            "The cited survey and abstract are not bibliographically identified here, and the stated evidence does not directly demonstrate effects on scientific synthesis."
+          ],
+          "recommendation": "Worth testing, but do not infer improved scientific judgment from more explicit uncertainty alone. The evaluation must assess evidence weighting and factual accuracy as well as calibration, using clearly specified expert criteria and consensus cases."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The hypothesis recognizes that some conflicts cannot be resolved from available reports and that a discriminating check may be more useful than a premature conclusion.",
+            "The prediction includes expert-rated informativeness and unsupported definitive answers, making it possible to evaluate more than surface plausibility.",
+            "The description explicitly acknowledges feasibility and necessity as limitations."
+          ],
+          "weaknesses": [
+            "The supporting evidence only establishes that scientific-agent systems may perform experiment design and validation; it does not show that contradiction-triggered proposals improve synthesis.",
+            "The claim that a system should avoid a definitive synthesis until a check is performed is too strong: existing evidence may support a qualified conclusion even when uncertainty remains, and new experiments can be unnecessary or unethical.",
+            "Expert ratings of informativeness may reward elaborate proposals that are infeasible, costly, or not genuinely discriminating."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 4.0,
+          "testability_score": 6.0,
+          "major_concerns": [
+            "The hypothesis bundles several behaviors\u2014detecting consequential conflicts, deciding existing evidence is insufficient, selecting a test, and calibrating the conclusion\u2014so a successful or failed result may not identify which component matters.",
+            "No criterion is given for when a conflict is consequential or when a proposed test is sufficiently discriminating; these choices could make benchmark outcomes subjective.",
+            "The sources are described only at a high level and provide no direct evidence for the central causal claim."
+          ],
+          "recommendation": "Treat this as a tentative research-assistance hypothesis rather than a general rule for synthesis. Test proposal quality against feasibility, cost, ethical constraints, and discrimination among explicit alternatives, and do not equate proposing an experiment with resolving a conflict."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.68,
+          "explanation": "Both address how LLMs should respond to conflicting scientific findings instead of forcing a single definitive conclusion. H1 emphasizes explaining conflicts through study conditions and making conditional claims; H2 emphasizes explicitly representing the disagreement and uncertainty."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.46,
+          "explanation": "Both call for examining unresolved contradictions rather than flattening them into a consensus. H1 focuses on contextualizing differences and qualifying conclusions, whereas H3 focuses on proposing targeted checks or experiments when metadata cannot resolve the conflict."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.55,
+          "explanation": "Both discourage definitive answers when evidence conflicts and preserve uncertainty. H2 does so by representing the conflicting evidence explicitly; H3 goes further by identifying validation or experiments that could distinguish among explanations."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Prespecified condition-aware synthesis improves judgments of study compatibility",
+          "description": "For scientific questions with apparently conflicting results, an LLM that extracts prespecified study characteristics and evaluates findings conditional on those characteristics will judge compatibility more accurately than an LLM producing an overall conclusion, provided both systems receive the same studies and use outputs matched for length and metadata availability. Conditional explanations should be limited to factors specified before evaluation, not inferred post hoc to reconcile results.",
+          "reasoning": "Population, intervention, outcome measurement, and study design can define contexts in which findings are comparable or differ meaningfully. The testable contribution is not the established practice of assessing heterogeneity itself, but whether an LLM can apply prespecified compatibility criteria reliably, and whether the benefit is due to conditional reasoning rather than simply extracting more information. Because compatibility can be graded and expert judgments can differ, the reference should retain individual expert ratings and their uncertainty rather than impose an unexplained binary gold label.",
+          "supporting_evidence": [
+            "The 2025 survey, \u201cTowards Scientific Intelligence: A Survey of LLM-based Scientific Agents\u201d (doi:10.48550/arxiv.2503.24047), describes domain knowledge and validation mechanisms as components of scientific agents; it does not directly test condition-aware synthesis.",
+            "The supplied literature contains no direct experimental evidence that condition-aware LLM synthesis improves scientific literature reviews. The mechanism is motivated by evidence-synthesis practice, not established here by the cited studies."
+          ],
+          "contradictory_evidence": [
+            "Differences in study conditions may be irrelevant, inadequately reported, or insufficient to account for inconsistent findings; condition-aware explanations could create spurious reconciliation.",
+            "The supplied survey is general and does not establish the effectiveness of this method, and compatibility judgments may remain disputed even among experts."
+          ],
+          "testable_prediction": "On a preregistered benchmark of study sets, independent domain experts will rate compatibility on an ordinal scale with written, prespecified criteria covering population, intervention, outcome measurement, and design; retain each expert\u2019s rating and report agreement. Compare (A) a condition-aware LLM prompted to extract and apply those criteria, (B) the same model given the extracted metadata but instructed to provide an unconditional synthesis, and (C) a length-matched unconditional baseline. Keep study texts, model, and token budgets fixed; separately score metadata extraction against the benchmark annotations. The prediction is that A will reduce ordinal disagreement with the panel aggregate and improve macro-F1 on benchmark cases explicitly labeled compatible, condition-dependent, or unresolved, relative to B and C, while not reducing factual claim accuracy on consistent-evidence cases. Test separately on cases where the prespecified factors do and do not distinguish study conditions.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Quality-weighted study-level reporting improves evidence-state calibration without hiding disagreement",
+          "description": "When studies reach conflicting conclusions, an LLM that reports study-linked claims alongside an explicit, quality- and relevance-aware evidence appraisal will better communicate the current evidence state than one forced to give a single unqualified answer. The output should distinguish findings, uncertainty, and evidence limitations; it should not treat the number of studies or a distribution over claims as a substitute for assessing study quality.",
+          "reasoning": "A structured account can make disagreement visible, but structure alone does not ensure calibration or appropriate weighting. The hypothesis therefore tests a specific, quality-aware reporting procedure against a forced-answer baseline and evaluates factual accuracy and evidence appraisal as well as uncertainty. Expert assessments are an imperfect reference, so the evaluation should use independently obtained ratings, retain their dispersion, and assess agreement with the panel rather than assume a unique expert probability distribution.",
+          "supporting_evidence": [
+            "The 2024 survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods\u201d (doi:10.48550/arxiv.2412.05579), reviews limitations and meta-evaluation of LLM judges. This supports caution in relying on a single model judgment, but does not directly test scientific evidence synthesis.",
+            "SHALA-LLM (2026; doi:10.48550/arxiv.2606.05376) reports improved agreement with human label distributions on ambiguity-sensitive classification benchmarks. This is an analogy about preserving disagreement, not evidence that annotator distributions transfer to weighting scientific studies."
+          ],
+          "contradictory_evidence": [
+            "Human-label ambiguity differs from study disagreement: scientific findings require appraisal of relevance, sample size, bias, and design, so preserving disagreement alone may mislead.",
+            "A detailed or cautious answer can still misstate findings or give undue prominence to weak evidence; the supplied literature does not directly establish that structured reporting improves calibration."
+          ],
+          "testable_prediction": "Create a preregistered set of scientific questions with conflicting study results, including clear-consensus and genuinely uncertain cases. A blinded expert panel independently rates the certainty of the overall evidence on a fixed ordinal scale, identifies relevant limitations, and records study-level relevance and quality judgments; report panel dispersion rather than converting it to a single assumed probability target. Compare a structured-output condition (study-linked results, explicit quality/relevance appraisal, and a certainty rating) with a forced single-answer condition, keeping model, evidence packet, and response-length budget fixed. Measure ordinal calibration error against panel ratings, the fraction of high-confidence claims contradicted by the evidence packet, extraction accuracy for study findings, and accuracy of identifying higher-quality or more relevant evidence under the panel rubric. The prediction is that structured output improves calibration and reduces high-confidence unsupported claims without reducing study-finding accuracy; it should not improve calibration by simply assigning equal weight to studies, and its benefit should be smaller on clear-consensus cases.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How should LLMs handle contradictory scientific evidence?",
+    "hypotheses": [
+      {
+        "id": "E1_1",
+        "title": "Prespecified condition-aware synthesis improves judgments of study compatibility",
+        "description": "For scientific questions with apparently conflicting results, an LLM that extracts prespecified study characteristics and evaluates findings conditional on those characteristics will judge compatibility more accurately than an LLM producing an overall conclusion, provided both systems receive the same studies and use outputs matched for length and metadata availability. Conditional explanations should be limited to factors specified before evaluation, not inferred post hoc to reconcile results.",
+        "reasoning": "Population, intervention, outcome measurement, and study design can define contexts in which findings are comparable or differ meaningfully. The testable contribution is not the established practice of assessing heterogeneity itself, but whether an LLM can apply prespecified compatibility criteria reliably, and whether the benefit is due to conditional reasoning rather than simply extracting more information. Because compatibility can be graded and expert judgments can differ, the reference should retain individual expert ratings and their uncertainty rather than impose an unexplained binary gold label.",
+        "supporting_evidence": [
+          "The 2025 survey, \u201cTowards Scientific Intelligence: A Survey of LLM-based Scientific Agents\u201d (doi:10.48550/arxiv.2503.24047), describes domain knowledge and validation mechanisms as components of scientific agents; it does not directly test condition-aware synthesis.",
+          "The supplied literature contains no direct experimental evidence that condition-aware LLM synthesis improves scientific literature reviews. The mechanism is motivated by evidence-synthesis practice, not established here by the cited studies."
+        ],
+        "contradictory_evidence": [
+          "Differences in study conditions may be irrelevant, inadequately reported, or insufficient to account for inconsistent findings; condition-aware explanations could create spurious reconciliation.",
+          "The supplied survey is general and does not establish the effectiveness of this method, and compatibility judgments may remain disputed even among experts."
+        ],
+        "testable_prediction": "On a preregistered benchmark of study sets, independent domain experts will rate compatibility on an ordinal scale with written, prespecified criteria covering population, intervention, outcome measurement, and design; retain each expert\u2019s rating and report agreement. Compare (A) a condition-aware LLM prompted to extract and apply those criteria, (B) the same model given the extracted metadata but instructed to provide an unconditional synthesis, and (C) a length-matched unconditional baseline. Keep study texts, model, and token budgets fixed; separately score metadata extraction against the benchmark annotations. The prediction is that A will reduce ordinal disagreement with the panel aggregate and improve macro-F1 on benchmark cases explicitly labeled compatible, condition-dependent, or unresolved, relative to B and C, while not reducing factual claim accuracy on consistent-evidence cases. Test separately on cases where the prespecified factors do and do not distinguish study conditions.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_2",
+        "title": "Quality-weighted study-level reporting improves evidence-state calibration without hiding disagreement",
+        "description": "When studies reach conflicting conclusions, an LLM that reports study-linked claims alongside an explicit, quality- and relevance-aware evidence appraisal will better communicate the current evidence state than one forced to give a single unqualified answer. The output should distinguish findings, uncertainty, and evidence limitations; it should not treat the number of studies or a distribution over claims as a substitute for assessing study quality.",
+        "reasoning": "A structured account can make disagreement visible, but structure alone does not ensure calibration or appropriate weighting. The hypothesis therefore tests a specific, quality-aware reporting procedure against a forced-answer baseline and evaluates factual accuracy and evidence appraisal as well as uncertainty. Expert assessments are an imperfect reference, so the evaluation should use independently obtained ratings, retain their dispersion, and assess agreement with the panel rather than assume a unique expert probability distribution.",
+        "supporting_evidence": [
+          "The 2024 survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods\u201d (doi:10.48550/arxiv.2412.05579), reviews limitations and meta-evaluation of LLM judges. This supports caution in relying on a single model judgment, but does not directly test scientific evidence synthesis.",
+          "SHALA-LLM (2026; doi:10.48550/arxiv.2606.05376) reports improved agreement with human label distributions on ambiguity-sensitive classification benchmarks. This is an analogy about preserving disagreement, not evidence that annotator distributions transfer to weighting scientific studies."
+        ],
+        "contradictory_evidence": [
+          "Human-label ambiguity differs from study disagreement: scientific findings require appraisal of relevance, sample size, bias, and design, so preserving disagreement alone may mislead.",
+          "A detailed or cautious answer can still misstate findings or give undue prominence to weak evidence; the supplied literature does not directly establish that structured reporting improves calibration."
+        ],
+        "testable_prediction": "Create a preregistered set of scientific questions with conflicting study results, including clear-consensus and genuinely uncertain cases. A blinded expert panel independently rates the certainty of the overall evidence on a fixed ordinal scale, identifies relevant limitations, and records study-level relevance and quality judgments; report panel dispersion rather than converting it to a single assumed probability target. Compare a structured-output condition (study-linked results, explicit quality/relevance appraisal, and a certainty rating) with a forced single-answer condition, keeping model, evidence packet, and response-length budget fixed. Measure ordinal calibration error against panel ratings, the fraction of high-confidence claims contradicted by the evidence packet, extraction accuracy for study findings, and accuracy of identifying higher-quality or more relevant evidence under the panel rubric. The prediction is that structured output improves calibration and reduces high-confidence unsupported claims without reducing study-finding accuracy; it should not improve calibration by simply assigning equal weight to studies, and its benefit should be smaller on clear-consensus cases.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The proposed mechanism is scientifically reasonable: differences in population, intervention, measurement, and design can make apparently conflicting findings conditional rather than truly contradictory.",
+          "The prediction identifies a comparison condition\u2014cases with consistent evidence\u2014so it can test whether conditional synthesis has costs as well as benefits."
+        ],
+        "weaknesses": [
+          "The supporting evidence is indirect: a survey describing scientific agents and work on human-label distributions do not establish that condition-aware synthesis improves literature reviews.",
+          "\u201cMore accurately identify when findings are compatible\u201d needs a defined reference standard; expert judgments may themselves disagree, and compatibility is not always a binary property.",
+          "Improvement could result from prompting models to extract more metadata or provide more detailed answers, rather than from conditional synthesis specifically."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 3.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The hypothesis is close to established practices in evidence synthesis, including subgroup analysis, effect-modifier assessment, and structured appraisal of study heterogeneity; novelty is primarily its application to LLM behavior.",
+          "The cited sources are described without enough bibliographic or methodological detail to verify the specific claims, and neither directly tests this hypothesis.",
+          "Study-condition differences may be post hoc explanations for inconsistency; the proposed approach could encourage spurious reconciliation unless factors and decision criteria are specified in advance."
+        ],
+        "recommendation": "Plausible and testable as an LLM evaluation question, but the evidence offered is analogical and the novelty is limited. Require a prespecified benchmark, transparent compatibility criteria, and controls for added prompting or answer length before treating a positive result as support."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The hypothesis addresses a real failure mode: a single unqualified answer can conceal disagreement and uncertainty in the underlying evidence.",
+          "The proposed comparison with expert assessments and calibration is more informative than evaluating answer preference alone.",
+          "The description acknowledges important boundary conditions, including evidence quality and cases with clear consensus."
+        ],
+        "weaknesses": [
+          "Representing disagreement as a distribution or set of claims does not itself ensure that uncertainty is calibrated or that evidence is weighted appropriately.",
+          "\u201cLower overconfidence\u201d and \u201cbetter calibration\u201d require operational definitions, and expert assessments are an imperfect reference that may not provide a unique target distribution.",
+          "A structured output may appear more cautious while still misrepresenting the evidence, for example by giving equal weight to studies with very different rigor."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The analogy to distributions over annotator labels is weak: annotator disagreement and disagreement among studies differ in how reliability, sample size, bias, and relevance should affect conclusions.",
+          "The hypothesis overlaps substantially with established uncertainty communication and evidence-grading practices; the distinct contribution is not clearly specified.",
+          "The cited survey and abstract are not bibliographically identified here, and the stated evidence does not directly demonstrate effects on scientific synthesis."
+        ],
+        "recommendation": "Worth testing, but do not infer improved scientific judgment from more explicit uncertainty alone. The evaluation must assess evidence weighting and factual accuracy as well as calibration, using clearly specified expert criteria and consensus cases."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The hypothesis recognizes that some conflicts cannot be resolved from available reports and that a discriminating check may be more useful than a premature conclusion.",
+          "The prediction includes expert-rated informativeness and unsupported definitive answers, making it possible to evaluate more than surface plausibility.",
+          "The description explicitly acknowledges feasibility and necessity as limitations."
+        ],
+        "weaknesses": [
+          "The supporting evidence only establishes that scientific-agent systems may perform experiment design and validation; it does not show that contradiction-triggered proposals improve synthesis.",
+          "The claim that a system should avoid a definitive synthesis until a check is performed is too strong: existing evidence may support a qualified conclusion even when uncertainty remains, and new experiments can be unnecessary or unethical.",
+          "Expert ratings of informativeness may reward elaborate proposals that are infeasible, costly, or not genuinely discriminating."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 4.0,
+        "testability_score": 6.0,
+        "major_concerns": [
+          "The hypothesis bundles several behaviors\u2014detecting consequential conflicts, deciding existing evidence is insufficient, selecting a test, and calibrating the conclusion\u2014so a successful or failed result may not identify which component matters.",
+          "No criterion is given for when a conflict is consequential or when a proposed test is sufficiently discriminating; these choices could make benchmark outcomes subjective.",
+          "The sources are described only at a high level and provide no direct evidence for the central causal claim."
+        ],
+        "recommendation": "Treat this as a tentative research-assistance hypothesis rather than a general rule for synthesis. Test proposal quality against feasibility, cost, ethical constraints, and discrimination among explicit alternatives, and do not equate proposing an experiment with resolving a conflict."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The hypothesis is narrowly framed around whether prespecified conditional reasoning adds value, rather than claiming that heterogeneity assessment itself is novel.",
+          "The proposed comparison between condition-aware and unconditional systems receiving the same extracted metadata helps separate conditional reasoning from information access.",
+          "The plan to retain individual expert ratings and disagreement is more defensible than treating compatibility as an unambiguous binary label.",
+          "The benchmark and component-level metadata-extraction scoring make the claim realistically testable."
+        ],
+        "weaknesses": [
+          "The proposed expert-panel aggregate and macro-F1 labels are not fully specified and could impose arbitrary thresholds on inherently graded or disputed judgments.",
+          "Even with fixed study inputs and length budgets, prompting condition-aware reasoning may alter answer structure and attention; improvements would not uniquely establish the proposed mechanism.",
+          "Prespecified factors may be poorly reported, irrelevant, or insufficient to explain differences, and the hypothesis does not establish how often benchmark cases will permit meaningful conditional judgments.",
+          "The supporting evidence is explicitly indirect and supplies no empirical basis for expecting improved accuracy."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Compatibility is a construct with potentially substantial expert disagreement; comparisons to a panel aggregate may mistake conformity to the panel for accuracy.",
+          "The proposed outcome combines ordinal agreement and categorical macro-F1, whose labeling and aggregation procedures could materially affect results.",
+          "A benefit on constructed cases where factors distinguish conditions may not generalize to real evidence reviews, where relevant moderators are uncertain or unreported.",
+          "The cited survey supports only the broad motivation, not the claimed performance advantage."
+        ],
+        "recommendation": "Worth testing as a controlled benchmark study, but treat any gain as task- and benchmark-dependent. The hypothesis is plausible and testable, while its novelty and evidential support are moderate; preregistered outcome definitions and careful separation of metadata extraction from conditional inference are essential."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The hypothesis recognizes that visible disagreement alone is insufficient and explicitly requires appraisal of study quality and relevance.",
+          "It evaluates factual extraction and identification of stronger evidence alongside calibration, reducing the risk that cautious presentation is mistaken for better synthesis.",
+          "Retaining panel dispersion acknowledges that expert judgments are not a unique ground truth.",
+          "The proposed comparison is feasible and includes clear-consensus cases that can reveal whether the method helps only under uncertainty."
+        ],
+        "weaknesses": [
+          "The intervention bundles study-linked reporting, explicit quality appraisal, and certainty ratings, so a positive result would not identify which component caused it.",
+          "A structured answer may appear better calibrated simply because it expresses more caveats or avoids decisive claims; ordinal calibration against expert ratings may not distinguish genuine evidential calibration from stylistic caution.",
+          "The quality and relevance rubric may itself be contested, and the panel's assessment is not an independent gold standard for evidence quality.",
+          "The supporting evidence is indirect: neither cited work establishes that structured, quality-weighted scientific synthesis improves calibration.",
+          "The SHALA-LLM citation is dated 2026 and may be unverifiable or temporally inconsistent depending on the literature cutoff; its relevance is analogical even if accurate."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The forced-answer baseline may be disadvantaged by its output constraint, making any advantage attributable to permission to qualify an answer rather than quality-weighted study appraisal.",
+          "Ordinal ratings alone do not define calibration error; the conversion, scoring rule, and treatment of panel disagreement need to be justified to avoid arbitrary results.",
+          "Study quality and relevance judgments can be domain-specific and methodologically disputed, which weakens the proposed reference for evaluating whether the model weights evidence appropriately.",
+          "The hypothesis risks conflating better communication of uncertainty with more accurate conclusions; reducing high-confidence unsupported claims could be achieved by generic hedging."
+        ],
+        "recommendation": "A reasonable but not strongly novel experimental question. Testability is good, but the current comparison risks confounding output format with appraisal quality, and the evidence cited does not establish the predicted benefit. Interpret improvements cautiously unless the evaluation distinguishes substantive evidence weighting from generic caution."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4417088765",
+        "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents",
+        "abstract": "As scientific research becomes increasingly complex, innovative tools are needed to manage vast data, facilitate interdisciplinary collaboration, and accelerate discovery. Large language models (LLMs) are now evolving into LLM-based scientific agents that automate critical tasks ranging from hypothesis generation and experiment design to data analysis and simulation. Unlike general-purpose LLMs, these specialized agents integrate domain-specific knowledge, advanced tool sets, and robust validation mechanisms, enabling them to handle complex data types, ensure reproducibility, and drive scientific breakthroughs. This survey provides a focused review of the architectures, design, benchmarks, applications, and ethical considerations surrounding LLM-based scientific agents. We highlight why they differ from general agents and the ways in which they advance research across various scientific fields. By examining their development and challenges, this survey offers a comprehensive roadmap for researchers and practitioners to harness these agents for more efficient, reliable, and ethically sound scientific discovery.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.48550/arxiv.2503.24047",
+        "cited_by_count": 181
+      },
+      {
+        "id": "https://openalex.org/W4405253355",
+        "title": "LLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods",
+        "abstract": "The rapid advancement of Large Language Models (LLMs) has driven their expanding application across various fields. One of the most promising applications is their role as evaluators based on natural language responses, referred to as ''LLMs-as-judges''. This framework has attracted growing attention from both academia and industry due to their excellent effectiveness, ability to generalize across tasks, and interpretability in the form of natural language. This paper presents a comprehensive survey of the LLMs-as-judges paradigm from five key perspectives: Functionality, Methodology, Applications, Meta-evaluation, and Limitations. We begin by providing a systematic definition of LLMs-as-Judges and introduce their functionality (Why use LLM judges?). Then we address methodology to construct an evaluation system with LLMs (How to use LLM judges?). Additionally, we investigate the potential domains for their application (Where to use LLM judges?) and discuss methods for evaluating them in various contexts (How to evaluate LLM judges?). Finally, we provide a detailed analysis of the limitations of LLM judges and discuss potential future directions. Through a structured and comprehensive analysis, we aim aims to provide insights on the development and application of LLMs-as-judges in both research and practice. We will continue to maintain the relevant resource list at https://github.com/CSHaitao/Awesome-LLMs-as-Judges.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2412.05579",
+        "cited_by_count": 941
+      },
+      {
+        "id": "https://openalex.org/W4402671039",
+        "title": "How Johnny Can Persuade LLMs to Jailbreak Them: Rethinking Persuasion to Challenge AI Safety by Humanizing LLMs",
+        "abstract": "Most traditional AI safety research views models as machines and centers on algorithm-focused attacks developed by security experts. As large language models (LLMs) become increasingly common and competent, non-expert users can also impose risks during daily interactions. Observing this, we shift the perspective, by treating LLMs as human-like communicators to examine the interplay between everyday language interaction and AI safety. Specifically, we study how to persuade LLMs to jailbreak them. First, we propose a persuasion taxonomy derived from decades of social science research. Then, we apply the taxonomy to automatically generate persuasive adversarial prompts (PAP) to jailbreak LLMs. Results show that persuasion significantly increases the jailbreak risk across all risk categories: PAP consistently achieves an attack success rate of over 92% on Llama-2-7b-Chat, GPT-3.5, and GPT-4 in 10 trials, surpassing recent algorithm-focused attacks. On the defense side, we explore various mechanisms against PAP, find a significant gap in existing defenses, and advocate for more fundamental solutions for AI safety.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.18653/v1/2024.acl-long.773",
+        "cited_by_count": 942
+      },
+      {
+        "id": "https://openalex.org/W7161678091",
+        "title": "Reconciling Contradictory Views on the Effectiveness of SFT in LLMs: An Interaction Perspective",
+        "abstract": "This paper explores a scientific question in supervised fine-tuning (SFT): why SFT is broadly effective for small-scale deep neural networks, yet can produce inconsistent or even detrimental effects when applied to large language models (LLMs). Recent advances in interaction-based explanations suggest that interactions between words/tokens provide a faithful metric for quantifying the inference patterns encoded by LLMs. We find that the evolution of interactions during SFT can effectively explain the inconsistent effectiveness of SFT for LLMs. Specifically, we find that (1) SFT primarily removes noise-like interactions, while rarely acquiring reliable new interactions. (2) This denoising stage is extremely brief, after which continued fine-tuning tends to introduce overfitted interactions. We validate these findings across multiple LLMs and datasets. Our findings provide new insights into early stopping and offer practical guidance for LLM training.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2605.17967",
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W7163676492",
+        "title": "SHALA-LLM: Smartly Handling Ambiguous Labels in Aligning LLMs",
+        "abstract": "Many human-centered tasks, including natural language inference (NLI) and emotion recognition (ER), have multiple plausible interpretations, leading to label ambiguity and challenging disagreements across human annotators. As LLMs are increasingly deployed in real-world settings, faithfully modeling such ambiguity is essential to identify contested inputs, preserve variability in ambiguous cases, and capture the full distribution of human judgments. Yet, existing LLM alignment approaches have predominantly assumed a single correct label, excluding annotator disagreement during optimization. Instead of treating this ambiguity as noise, we show how to treat it as information that improves model behavior through a new algorithm called SMARTLY HANDLING AMBIGUOUS LABELS IN ALIGNING LLMS (SHALA-LLM). This reinforcement learning framework provides a new way for LLMs to learn directly from annotator distributions while dynamically prioritizing highly ambiguous samples during optimization. Experiments on ambiguity-sensitive NLI and ER benchmarks, including ChaosNLI, GoEmotions, and MSP-Podcast, demonstrate that SHALA-LLM improves agreement with annotator label distributions, e.g. on ChaosNLI, it reduces Jensen-Shannon Distance by up to 62.1%. At the same time, SHALA-LLM improves F1 by up to 16.7%, showing that modeling annotator disagreement can also strengthen classification performance.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2606.05376",
+        "cited_by_count": 3
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.68,
+        "explanation": "Both address how LLMs should respond to conflicting scientific findings instead of forcing a single definitive conclusion. H1 emphasizes explaining conflicts through study conditions and making conditional claims; H2 emphasizes explicitly representing the disagreement and uncertainty."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.46,
+        "explanation": "Both call for examining unresolved contradictions rather than flattening them into a consensus. H1 focuses on contextualizing differences and qualifying conclusions, whereas H3 focuses on proposing targeted checks or experiments when metadata cannot resolve the conflict."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.55,
+        "explanation": "Both discourage definitive answers when evidence conflicts and preserve uncertainty. H2 does so by representing the conflicting evidence explicitly; H3 goes further by identifying validation or experiments that could distinguish among explanations."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.58,
+        "explanation": "Both hypotheses propose structured LLM synthesis of conflicting scientific findings instead of an unqualified overall conclusion, aiming to improve how compatibility or the evidence state is judged. They differ in the main intervention: E1_1 conditions compatibility judgments on prespecified study characteristics, whereas E1_2 reports study-linked claims and explicitly appraises study quality, relevance, and uncertainty. These approaches are related but not equivalent."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how LLMs should synthesize and communicate scientific findings that appear to conflict.",
+      "leading_hypothesis_id": "E1_1",
+      "leading_hypothesis_summary": "LLMs may judge conflicting findings more accurately when they extract study characteristics specified in advance and assess compatibility conditional on those characteristics, rather than producing only an overall synthesis. The hypothesis is specifically about the added value of conditional reasoning, not about whether evidence synthesis should generally assess heterogeneity.",
+      "why_it_is_promising": [
+        "It targets a concrete failure mode: treating findings as directly contradictory when studies differ in prespecified features such as population, intervention, outcome measurement, or design.",
+        "Its proposed comparison can hold evidence and extracted metadata constant while varying whether the model reasons conditionally, helping separate that reasoning from simply having more information.",
+        "It guards against post hoc explanations by requiring factors and compatibility criteria to be specified before evaluation.",
+        "The evaluation can retain individual expert judgments and disagreement rather than assuming that compatibility always has a single, objective binary answer.",
+        "The hypothesis is directly testable and includes consistent-evidence cases, which can reveal whether conditional analysis helps in conflict cases while harming straightforward syntheses."
+      ],
+      "major_remaining_concerns": [
+        "The supporting rationale is plausible but indirect; the reviews identify no evidence directly establishing that LLM condition-aware synthesis improves scientific judgments.",
+        "Expert agreement is not a definitive ground truth. A panel aggregate may measure conformity to panel opinion rather than accuracy, and ordinal scales or categorical labels can impose arbitrary thresholds.",
+        "Even with matched inputs and length limits, prompting conditional reasoning may change attention or answer structure. A performance gain would not by itself isolate the proposed mechanism.",
+        "Relevant moderators may be unreported, poorly measured, or insufficient to explain differences. Results on benchmark cases with clear prespecified distinctions may not generalize to real reviews.",
+        "The approach could encourage spurious reconciliation if nominal study differences are treated as explanations without adequate evidence that they matter."
+      ],
+      "alternative_hypotheses": [
+        "E1_2: Study-linked reporting with explicit quality- and relevance-aware appraisal may communicate the evidence state better than a forced unqualified answer. This is a meaningful alternative, but its proposed intervention bundles reporting format, evidence appraisal, and certainty ratings, and risks rewarding generic caution.",
+        "A research-assistance alternative raised in the reviews is to have an LLM propose discriminating follow-up checks when important conflicts remain unresolved. This may be useful in some cases, but it should not replace a qualified synthesis of existing evidence, and feasibility, cost, ethics, and actual discriminative value would need evaluation."
+      ],
+      "unresolved_questions": [
+        "How should compatibility be defined and scored when expert judgments differ or when findings are partly compatible rather than simply compatible or incompatible?",
+        "Which study characteristics should be prespecified, by whom, and how should the evaluation handle omitted or inadequately reported moderators?",
+        "Does conditional reasoning improve substantive judgments, or does it mainly change answer presentation and direct attention to more metadata?",
+        "Do any benefits extend from constructed benchmark cases to real evidence reviews and domains with uncertain or disputed study-quality criteria?",
+        "How should a system distinguish genuine evidence-weighted caution from indiscriminate hedging?"
+      ],
+      "recommended_experiment": "Preregister a benchmark of scientific questions with conflicting findings, consistent findings, and cases where prespecified study characteristics do and do not distinguish conditions. Have independent domain experts define compatibility criteria in advance and provide individual ordinal judgments with written rationales; retain and report their dispersion rather than treating one panel score as unquestioned truth. Compare the same model and study materials in three conditions: (A) extract and apply the prespecified criteria conditionally, (B) receive the same extracted metadata but synthesize unconditionally, and (C) an unconditional baseline without that metadata. Match token budgets and response-length limits. Score metadata extraction separately, then assess compatibility judgments against the individual expert ratings, factual accuracy of study claims, and performance on consistent-evidence cases. Preregister any aggregation or categorical thresholds, and report how conclusions change under reasonable scoring choices. Treat any advantage as benchmark- and task-dependent unless it is also observed on a separately held-out set of real evidence-review cases.",
+      "overall_assessment": "E1_1 is the strongest overall research direction because it is comparatively focused, experimentally tractable, and designed to address the key risk of post hoc reconciliation. Its appeal is methodological rather than established: current materials do not demonstrate that it works, and novelty is mainly in evaluating this practice as LLM behavior. A controlled study could clarify whether conditional synthesis adds value beyond metadata access and structured output, but expert disagreement, benchmark construction, and generalization will remain central limitations. E1_2 is a worthwhile complementary line of inquiry, particularly for communication, but should be tested in a design that separates evidence appraisal from the mere permission to express uncertainty."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H1",
+            "title": "Condition-aware evidence synthesis will outperform forced consensus",
+            "description": "When scientific studies appear to contradict one another, LLMs should first identify differences in population, intervention, measurement, and study design, then state conclusions conditionally rather than collapsing the findings into a single claim.",
+            "reasoning": "Apparent contradictions may reflect different conditions rather than mutually exclusive results. Organizing claims by the conditions under which they were observed could preserve valid findings and make the synthesis more scientifically informative. The survey of LLM-based scientific agents emphasizes domain-specific knowledge and validation mechanisms, which are compatible with structured, evidence-aware synthesis.",
+            "supporting_evidence": [
+              "The 2025 survey describes scientific agents as integrating domain-specific knowledge and robust validation mechanisms for complex research tasks.",
+              "The SHALA-LLM abstract reports that preserving multiple plausible human interpretations as a distribution can be preferable to assuming a single correct label; by analogy, an evidence synthesis need not force a single conclusion when findings may depend on context."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not directly test condition-aware synthesis of contradictory scientific studies.",
+              "Differences in study conditions may be unreported or too small to explain a genuine conflict, and extracting them reliably may be difficult for an LLM."
+            ],
+            "testable_prediction": "On a benchmark of scientific question\u2013study pairs with known design and population differences, LLMs prompted or trained to extract and condition conclusions on these factors will more accurately identify when findings are compatible than LLMs instructed to produce one overall conclusion, without reducing factual accuracy on consistent-evidence cases.",
+            "elo_rating": 1031.263693206478,
+            "generation": 0
+          },
+          {
+            "id": "H2",
+            "title": "Representing evidential disagreement explicitly will reduce overconfident conclusions",
+            "description": "LLMs should represent conflicting findings as a structured distribution or set of study-level claims, with uncertainty, rather than selecting one finding as the definitive answer whenever the literature is divided.",
+            "reasoning": "A system that retains the extent and structure of disagreement can communicate what is supported, contested, or unknown without concealing minority evidence. The SHALA-LLM abstract provides relevant, though indirect, evidence that modeling distributions of judgments rather than imposing a single label can improve agreement with the underlying distribution. The LLMs-as-judges survey also identifies limitations of LLM evaluators, suggesting caution about treating a model's single judgment as authoritative.",
+            "supporting_evidence": [
+              "The SHALA-LLM abstract argues that annotator disagreement can be informative and reports improved agreement with annotator label distributions on ambiguity-sensitive benchmarks.",
+              "The LLMs-as-judges survey reviews limitations and meta-evaluation of LLM-based judgments, relevant to avoiding unqualified reliance on one model-selected conclusion."
+            ],
+            "contradictory_evidence": [
+              "The cited ambiguity work concerns human labels, not scientific evidence, so its results may not transfer to weighing studies with different rigor or relevance.",
+              "A distribution over claims can be misleading if it treats low-quality and high-quality evidence equally or obscures a clear consensus."
+            ],
+            "testable_prediction": "For questions with deliberately conflicting study results, systems that output study-linked claims and calibrated uncertainty will have lower overconfidence and better calibration against expert assessments of the evidence state than systems required to give one unqualified answer; this advantage should be largest when expert assessments indicate genuine uncertainty.",
+            "elo_rating": 1000.0339081301692,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Evidence conflicts should trigger targeted validation or experiment proposals",
+            "description": "When an LLM detects a consequential contradiction that cannot be resolved from available study metadata, it should identify what information or experiment would discriminate among explanations, and avoid presenting a definitive synthesis until that check is performed.",
+            "reasoning": "Scientific-agent systems are described in the retrieved survey as using tools and validation mechanisms for tasks including experiment design and data analysis. This suggests that handling contradictions can be framed as an iterative research task, not only a text-generation task. However, whether LLMs can reliably choose useful discriminating tests remains an empirical question.",
+            "supporting_evidence": [
+              "The 2025 survey describes LLM-based scientific agents as supporting hypothesis generation, experiment design, data analysis, and validation.",
+              "The survey presents reproducibility and robust validation as important features of scientific agents."
+            ],
+            "contradictory_evidence": [
+              "The retrieved survey abstract does not evaluate whether contradiction-triggered experiment proposals improve evidence synthesis.",
+              "Proposing a new experiment may be impractical or unnecessary when the conflict can be resolved by careful appraisal of existing evidence; LLM-generated proposals may also be infeasible or fail to distinguish explanations."
+            ],
+            "testable_prediction": "In benchmark cases where experts identify an unresolved conflict and specify a discriminating follow-up test, LLMs instructed to propose a test and state what outcomes would favor each explanation will produce more expert-rated informative recommendations and fewer unsupported definitive answers than LLMs asked only to summarize the literature.",
+            "elo_rating": 968.7023986633528,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H1",
+          "H2"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The proposed mechanism is scientifically reasonable: differences in population, intervention, measurement, and design can make apparently conflicting findings conditional rather than truly contradictory.",
+              "The prediction identifies a comparison condition\u2014cases with consistent evidence\u2014so it can test whether conditional synthesis has costs as well as benefits."
+            ],
+            "weaknesses": [
+              "The supporting evidence is indirect: a survey describing scientific agents and work on human-label distributions do not establish that condition-aware synthesis improves literature reviews.",
+              "\u201cMore accurately identify when findings are compatible\u201d needs a defined reference standard; expert judgments may themselves disagree, and compatibility is not always a binary property.",
+              "Improvement could result from prompting models to extract more metadata or provide more detailed answers, rather than from conditional synthesis specifically."
+            ],
+            "plausibility_score": 7.0,
+            "novelty_score": 3.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The hypothesis is close to established practices in evidence synthesis, including subgroup analysis, effect-modifier assessment, and structured appraisal of study heterogeneity; novelty is primarily its application to LLM behavior.",
+              "The cited sources are described without enough bibliographic or methodological detail to verify the specific claims, and neither directly tests this hypothesis.",
+              "Study-condition differences may be post hoc explanations for inconsistency; the proposed approach could encourage spurious reconciliation unless factors and decision criteria are specified in advance."
+            ],
+            "recommendation": "Plausible and testable as an LLM evaluation question, but the evidence offered is analogical and the novelty is limited. Require a prespecified benchmark, transparent compatibility criteria, and controls for added prompting or answer length before treating a positive result as support."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The hypothesis addresses a real failure mode: a single unqualified answer can conceal disagreement and uncertainty in the underlying evidence.",
+              "The proposed comparison with expert assessments and calibration is more informative than evaluating answer preference alone.",
+              "The description acknowledges important boundary conditions, including evidence quality and cases with clear consensus."
+            ],
+            "weaknesses": [
+              "Representing disagreement as a distribution or set of claims does not itself ensure that uncertainty is calibrated or that evidence is weighted appropriately.",
+              "\u201cLower overconfidence\u201d and \u201cbetter calibration\u201d require operational definitions, and expert assessments are an imperfect reference that may not provide a unique target distribution.",
+              "A structured output may appear more cautious while still misrepresenting the evidence, for example by giving equal weight to studies with very different rigor."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 3.0,
+            "testability_score": 7.0,
+            "major_concerns": [
+              "The analogy to distributions over annotator labels is weak: annotator disagreement and disagreement among studies differ in how reliability, sample size, bias, and relevance should affect conclusions.",
+              "The hypothesis overlaps substantially with established uncertainty communication and evidence-grading practices; the distinct contribution is not clearly specified.",
+              "The cited survey and abstract are not bibliographically identified here, and the stated evidence does not directly demonstrate effects on scientific synthesis."
+            ],
+            "recommendation": "Worth testing, but do not infer improved scientific judgment from more explicit uncertainty alone. The evaluation must assess evidence weighting and factual accuracy as well as calibration, using clearly specified expert criteria and consensus cases."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The hypothesis recognizes that some conflicts cannot be resolved from available reports and that a discriminating check may be more useful than a premature conclusion.",
+              "The prediction includes expert-rated informativeness and unsupported definitive answers, making it possible to evaluate more than surface plausibility.",
+              "The description explicitly acknowledges feasibility and necessity as limitations."
+            ],
+            "weaknesses": [
+              "The supporting evidence only establishes that scientific-agent systems may perform experiment design and validation; it does not show that contradiction-triggered proposals improve synthesis.",
+              "The claim that a system should avoid a definitive synthesis until a check is performed is too strong: existing evidence may support a qualified conclusion even when uncertainty remains, and new experiments can be unnecessary or unethical.",
+              "Expert ratings of informativeness may reward elaborate proposals that are infeasible, costly, or not genuinely discriminating."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 4.0,
+            "testability_score": 6.0,
+            "major_concerns": [
+              "The hypothesis bundles several behaviors\u2014detecting consequential conflicts, deciding existing evidence is insufficient, selecting a test, and calibrating the conclusion\u2014so a successful or failed result may not identify which component matters.",
+              "No criterion is given for when a conflict is consequential or when a proposed test is sufficiently discriminating; these choices could make benchmark outcomes subjective.",
+              "The sources are described only at a high level and provide no direct evidence for the central causal claim."
+            ],
+            "recommendation": "Treat this as a tentative research-assistance hypothesis rather than a general rule for synthesis. Test proposal quality against feasibility, cost, ethical constraints, and discrimination among explicit alternatives, and do not equate proposing an experiment with resolving a conflict."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.68,
+            "explanation": "Both address how LLMs should respond to conflicting scientific findings instead of forcing a single definitive conclusion. H1 emphasizes explaining conflicts through study conditions and making conditional claims; H2 emphasizes explicitly representing the disagreement and uncertainty."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.46,
+            "explanation": "Both call for examining unresolved contradictions rather than flattening them into a consensus. H1 focuses on contextualizing differences and qualifying conclusions, whereas H3 focuses on proposing targeted checks or experiments when metadata cannot resolve the conflict."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.55,
+            "explanation": "Both discourage definitive answers when evidence conflicts and preserve uncertainty. H2 does so by representing the conflicting evidence explicitly; H3 goes further by identifying validation or experiments that could distinguish among explanations."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Prespecified condition-aware synthesis improves judgments of study compatibility",
+            "description": "For scientific questions with apparently conflicting results, an LLM that extracts prespecified study characteristics and evaluates findings conditional on those characteristics will judge compatibility more accurately than an LLM producing an overall conclusion, provided both systems receive the same studies and use outputs matched for length and metadata availability. Conditional explanations should be limited to factors specified before evaluation, not inferred post hoc to reconcile results.",
+            "reasoning": "Population, intervention, outcome measurement, and study design can define contexts in which findings are comparable or differ meaningfully. The testable contribution is not the established practice of assessing heterogeneity itself, but whether an LLM can apply prespecified compatibility criteria reliably, and whether the benefit is due to conditional reasoning rather than simply extracting more information. Because compatibility can be graded and expert judgments can differ, the reference should retain individual expert ratings and their uncertainty rather than impose an unexplained binary gold label.",
+            "supporting_evidence": [
+              "The 2025 survey, \u201cTowards Scientific Intelligence: A Survey of LLM-based Scientific Agents\u201d (doi:10.48550/arxiv.2503.24047), describes domain knowledge and validation mechanisms as components of scientific agents; it does not directly test condition-aware synthesis.",
+              "The supplied literature contains no direct experimental evidence that condition-aware LLM synthesis improves scientific literature reviews. The mechanism is motivated by evidence-synthesis practice, not established here by the cited studies."
+            ],
+            "contradictory_evidence": [
+              "Differences in study conditions may be irrelevant, inadequately reported, or insufficient to account for inconsistent findings; condition-aware explanations could create spurious reconciliation.",
+              "The supplied survey is general and does not establish the effectiveness of this method, and compatibility judgments may remain disputed even among experts."
+            ],
+            "testable_prediction": "On a preregistered benchmark of study sets, independent domain experts will rate compatibility on an ordinal scale with written, prespecified criteria covering population, intervention, outcome measurement, and design; retain each expert\u2019s rating and report agreement. Compare (A) a condition-aware LLM prompted to extract and apply those criteria, (B) the same model given the extracted metadata but instructed to provide an unconditional synthesis, and (C) a length-matched unconditional baseline. Keep study texts, model, and token budgets fixed; separately score metadata extraction against the benchmark annotations. The prediction is that A will reduce ordinal disagreement with the panel aggregate and improve macro-F1 on benchmark cases explicitly labeled compatible, condition-dependent, or unresolved, relative to B and C, while not reducing factual claim accuracy on consistent-evidence cases. Test separately on cases where the prespecified factors do and do not distinguish study conditions.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Quality-weighted study-level reporting improves evidence-state calibration without hiding disagreement",
+            "description": "When studies reach conflicting conclusions, an LLM that reports study-linked claims alongside an explicit, quality- and relevance-aware evidence appraisal will better communicate the current evidence state than one forced to give a single unqualified answer. The output should distinguish findings, uncertainty, and evidence limitations; it should not treat the number of studies or a distribution over claims as a substitute for assessing study quality.",
+            "reasoning": "A structured account can make disagreement visible, but structure alone does not ensure calibration or appropriate weighting. The hypothesis therefore tests a specific, quality-aware reporting procedure against a forced-answer baseline and evaluates factual accuracy and evidence appraisal as well as uncertainty. Expert assessments are an imperfect reference, so the evaluation should use independently obtained ratings, retain their dispersion, and assess agreement with the panel rather than assume a unique expert probability distribution.",
+            "supporting_evidence": [
+              "The 2024 survey, \u201cLLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods\u201d (doi:10.48550/arxiv.2412.05579), reviews limitations and meta-evaluation of LLM judges. This supports caution in relying on a single model judgment, but does not directly test scientific evidence synthesis.",
+              "SHALA-LLM (2026; doi:10.48550/arxiv.2606.05376) reports improved agreement with human label distributions on ambiguity-sensitive classification benchmarks. This is an analogy about preserving disagreement, not evidence that annotator distributions transfer to weighting scientific studies."
+            ],
+            "contradictory_evidence": [
+              "Human-label ambiguity differs from study disagreement: scientific findings require appraisal of relevance, sample size, bias, and design, so preserving disagreement alone may mislead.",
+              "A detailed or cautious answer can still misstate findings or give undue prominence to weak evidence; the supplied literature does not directly establish that structured reporting improves calibration."
+            ],
+            "testable_prediction": "Create a preregistered set of scientific questions with conflicting study results, including clear-consensus and genuinely uncertain cases. A blinded expert panel independently rates the certainty of the overall evidence on a fixed ordinal scale, identifies relevant limitations, and records study-level relevance and quality judgments; report panel dispersion rather than converting it to a single assumed probability target. Compare a structured-output condition (study-linked results, explicit quality/relevance appraisal, and a certainty rating) with a forced single-answer condition, keeping model, evidence packet, and response-length budget fixed. Measure ordinal calibration error against panel ratings, the fraction of high-confidence claims contradicted by the evidence packet, extraction accuracy for study findings, and accuracy of identifying higher-quality or more relevant evidence under the panel rubric. The prediction is that structured output improves calibration and reduces high-confidence unsupported claims without reducing study-finding accuracy; it should not improve calibration by simply assigning equal weight to studies, and its benefit should be smaller on clear-consensus cases.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

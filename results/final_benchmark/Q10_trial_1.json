@@ -1,0 +1,896 @@
+{
+  "question_id": "Q10",
+  "research_goal": "How can uncertainty estimation reduce LLM hallucinations?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4394947099",
+      "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+      "abstract": "A major barrier towards the practical deployment of large language models (LLMs) is their lack of reliability. Three situations where this is particularly apparent are correctness, hallucinations when given unanswerable questions, and safety. In all three cases, models should ideally abstain from responding, much like humans, whose ability to understand uncertainty makes us refrain from answering questions we don't know. Inspired by analogous approaches in classification, this study explores the feasibility and efficacy of abstaining while uncertain in the context of LLMs within the domain of question-answering. We investigate two kinds of uncertainties, statistical uncertainty metrics and a distinct verbalized measure, termed as In-Dialogue Uncertainty (InDU). Using these uncertainty measures combined with models with and without Reinforcement Learning with Human Feedback (RLHF), we show that in all three situations, abstention based on the right kind of uncertainty measure can boost the reliability of LLMs. By sacrificing only a few highly uncertain samples we can improve correctness by 2% to 8%, avoid 50% hallucinations via correctly identifying unanswerable questions and increase safety by 70% up to 99% with almost no additional computational overhead.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2404.10960",
+      "cited_by_count": 82
+    },
+    {
+      "id": "https://openalex.org/W4403928636",
+      "title": "LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations",
+      "abstract": "Large language models (LLMs) often produce errors, including factual inaccuracies, biases, and reasoning failures, collectively referred to as \"hallucinations\". Recent studies have demonstrated that LLMs' internal states encode information regarding the truthfulness of their outputs, and that this information can be utilized to detect errors. In this work, we show that the internal representations of LLMs encode much more information about truthfulness than previously recognized. We first discover that the truthfulness information is concentrated in specific tokens, and leveraging this property significantly enhances error detection performance. Yet, we show that such error detectors fail to generalize across datasets, implying that -- contrary to prior claims -- truthfulness encoding is not universal but rather multifaceted. Next, we show that internal representations can also be used for predicting the types of errors the model is likely to make, facilitating the development of tailored mitigation strategies. Lastly, we reveal a discrepancy between LLMs' internal encoding and external behavior: they may encode the correct answer, yet consistently generate an incorrect one. Taken together, these insights deepen our understanding of LLM errors from the model's internal perspective, which can guide future research on enhancing error analysis and mitigation.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2410.02707",
+      "cited_by_count": 428
+    },
+    {
+      "id": "https://openalex.org/W4391631744",
+      "title": "INSIDE: LLMs' Internal States Retain the Power of Hallucination Detection",
+      "abstract": "Knowledge hallucination have raised widespread concerns for the security and reliability of deployed LLMs. Previous efforts in detecting hallucinations have been employed at logit-level uncertainty estimation or language-level self-consistency evaluation, where the semantic information is inevitably lost during the token-decoding procedure. Thus, we propose to explore the dense semantic information retained within LLMs' \\textbf{IN}ternal \\textbf{S}tates for halluc\\textbf{I}nation \\textbf{DE}tection (\\textbf{INSIDE}). In particular, a simple yet effective \\textbf{EigenScore} metric is proposed to better evaluate responses' self-consistency, which exploits the eigenvalues of responses' covariance matrix to measure the semantic consistency/diversity in the dense embedding space. Furthermore, from the perspective of self-consistent hallucination detection, a test time feature clipping approach is explored to truncate extreme activations in the internal states, which reduces overconfident generations and potentially benefits the detection of overconfident hallucinations. Extensive experiments and ablation studies are performed on several popular LLMs and question-answering (QA) benchmarks, showing the effectiveness of our proposal.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2402.03744",
+      "cited_by_count": 569
+    },
+    {
+      "id": "https://openalex.org/W7162551610",
+      "title": "How Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?",
+      "abstract": "Large language models (LLMs) can hallucinate, but do model uncertainty estimators reliably reveal when they do? Although uncertainty estimators are increasingly used to identify unreliable generations, their relationship with hallucination remains poorly understood and is often taken for granted. We systematically evaluate 46 uncertainty estimators across complementary hallucination settings, covering both intrinsic hallucinations, where outputs are unsupported by the provided context, and extrinsic hallucinations, where claims are unsupported by expected model knowledge. Across four benchmarks and multiple LLMs, we find that the association between uncertainty and hallucination varies widely and is often weak, depending on the hallucination setting and the model under evaluation. These results challenge the use of uncertainty as a direct signal of hallucination and clarify when it provides useful information.",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2605.27016",
+      "cited_by_count": 1
+    },
+    {
+      "id": "https://openalex.org/W4396763774",
+      "title": "Mitigating LLM Hallucinations via Conformal Abstention",
+      "abstract": "We develop a principled procedure for determining when a large language model (LLM) should abstain from responding (e.g., by saying \"I don't know\") in a general domain, instead of resorting to possibly \"hallucinating\" a non-sensical or incorrect answer. Building on earlier approaches that use self-consistency as a more reliable measure of model confidence, we propose using the LLM itself to self-evaluate the similarity between each of its sampled responses for a given query. We then further leverage conformal prediction techniques to develop an abstention procedure that benefits from rigorous theoretical guarantees on the hallucination rate (error rate). Experimentally, our resulting conformal abstention method reliably bounds the hallucination rate on various closed-book, open-domain generative question answering datasets, while also maintaining a significantly less conservative abstention rate on a dataset with long responses (Temporal Sequences) compared to baselines using log-probability scores to quantify uncertainty, while achieveing comparable performance on a dataset with short answers (TriviaQA). To evaluate the experiments automatically, one needs to determine if two responses are equivalent given a question. Following standard practice, we use a thresholded similarity function to determine if two responses match, but also provide a method for calibrating the threshold based on conformal prediction, with theoretical guarantees on the accuracy of the match prediction, which might be of independent interest.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2405.01563",
+      "cited_by_count": 134
+    }
+  ],
+  "records": [
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Detecting latent\u2013decoded answer disagreement will identify hallucinations missed by output uncertainty alone",
+        "description": "A detector combining internal-state truthfulness signals with disagreement between a model\u2019s latent answer representation and its generated answer will identify some hallucinations that have low token-level uncertainty or high verbalized confidence; triggering targeted regeneration or abstention on these cases will reduce factual errors.",
+        "reasoning": "The supplied literature indicates that internal representations can encode truthfulness information and that a model may encode a correct answer yet consistently generate an incorrect one. This suggests that uncertainty about the generated text alone may miss a distinct failure mode: confident decoding that diverges from information represented internally. Comparing internal-state signals with the answer actually produced could expose that mismatch. Whether it generalizes across tasks is uncertain, given reported limits in cross-dataset generalization of internal-state detectors.",
+        "supporting_evidence": [
+          "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d reports that internal representations encode truthfulness information and that the model may encode the correct answer while generating an incorrect one.",
+          "\u201cINSIDE: LLMs\u2019 Internal States Retain the Power of Hallucination Detection\u201d explores internal-state features for hallucination detection and reports reduced overconfident generations using test-time feature clipping.",
+          "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d supports abstention as a potential intervention when a response is judged uncertain."
+        ],
+        "contradictory_evidence": [
+          "The supplied abstract on intrinsic representations reports that internal-state error detectors fail to generalize across datasets, so mismatch signals may require task- or domain-specific validation.",
+          "The reported variable and often weak relationship between uncertainty and hallucination cautions that adding an uncertainty signal may not reliably improve detection."
+        ],
+        "testable_prediction": "On QA tasks where internal activations are accessible, compare token-probability, verbalized, and semantic self-consistency uncertainty detectors against a detector that additionally measures disagreement between an internal-state answer/truthfulness signal and the decoded answer. The combined detector will improve hallucination detection at a fixed false-positive rate, particularly for confidently generated errors; selectively regenerating or abstaining on flagged cases will lower factual error rates without a comparable reduction in answer coverage. Test both in-domain and cross-domain to measure generalization.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is well grounded in literature reporting internal representations encode truthfulness and mismatch between internal and generated answers can occur. It proposes to combine these signals to detect hallucinations missed by output uncertainty alone. The reasoning is clear but acknowledges limits in cross-dataset generalization. The test involves comparing detectors and evaluating selective interventions, which is feasible given access to model internals and data. Some uncertainty remains about generalization and practical application, but overall it is well supported and testable."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "A calibrated internal correctness probe can expose overconfident errors missed by output uncertainty",
+        "description": "For models with accessible activations, a preregistered probe of answer-token internal states, trained to estimate whether a generated answer is correct, may identify overconfident errors that are not flagged by output-only uncertainty. The candidate incremental signal is directional disagreement: high output-derived confidence paired with low probe-estimated correctness. Its value must be evaluated as an error detector beyond the output-confidence baseline, not inferred merely from the existence of truthfulness information in representations.",
+        "reasoning": "The cited work reports that internal representations can encode truthfulness information, that this information may be concentrated in particular tokens, and that models can encode a correct answer yet generate an incorrect one. These observations motivate\u2014but do not prove\u2014the usefulness of a correctness probe for individual generated answers. Training and evaluation must be separated by examples and domains; controls should test whether the probe relies on answer format or dataset cues. The primary test isolates the signal\u2019s incremental detection value. Any abstention experiment should apply the same intervention and coverage constraint to the baseline and augmented detector so that a gain cannot be attributed simply to abstaining or regenerating more often.",
+        "supporting_evidence": [
+          "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d (2025; doi: 10.48550/arxiv.2410.02707) reports truthfulness information in internal representations, concentration of that information in specific tokens, failures of detector generalization across datasets, and cases where the model encodes a correct answer but generates an incorrect one.",
+          "\u201cINSIDE: LLMs\u2019 Internal States Retain the Power of Hallucination Detection\u201d (2024; doi: 10.48550/arxiv.2402.03744) proposes internal-state-based detection using semantic consistency information, including EigenScore, and reports experiments on QA benchmarks."
+        ],
+        "contradictory_evidence": [
+          "The reported internal-state error detectors fail to generalize across datasets, so a probe may not transfer to unseen domains or models.",
+          "Representations containing truthfulness information do not establish that a probe can produce a calibrated, answer-level correctness estimate.",
+          "The approach requires white-box activation access and labeled training data, limiting feasibility for many deployed models."
+        ],
+        "testable_prediction": "On multiple QA datasets, train a preregistered probe using activations at answer-bearing token positions and correctness labels from a fixed evaluator, with calibration and test examples disjoint and at least one dataset or domain held out. Calibrate the probe\u2019s probability of correctness on a separate split; estimate output-derived correctness confidence using a fixed output-only uncertainty method. Define the primary disagreement score before testing as max(0, output confidence \u2212 probe-estimated correctness). Compare output uncertainty alone with the augmented score using AUROC, AUPRC, error recall at matched answer coverage, and confidence intervals across held-out datasets. Include a format-only or shuffled-label probe control and evaluate performance within answer-format strata. The probe-based signal is predicted to improve error detection over output uncertainty on at least one held-out domain without relying on format cues; if it does not, the proposed incremental value is unsupported. In a secondary intervention test, use identical abstention rules at matched coverage for both detectors and measure residual hallucination rate.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 3,
+        "reasoning": 4,
+        "explanation": "Grounded in evidence that internal representations contain truthfulness signals concentrated in tokens and that incorrect output can occur despite internal correctness encoding. The hypothesis details a probe to estimate correctness and test incremental detection value beyond output confidence. Reasoning and prediction are clear and well founded, but requires labeled data and white-box model access, which limits feasibility. Generalization across domains is uncertain and must be empirically validated."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Token-localized internal signals may improve in-domain selective answering beyond output uncertainty",
+        "description": "For an accessible model and a particular QA dataset, a truthfulness-related score derived from internal representations may identify some erroneous generated answers that an output-uncertainty baseline does not. If so, combining the signals could reduce error among answered examples at matched coverage. This is an in-domain, incremental-value hypothesis, not a claim of reliable cross-dataset transfer.",
+        "reasoning": "\u201cLLMs Know More Than They Show\u201d reports that truthfulness information is concentrated in particular tokens, while also reporting cross-dataset generalization failures and cases where internal representations encode a correct answer despite an incorrect generation. \u201cINSIDE\u201d further motivates examining internal states for hallucination detection. These findings support testing whether internal features add predictive information for the correctness of the generated answer; they do not establish that such features improve abstention or work universally. Restricting feature selection and calibration to training or calibration data, then evaluating on held-out examples, makes the proposed incremental comparison falsifiable and limits test-set leakage.",
+        "supporting_evidence": [
+          "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d reports token-concentrated truthfulness information, cross-dataset generalization limitations, and cases where internal representations encode a correct answer despite incorrect generation.",
+          "\u201cINSIDE: LLMs' Internal States Retain the Power of Hallucination Detection\u201d reports an internal-state approach to hallucination detection."
+        ],
+        "contradictory_evidence": [
+          "Cross-dataset detector generalization failures argue against assuming transfer without separate validation.",
+          "The supplied studies do not establish that internal features improve selective answering over output-based uncertainty at matched coverage.",
+          "Internal-state access may be unavailable in many deployed systems, and encoded answer information need not match the answer actually generated."
+        ],
+        "testable_prediction": "Using a model with accessible internal representations, a single QA dataset, and a prespecified hallucination label, fit or select an internal-representation score using training data only. On a disjoint held-out split, compare abstention using output uncertainty alone against abstention using output uncertainty plus the internal score. Evaluate error among answered examples at matched coverage, with repeated splits and uncertainty intervals; also report score discrimination separately by hallucination setting if both intrinsic and extrinsic cases are present. The prediction is that the combined score will lower held-out error at matched coverage on the evaluated dataset only if the internal score adds information beyond output uncertainty. Evaluate another dataset separately as a transfer test without tuning on its test data.",
+        "elo_rating": 1110.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 3,
+        "explanation": "Supported by literature on token-concentrated truthfulness signals and internal-state hallucination detection. It proposes in-domain testing with calibration and evaluation dissociated from test data to detect incremental improvement. Reasoning is reasonable but somewhat limited to in-domain effects and cautions about transfer. Feasibility and testability are good given access to internal states. Less ambitious in scope and clearer focus, with plausible reasoning but fewer details on intervention outcomes."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Setting-specific conformal calibration of claim-level uncertainty will reduce hallucinations with less unnecessary abstention",
+        "description": "Calibrating uncertainty separately for intrinsic hallucinations (claims unsupported by supplied context) and extrinsic hallucinations (claims unsupported by model knowledge), rather than using one global confidence threshold, will yield lower hallucination rates at a fixed answer-coverage level.",
+        "reasoning": "The supplied literature reports that uncertainty\u2013hallucination alignment varies by setting and model, so a single uncertainty score or threshold may fail to transfer. Conformal abstention provides a way to calibrate error-control thresholds, while claim-level assessment can target unsupported parts of otherwise useful responses. Combining these ideas may make abstention more selective, although the benefit remains speculative until tested across settings.",
+        "supporting_evidence": [
+          "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d reports that uncertainty\u2013hallucination associations vary across settings and models, often being weak.",
+          "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d reports that conformal abstention can bound hallucination rates while controlling abstention behavior.",
+          "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d reports that uncertainty-triggered abstention can improve reliability in question answering."
+        ],
+        "contradictory_evidence": [
+          "The reported weak and variable association between uncertainty and hallucination could limit the gains from calibration, especially when the calibration data do not represent the deployment setting.",
+          "The conformal abstention results described in the supplied abstract concern response-level procedures and do not establish that claim-level, setting-specific calibration will improve performance."
+        ],
+        "testable_prediction": "On held-out QA data with separate intrinsic- and extrinsic-hallucination labels, compare a single global uncertainty threshold with thresholds calibrated separately for each setting using conformal prediction. At matched answer coverage, the setting-specific method will have a lower hallucination rate in each setting, or will achieve higher coverage at the same target hallucination rate; evaluate calibration and results on models and domains not used to fit the thresholds.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Literature shows variable, often weak relationships between uncertainty and hallucination depending on setting and model, supporting the idea that setting-specific calibration could improve performance. Use of conformal abstention to calibrate error control is grounded. The hypothesis is testable by comparing calibrated thresholds on labeled datasets separating intrinsic/extrinsic hallucinations. Feasibility is good, though benefit remains speculative until tested. Reasoning logically follows from existing evidence, with clear predictions and evaluation criteria."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "Observable-context, partially pooled calibration can improve abstention without requiring deployment-time hallucination labels",
+        "description": "When uncertainty has measurable predictive value, calibrating abstention thresholds using observable context features and held-out correctness labels will reduce hallucination risk at a fixed answer coverage more reliably than either one global threshold or independently estimated thresholds for every setting. Calibration should use partial pooling across settings to limit instability when labeled examples are scarce; the setting assignment at inference must rely only on available inputs, such as whether an answer is grounded in supplied context, not on its unknown hallucination label.",
+        "reasoning": "Studies report that uncertainty-based abstention can improve reliability and that uncertainty\u2013hallucination associations vary by model and setting, but variation alone does not show that separate thresholds will help. The hypothesis therefore tests whether setting-conditioned calibration adds value on untouched evaluation data, while accounting for small calibration samples through partial pooling. It treats uncertainty as potentially uninformative: gains are predicted only where held-out calibration data show a reproducible relationship, and uncertainty intervals should reveal when evidence is insufficient. No evaluation labels may be used to select thresholds.",
+        "supporting_evidence": [
+          "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d (2024; doi: 10.48550/arxiv.2404.10960) reports improved reliability from abstaining based on selected uncertainty measures, including avoidance of hallucinations on identified unanswerable questions.",
+          "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d (2024; doi: 10.48550/arxiv.2405.01563) reports a conformal abstention procedure with hallucination-rate guarantees under its evaluated setup.",
+          "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d (2026; doi: 10.48550/arxiv.2605.27016) reports that uncertainty\u2013hallucination associations vary across models and settings and are often weak. This motivates testing conditional calibration, but does not establish that it will improve performance."
+        ],
+        "contradictory_evidence": [
+          "Weak or unstable uncertainty\u2013error associations may leave no useful signal for any thresholding strategy.",
+          "Setting-specific calibration may overfit with small calibration samples, and distribution shift may invalidate the learned thresholds.",
+          "Separately calibrated thresholds are an incremental extension of existing calibration approaches; any advantage over a global threshold remains an empirical question."
+        ],
+        "testable_prediction": "For each model and benchmark, split labeled examples into calibration, validation, and untouched evaluation sets, with domains or datasets held out in evaluation. Define settings from inference-available features (for example, context-grounded versus closed-book questions). Compare a global threshold, independently calibrated setting thresholds, and a partially pooled setting-conditioned threshold; select thresholds using calibration data only and use validation data only for preregistered model selection. At the same overall answer coverage, measure hallucination rate, risk\u2013coverage area, per-setting risk, and bootstrap confidence intervals across datasets. The partially pooled method is predicted to lower aggregate hallucination rate versus the global threshold on held-out settings where uncertainty predicts error, without increasing overall abstention; report null or adverse results where this condition is not met.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Builds upon evidence that uncertainty-based abstention can improve reliability, and uncertainty\u2013hallucination associations vary by setting and model. Proposes a partially pooled calibration with observable features to improve threshold stability and abstention decisions without hallucination labels at deployment. Testing involves splitting data and comparing calibration methods with held-out evaluation. Feasible and well reasoned, though effectiveness depends on the presence of predictive uncertainty signal and sufficient calibration data."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Setting-specific calibration may improve answer coverage under per-setting hallucination-risk constraints",
+        "description": "For a fixed model and uncertainty estimator, calibrating abstention separately for distinct QA settings may permit more answers than a single pooled calibration while keeping held-out hallucination risk below the same prespecified target in each setting. This advantage is expected only when the settings have sufficiently different score\u2013risk relationships and enough calibration examples.",
+        "reasoning": "The supplied evaluation reports that uncertainty\u2013hallucination associations vary across settings and models and are often weak, so a pooled decision rule may not suit every setting. Abstention studies show that uncertainty-based abstention can improve reliability in evaluated conditions, and conformal abstention provides a relevant framework for calibrating abstention against risk. Neither finding establishes that setting-specific calibration outperforms pooled calibration; that comparison must be made on held-out data. When within-setting uncertainty is poorly informative or calibration samples are scarce, separate thresholds may not help and can be unstable.",
+        "supporting_evidence": [
+          "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d reports that uncertainty\u2013hallucination associations vary across settings and models and are often weak.",
+          "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d reports reliability improvements from abstention using selected uncertainty measures in evaluated QA situations.",
+          "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d reports a conformal abstention procedure with hallucination-rate guarantees under its stated framework."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly establish that setting-specific calibration improves coverage over pooled calibration.",
+          "A weak within-setting relationship between uncertainty and hallucination may prevent either calibration strategy from meeting the risk target without extensive abstention.",
+          "Separate calibration can be unstable when a setting has few labeled examples; held-out performance may differ from calibration performance."
+        ],
+        "testable_prediction": "On one fixed model, select a prespecified uncertainty estimator and label examples from at least two QA settings for hallucination status. Use disjoint calibration and test splits. Compare a pooled abstention rule with setting-specific rules, choosing thresholds using calibration data only and the same prespecified per-setting risk target. On the held-out test data, report coverage and hallucination risk for each setting, with uncertainty intervals and sample counts; repeat across splits. The prediction is that, where settings have different score\u2013risk relationships and adequate calibration samples, setting-specific calibration will yield greater aggregate coverage while meeting the target in each setting more often or with more coverage than pooled calibration. Report all target failures rather than treating calibration-set risk as test performance.",
+        "elo_rating": 1120.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "Supported by literature on varying uncertainty\u2013hallucination associations and potential value of setting-specific calibration. The hypothesis predicts that separate calibration for distinct settings can yield better coverage under hallucination-risk constraints if settings differ sufficiently and calibration data are sufficient. Testing on one model with held-out calibration and test data is feasible. Reasoning is sound and cautious about limitations. The hypothesis is narrowly scoped and testable given access to labeled examples and uncertainty scores."
+      },
+      "overall": 4
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1785,
+    "output_tokens": 1119,
+    "elapsed_seconds": 9.42
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 15670,
+    "output_tokens": 8885,
+    "elapsed_seconds": 80.59
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 12669,
+    "output_tokens": 7117,
+    "elapsed_seconds": 52.12
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4954,
+    "output_tokens": 728,
+    "elapsed_seconds": 9.41
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H2",
+          "title": "Internal\u2013output disagreement can flag errors for intervention",
+          "description": "A detector that compares truthfulness information in a model's internal representations with the truthfulness of its generated answer will identify hallucinations missed by uncertainty scores based only on the final text or token probabilities.",
+          "reasoning": "The supplied literature reports that internal representations contain information useful for hallucination detection, that some truthfulness information is concentrated in particular tokens, and that models can internally encode a correct answer while consistently generating an incorrect one. This suggests that disagreement between an internal truthfulness signal and the expressed answer could identify a distinct failure mode. Using that disagreement to trigger abstention or regeneration may reduce hallucinations, though cross-dataset generalization is a concern.",
+          "supporting_evidence": [
+            "The 2025 paper reports that internal representations encode truthfulness information and that models may encode the correct answer while generating an incorrect one.",
+            "The 2025 paper reports that truthfulness information can be concentrated in specific tokens.",
+            "INSIDE proposes using internal states and EigenScore for hallucination detection."
+          ],
+          "contradictory_evidence": [
+            "The 2025 paper reports that internal-state error detectors fail to generalize across datasets.",
+            "An internal truthfulness signal may not be sufficiently reliable or accessible in every model to support a useful disagreement detector."
+          ],
+          "testable_prediction": "On multiple QA datasets, compare an intervention triggered by internal\u2013output disagreement with interventions triggered by token-probability uncertainty alone at matched coverage. The disagreement-based intervention will detect additional incorrect answers and reduce the residual hallucination rate on at least one dataset, with performance varying across datasets.",
+          "elo_rating": 1030.4968829087939,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Setting-specific calibration improves uncertainty-based abstention",
+          "description": "Calibrating abstention thresholds separately for each model and hallucination setting will reduce hallucinations more effectively than applying one global uncertainty threshold.",
+          "reasoning": "Uncertainty-based abstention can improve reliability, and conformal abstention has been reported to bound hallucination rates under its evaluation setup. However, the supplied 2026 study reports that uncertainty\u2013hallucination associations vary across models and between intrinsic and extrinsic hallucinations. A single threshold may therefore be poorly matched to some settings; setting-specific calibration may better identify when abstention is warranted.",
+          "supporting_evidence": [
+            "The 2024 study on uncertainty-based abstention reports reduced hallucinations by abstaining on questions identified as unanswerable.",
+            "The 2024 conformal-abstention study reports procedures that bound hallucination rates on evaluated QA datasets.",
+            "The supplied 2026 study reports that uncertainty\u2013hallucination associations vary by model and hallucination setting."
+          ],
+          "contradictory_evidence": [
+            "The supplied 2026 study reports that uncertainty may be weakly associated with hallucinations, so calibration may not yield a useful signal in every setting.",
+            "Separate calibration can require more labeled examples and may become unreliable under distribution shift."
+          ],
+          "testable_prediction": "On held-out QA data, calibrate abstention thresholds separately by model and by intrinsic versus extrinsic hallucination setting, then compare with a single global threshold at matched coverage. The setting-specific approach will produce lower hallucination rates in at least some settings without requiring a larger overall abstention rate.",
+          "elo_rating": 1000.736306793522,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "Uncertainty-triggered verification reduces hallucinations while preserving answers",
+          "description": "Using estimated uncertainty to route answers to external evidence checking, rather than relying only on abstention, will reduce hallucinations while preserving more answer coverage.",
+          "reasoning": "The supplied studies show that uncertainty can support abstention and that self-consistency or internal-state measures can help identify unreliable outputs, but abstention necessarily withholds answers. A plausible alternative is to use high uncertainty as a trigger for retrieval or evidence verification, then answer only when the claim is supported. This is a proposed extension, not a result established by the retrieved literature.",
+          "supporting_evidence": [
+            "The 2024 uncertainty-based abstention study reports that uncertainty-guided abstention can improve reliability.",
+            "The 2024 conformal-abstention study uses response consistency to identify cases where answering is risky.",
+            "INSIDE reports that internal-state measures can provide signals for hallucination detection."
+          ],
+          "contradictory_evidence": [
+            "The retrieved literature does not directly establish that uncertainty-triggered retrieval or verification reduces hallucinations.",
+            "Uncertainty estimators may be weakly aligned with hallucinations in some models or settings, potentially routing the wrong cases for verification.",
+            "Retrieved evidence may be incomplete or ambiguous, so verification does not guarantee that a response is correct."
+          ],
+          "testable_prediction": "At a fixed tool-use budget, compare uncertainty-triggered evidence verification with random verification and abstention-only baselines. The uncertainty-triggered verification system will achieve a lower hallucination rate than random verification while answering more questions than the abstention-only system.",
+          "elo_rating": 968.7668102976842,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H2",
+        "H1"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The comparison at matched coverage makes the central claim more informative than simply comparing raw hallucination rates at different abstention levels.",
+            "The hypothesis acknowledges that calibration may be weak when uncertainty is poorly associated with hallucinations and that setting-specific calibration needs more data."
+          ],
+          "weaknesses": [
+            "Separate thresholds are a straightforward extension of known calibration practice, so the novelty appears limited.",
+            "The reasoning supports variation in uncertainty\u2013hallucination associations, but does not establish that separately calibrated thresholds will improve performance; the associations could be too weak or unstable to exploit.",
+            "The cited studies are not identified with enough detail here to verify their methods or reported results, especially the supplied 2026 study.",
+            "Calibration by hallucination type may require labels unavailable at deployment, and performance may be sensitive to dataset shift and small per-setting sample sizes."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "The proposed comparison needs to avoid using evaluation-set labels to choose thresholds; otherwise the reported gain could be calibration leakage.",
+            "\u201cLower hallucination rates in at least some settings\u201d is a weak success criterion and may permit no meaningful overall benefit. The claim also leaves unclear how the settings are identified at inference time."
+          ],
+          "recommendation": "Testable but incremental. Treat any gains as provisional until evaluated with held-out calibration data, realistic setting assignment, and uncertainty intervals across datasets."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The proposed disagreement signal is conceptually distinct from uncertainty calculated only from generated text or token probabilities.",
+            "The prediction includes multiple datasets and matched-coverage comparisons, which can reveal whether the signal adds value beyond a basic uncertainty baseline.",
+            "The reasoning acknowledges generalization limitations rather than assuming internal signals transfer reliably."
+          ],
+          "weaknesses": [
+            "\u201cInternal truthfulness information\u201d is not operationally defined. A representation that encodes a correct answer does not necessarily provide a usable, calibrated truthfulness signal for individual outputs.",
+            "Evidence that internal representations contain relevant information does not by itself establish that an internal\u2013output disagreement detector will identify errors missed by uncertainty baselines.",
+            "The cited evidence is described generically and cannot be independently assessed from the provided details.",
+            "The proposal may depend on white-box access, model-specific probes, and substantial labeled data, limiting feasibility across deployed models."
+          ],
+          "plausibility_score": 5.0,
+          "novelty_score": 6.0,
+          "testability_score": 6.0,
+          "major_concerns": [
+            "A detector could appear successful by exploiting dataset or answer-format cues rather than truthfulness disagreement; controls and held-out domains are essential.",
+            "The proposed intervention combines detection with abstention or regeneration, so any reduction in hallucinations may be due to the intervention rather than the disagreement signal. The matched-coverage comparison must isolate the signal\u2019s incremental contribution."
+          ],
+          "recommendation": "Promising as a research question, but the key signal is underspecified and the evidence supports representational availability more than practical detection. Require explicit, preregistered signal construction and strong baseline controls."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The hypothesis addresses a real trade-off: abstention can improve reliability but withholds answers, while verification may retain some answer coverage.",
+            "It explicitly treats uncertainty-triggered verification as an unproven extension and notes failure modes involving weak uncertainty signals and incomplete evidence.",
+            "The fixed tool-use budget provides a relevant constraint for comparing routing policies."
+          ],
+          "weaknesses": [
+            "Uncertainty-guided retrieval or verification is a broadly familiar strategy, so the novelty appears limited unless the routing or verification method is distinctive.",
+            "The cited abstention and detection results do not directly support the claimed benefit of external verification.",
+            "The prediction that the system answers more questions than abstention-only is partly built into the design; it does not establish that those additional answers are correct.",
+            "Random verification is a weak comparator: a stronger baseline could route by other features or use retrieval for all eligible questions under the same budget."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "A lower hallucination rate than random verification does not show that uncertainty is a useful routing signal; gains could arise from verification itself. Include a matched-budget, well-specified alternative routing baseline.",
+            "Define hallucination, answer coverage, verification success, and tool-use cost in advance. Retrieval can introduce unsupported evidence or false confidence, so evaluation must measure correctness of the final answer, not merely whether evidence was retrieved."
+          ],
+          "recommendation": "A feasible and plausible experiment, but the stated prediction is not strongly diagnostic of the uncertainty-routing mechanism. Interpret results cautiously unless the design separates routing value from the general benefit of verification."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.22,
+          "explanation": "Both aim to reduce hallucinations through detection-related interventions, but H1 calibrates uncertainty thresholds for abstention, whereas H2 detects errors using disagreement between internal representations and generated output."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.48,
+          "explanation": "Both use estimated uncertainty to decide how to handle potentially unreliable answers. H1 adjusts abstention thresholds across settings, while H3 routes uncertain answers to external verification, preserving coverage rather than relying only on abstention."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.34,
+          "explanation": "Both propose detecting likely hallucinations and intervening to reduce them, but use different signals and responses: H2 compares internal and output truthfulness information, while H3 uses uncertainty to trigger external evidence checking."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "Observable-context, partially pooled calibration can improve abstention without requiring deployment-time hallucination labels",
+          "description": "When uncertainty has measurable predictive value, calibrating abstention thresholds using observable context features and held-out correctness labels will reduce hallucination risk at a fixed answer coverage more reliably than either one global threshold or independently estimated thresholds for every setting. Calibration should use partial pooling across settings to limit instability when labeled examples are scarce; the setting assignment at inference must rely only on available inputs, such as whether an answer is grounded in supplied context, not on its unknown hallucination label.",
+          "reasoning": "Studies report that uncertainty-based abstention can improve reliability and that uncertainty\u2013hallucination associations vary by model and setting, but variation alone does not show that separate thresholds will help. The hypothesis therefore tests whether setting-conditioned calibration adds value on untouched evaluation data, while accounting for small calibration samples through partial pooling. It treats uncertainty as potentially uninformative: gains are predicted only where held-out calibration data show a reproducible relationship, and uncertainty intervals should reveal when evidence is insufficient. No evaluation labels may be used to select thresholds.",
+          "supporting_evidence": [
+            "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d (2024; doi: 10.48550/arxiv.2404.10960) reports improved reliability from abstaining based on selected uncertainty measures, including avoidance of hallucinations on identified unanswerable questions.",
+            "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d (2024; doi: 10.48550/arxiv.2405.01563) reports a conformal abstention procedure with hallucination-rate guarantees under its evaluated setup.",
+            "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d (2026; doi: 10.48550/arxiv.2605.27016) reports that uncertainty\u2013hallucination associations vary across models and settings and are often weak. This motivates testing conditional calibration, but does not establish that it will improve performance."
+          ],
+          "contradictory_evidence": [
+            "Weak or unstable uncertainty\u2013error associations may leave no useful signal for any thresholding strategy.",
+            "Setting-specific calibration may overfit with small calibration samples, and distribution shift may invalidate the learned thresholds.",
+            "Separately calibrated thresholds are an incremental extension of existing calibration approaches; any advantage over a global threshold remains an empirical question."
+          ],
+          "testable_prediction": "For each model and benchmark, split labeled examples into calibration, validation, and untouched evaluation sets, with domains or datasets held out in evaluation. Define settings from inference-available features (for example, context-grounded versus closed-book questions). Compare a global threshold, independently calibrated setting thresholds, and a partially pooled setting-conditioned threshold; select thresholds using calibration data only and use validation data only for preregistered model selection. At the same overall answer coverage, measure hallucination rate, risk\u2013coverage area, per-setting risk, and bootstrap confidence intervals across datasets. The partially pooled method is predicted to lower aggregate hallucination rate versus the global threshold on held-out settings where uncertainty predicts error, without increasing overall abstention; report null or adverse results where this condition is not met.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "A calibrated internal correctness probe can expose overconfident errors missed by output uncertainty",
+          "description": "For models with accessible activations, a preregistered probe of answer-token internal states, trained to estimate whether a generated answer is correct, may identify overconfident errors that are not flagged by output-only uncertainty. The candidate incremental signal is directional disagreement: high output-derived confidence paired with low probe-estimated correctness. Its value must be evaluated as an error detector beyond the output-confidence baseline, not inferred merely from the existence of truthfulness information in representations.",
+          "reasoning": "The cited work reports that internal representations can encode truthfulness information, that this information may be concentrated in particular tokens, and that models can encode a correct answer yet generate an incorrect one. These observations motivate\u2014but do not prove\u2014the usefulness of a correctness probe for individual generated answers. Training and evaluation must be separated by examples and domains; controls should test whether the probe relies on answer format or dataset cues. The primary test isolates the signal\u2019s incremental detection value. Any abstention experiment should apply the same intervention and coverage constraint to the baseline and augmented detector so that a gain cannot be attributed simply to abstaining or regenerating more often.",
+          "supporting_evidence": [
+            "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d (2025; doi: 10.48550/arxiv.2410.02707) reports truthfulness information in internal representations, concentration of that information in specific tokens, failures of detector generalization across datasets, and cases where the model encodes a correct answer but generates an incorrect one.",
+            "\u201cINSIDE: LLMs\u2019 Internal States Retain the Power of Hallucination Detection\u201d (2024; doi: 10.48550/arxiv.2402.03744) proposes internal-state-based detection using semantic consistency information, including EigenScore, and reports experiments on QA benchmarks."
+          ],
+          "contradictory_evidence": [
+            "The reported internal-state error detectors fail to generalize across datasets, so a probe may not transfer to unseen domains or models.",
+            "Representations containing truthfulness information do not establish that a probe can produce a calibrated, answer-level correctness estimate.",
+            "The approach requires white-box activation access and labeled training data, limiting feasibility for many deployed models."
+          ],
+          "testable_prediction": "On multiple QA datasets, train a preregistered probe using activations at answer-bearing token positions and correctness labels from a fixed evaluator, with calibration and test examples disjoint and at least one dataset or domain held out. Calibrate the probe\u2019s probability of correctness on a separate split; estimate output-derived correctness confidence using a fixed output-only uncertainty method. Define the primary disagreement score before testing as max(0, output confidence \u2212 probe-estimated correctness). Compare output uncertainty alone with the augmented score using AUROC, AUPRC, error recall at matched answer coverage, and confidence intervals across held-out datasets. Include a format-only or shuffled-label probe control and evaluate performance within answer-format strata. The probe-based signal is predicted to improve error detection over output uncertainty on at least one held-out domain without relying on format cues; if it does not, the proposed incremental value is unsupported. In a secondary intervention test, use identical abstention rules at matched coverage for both detectors and measure residual hallucination rate.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How can uncertainty estimation reduce LLM hallucinations?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "A calibrated internal correctness probe can expose overconfident errors missed by output uncertainty",
+        "description": "For models with accessible activations, a preregistered probe of answer-token internal states, trained to estimate whether a generated answer is correct, may identify overconfident errors that are not flagged by output-only uncertainty. The candidate incremental signal is directional disagreement: high output-derived confidence paired with low probe-estimated correctness. Its value must be evaluated as an error detector beyond the output-confidence baseline, not inferred merely from the existence of truthfulness information in representations.",
+        "reasoning": "The cited work reports that internal representations can encode truthfulness information, that this information may be concentrated in particular tokens, and that models can encode a correct answer yet generate an incorrect one. These observations motivate\u2014but do not prove\u2014the usefulness of a correctness probe for individual generated answers. Training and evaluation must be separated by examples and domains; controls should test whether the probe relies on answer format or dataset cues. The primary test isolates the signal\u2019s incremental detection value. Any abstention experiment should apply the same intervention and coverage constraint to the baseline and augmented detector so that a gain cannot be attributed simply to abstaining or regenerating more often.",
+        "supporting_evidence": [
+          "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d (2025; doi: 10.48550/arxiv.2410.02707) reports truthfulness information in internal representations, concentration of that information in specific tokens, failures of detector generalization across datasets, and cases where the model encodes a correct answer but generates an incorrect one.",
+          "\u201cINSIDE: LLMs\u2019 Internal States Retain the Power of Hallucination Detection\u201d (2024; doi: 10.48550/arxiv.2402.03744) proposes internal-state-based detection using semantic consistency information, including EigenScore, and reports experiments on QA benchmarks."
+        ],
+        "contradictory_evidence": [
+          "The reported internal-state error detectors fail to generalize across datasets, so a probe may not transfer to unseen domains or models.",
+          "Representations containing truthfulness information do not establish that a probe can produce a calibrated, answer-level correctness estimate.",
+          "The approach requires white-box activation access and labeled training data, limiting feasibility for many deployed models."
+        ],
+        "testable_prediction": "On multiple QA datasets, train a preregistered probe using activations at answer-bearing token positions and correctness labels from a fixed evaluator, with calibration and test examples disjoint and at least one dataset or domain held out. Calibrate the probe\u2019s probability of correctness on a separate split; estimate output-derived correctness confidence using a fixed output-only uncertainty method. Define the primary disagreement score before testing as max(0, output confidence \u2212 probe-estimated correctness). Compare output uncertainty alone with the augmented score using AUROC, AUPRC, error recall at matched answer coverage, and confidence intervals across held-out datasets. Include a format-only or shuffled-label probe control and evaluate performance within answer-format strata. The probe-based signal is predicted to improve error detection over output uncertainty on at least one held-out domain without relying on format cues; if it does not, the proposed incremental value is unsupported. In a secondary intervention test, use identical abstention rules at matched coverage for both detectors and measure residual hallucination rate.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "Observable-context, partially pooled calibration can improve abstention without requiring deployment-time hallucination labels",
+        "description": "When uncertainty has measurable predictive value, calibrating abstention thresholds using observable context features and held-out correctness labels will reduce hallucination risk at a fixed answer coverage more reliably than either one global threshold or independently estimated thresholds for every setting. Calibration should use partial pooling across settings to limit instability when labeled examples are scarce; the setting assignment at inference must rely only on available inputs, such as whether an answer is grounded in supplied context, not on its unknown hallucination label.",
+        "reasoning": "Studies report that uncertainty-based abstention can improve reliability and that uncertainty\u2013hallucination associations vary by model and setting, but variation alone does not show that separate thresholds will help. The hypothesis therefore tests whether setting-conditioned calibration adds value on untouched evaluation data, while accounting for small calibration samples through partial pooling. It treats uncertainty as potentially uninformative: gains are predicted only where held-out calibration data show a reproducible relationship, and uncertainty intervals should reveal when evidence is insufficient. No evaluation labels may be used to select thresholds.",
+        "supporting_evidence": [
+          "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d (2024; doi: 10.48550/arxiv.2404.10960) reports improved reliability from abstaining based on selected uncertainty measures, including avoidance of hallucinations on identified unanswerable questions.",
+          "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d (2024; doi: 10.48550/arxiv.2405.01563) reports a conformal abstention procedure with hallucination-rate guarantees under its evaluated setup.",
+          "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d (2026; doi: 10.48550/arxiv.2605.27016) reports that uncertainty\u2013hallucination associations vary across models and settings and are often weak. This motivates testing conditional calibration, but does not establish that it will improve performance."
+        ],
+        "contradictory_evidence": [
+          "Weak or unstable uncertainty\u2013error associations may leave no useful signal for any thresholding strategy.",
+          "Setting-specific calibration may overfit with small calibration samples, and distribution shift may invalidate the learned thresholds.",
+          "Separately calibrated thresholds are an incremental extension of existing calibration approaches; any advantage over a global threshold remains an empirical question."
+        ],
+        "testable_prediction": "For each model and benchmark, split labeled examples into calibration, validation, and untouched evaluation sets, with domains or datasets held out in evaluation. Define settings from inference-available features (for example, context-grounded versus closed-book questions). Compare a global threshold, independently calibrated setting thresholds, and a partially pooled setting-conditioned threshold; select thresholds using calibration data only and use validation data only for preregistered model selection. At the same overall answer coverage, measure hallucination rate, risk\u2013coverage area, per-setting risk, and bootstrap confidence intervals across datasets. The partially pooled method is predicted to lower aggregate hallucination rate versus the global threshold on held-out settings where uncertainty predicts error, without increasing overall abstention; report null or adverse results where this condition is not met.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The comparison at matched coverage makes the central claim more informative than simply comparing raw hallucination rates at different abstention levels.",
+          "The hypothesis acknowledges that calibration may be weak when uncertainty is poorly associated with hallucinations and that setting-specific calibration needs more data."
+        ],
+        "weaknesses": [
+          "Separate thresholds are a straightforward extension of known calibration practice, so the novelty appears limited.",
+          "The reasoning supports variation in uncertainty\u2013hallucination associations, but does not establish that separately calibrated thresholds will improve performance; the associations could be too weak or unstable to exploit.",
+          "The cited studies are not identified with enough detail here to verify their methods or reported results, especially the supplied 2026 study.",
+          "Calibration by hallucination type may require labels unavailable at deployment, and performance may be sensitive to dataset shift and small per-setting sample sizes."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The proposed comparison needs to avoid using evaluation-set labels to choose thresholds; otherwise the reported gain could be calibration leakage.",
+          "\u201cLower hallucination rates in at least some settings\u201d is a weak success criterion and may permit no meaningful overall benefit. The claim also leaves unclear how the settings are identified at inference time."
+        ],
+        "recommendation": "Testable but incremental. Treat any gains as provisional until evaluated with held-out calibration data, realistic setting assignment, and uncertainty intervals across datasets."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The proposed disagreement signal is conceptually distinct from uncertainty calculated only from generated text or token probabilities.",
+          "The prediction includes multiple datasets and matched-coverage comparisons, which can reveal whether the signal adds value beyond a basic uncertainty baseline.",
+          "The reasoning acknowledges generalization limitations rather than assuming internal signals transfer reliably."
+        ],
+        "weaknesses": [
+          "\u201cInternal truthfulness information\u201d is not operationally defined. A representation that encodes a correct answer does not necessarily provide a usable, calibrated truthfulness signal for individual outputs.",
+          "Evidence that internal representations contain relevant information does not by itself establish that an internal\u2013output disagreement detector will identify errors missed by uncertainty baselines.",
+          "The cited evidence is described generically and cannot be independently assessed from the provided details.",
+          "The proposal may depend on white-box access, model-specific probes, and substantial labeled data, limiting feasibility across deployed models."
+        ],
+        "plausibility_score": 5.0,
+        "novelty_score": 6.0,
+        "testability_score": 6.0,
+        "major_concerns": [
+          "A detector could appear successful by exploiting dataset or answer-format cues rather than truthfulness disagreement; controls and held-out domains are essential.",
+          "The proposed intervention combines detection with abstention or regeneration, so any reduction in hallucinations may be due to the intervention rather than the disagreement signal. The matched-coverage comparison must isolate the signal\u2019s incremental contribution."
+        ],
+        "recommendation": "Promising as a research question, but the key signal is underspecified and the evidence supports representational availability more than practical detection. Require explicit, preregistered signal construction and strong baseline controls."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The hypothesis addresses a real trade-off: abstention can improve reliability but withholds answers, while verification may retain some answer coverage.",
+          "It explicitly treats uncertainty-triggered verification as an unproven extension and notes failure modes involving weak uncertainty signals and incomplete evidence.",
+          "The fixed tool-use budget provides a relevant constraint for comparing routing policies."
+        ],
+        "weaknesses": [
+          "Uncertainty-guided retrieval or verification is a broadly familiar strategy, so the novelty appears limited unless the routing or verification method is distinctive.",
+          "The cited abstention and detection results do not directly support the claimed benefit of external verification.",
+          "The prediction that the system answers more questions than abstention-only is partly built into the design; it does not establish that those additional answers are correct.",
+          "Random verification is a weak comparator: a stronger baseline could route by other features or use retrieval for all eligible questions under the same budget."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "A lower hallucination rate than random verification does not show that uncertainty is a useful routing signal; gains could arise from verification itself. Include a matched-budget, well-specified alternative routing baseline.",
+          "Define hallucination, answer coverage, verification success, and tool-use cost in advance. Retrieval can introduce unsupported evidence or false confidence, so evaluation must measure correctness of the final answer, not merely whether evidence was retrieved."
+        ],
+        "recommendation": "A feasible and plausible experiment, but the stated prediction is not strongly diagnostic of the uncertainty-routing mechanism. Interpret results cautiously unless the design separates routing value from the general benefit of verification."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "The hypothesis distinguishes inference-available context from unknown evaluation labels, avoiding a direct form of label leakage.",
+          "It appropriately treats weak uncertainty\u2013error association as a possible null result rather than assuming uncertainty is useful.",
+          "The proposed comparison includes global, independently calibrated, and partially pooled thresholds, with evaluation on untouched data."
+        ],
+        "weaknesses": [
+          "The claimed benefit of partial pooling depends on an unspecified pooling model, prior, and threshold-selection objective; different choices could produce materially different results.",
+          "\u201cWhere uncertainty predicts error\u201d is not operationally defined, and conditioning the prediction on this relationship risks making the claim difficult to falsify.",
+          "A fixed overall coverage comparison makes \u201cwithout increasing overall abstention\u201d largely redundant; it does not by itself establish better risk across settings.",
+          "Held-out domains may differ in both error prevalence and uncertainty calibration, so poor transfer would not isolate whether the thresholding strategy or distribution shift caused the result."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 7.0,
+        "major_concerns": [
+          "The evaluation plan leaves key choices\u2014partial-pooling specification, coverage matching, and whether thresholds are compared at identical or optimized coverage\u2014open to researcher degrees of freedom.",
+          "Risk\u2013coverage area and aggregate hallucination rate can obscure severe per-setting failures; bootstrap intervals across datasets may also be unreliable with few datasets.",
+          "The cited evidence motivates calibration but does not establish that context-conditioned partial pooling improves out-of-domain performance. The unusually future-dated supporting citation should be independently verified."
+        ],
+        "recommendation": "Worth testing as a modest calibration study, but the central advantage is not yet well specified and may disappear under weak signal or domain shift. Preregister the pooling model and comparison protocol; interpret any aggregate gain alongside per-setting results."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The description correctly distinguishes information encoded in representations from demonstrated utility as an answer-level error detector.",
+          "It proposes a direct incremental comparison against output-only uncertainty and includes controls for format and dataset cues.",
+          "Separating training, calibration, and evaluation data, and matching coverage in the intervention test, addresses important sources of inflated performance."
+        ],
+        "weaknesses": [
+          "Probe performance may reflect answer identity, topic, or dataset artifacts rather than a general correctness signal, even after format-only controls.",
+          "Correctness labels from a fixed evaluator can be noisy or systematically biased, and probe calibration against those labels does not establish calibrated factual correctness.",
+          "The disagreement score is only one particular fusion rule; failure could reflect that score rather than absence of useful internal information, while success may be narrowly domain-specific.",
+          "The plan does not specify how answer-bearing token positions are identified consistently across answer lengths or generation styles."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Existing internal-state detectors reportedly have generalization problems, and the proposed held-out-domain test is therefore a substantial risk to the central claim.",
+          "AUROC and AUPRC comparisons need a clearly preregistered statistical procedure and adequate independent test data; score calibration and domain transfer should not be conflated.",
+          "White-box access and labeled correctness data sharply limit deployment applicability, while evaluator error could make the probe appear to detect correctness when it is detecting the evaluator's judgments."
+        ],
+        "recommendation": "A testable and reasonably motivated hypothesis, but evidence that representations contain truthfulness information is not sufficient evidence for robust incremental detection. Treat cross-domain generalization and label validity as decisive, and avoid interpreting a single-dataset gain as general utility."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4394947099",
+        "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+        "abstract": "A major barrier towards the practical deployment of large language models (LLMs) is their lack of reliability. Three situations where this is particularly apparent are correctness, hallucinations when given unanswerable questions, and safety. In all three cases, models should ideally abstain from responding, much like humans, whose ability to understand uncertainty makes us refrain from answering questions we don't know. Inspired by analogous approaches in classification, this study explores the feasibility and efficacy of abstaining while uncertain in the context of LLMs within the domain of question-answering. We investigate two kinds of uncertainties, statistical uncertainty metrics and a distinct verbalized measure, termed as In-Dialogue Uncertainty (InDU). Using these uncertainty measures combined with models with and without Reinforcement Learning with Human Feedback (RLHF), we show that in all three situations, abstention based on the right kind of uncertainty measure can boost the reliability of LLMs. By sacrificing only a few highly uncertain samples we can improve correctness by 2% to 8%, avoid 50% hallucinations via correctly identifying unanswerable questions and increase safety by 70% up to 99% with almost no additional computational overhead.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2404.10960",
+        "cited_by_count": 82
+      },
+      {
+        "id": "https://openalex.org/W4403928636",
+        "title": "LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations",
+        "abstract": "Large language models (LLMs) often produce errors, including factual inaccuracies, biases, and reasoning failures, collectively referred to as \"hallucinations\". Recent studies have demonstrated that LLMs' internal states encode information regarding the truthfulness of their outputs, and that this information can be utilized to detect errors. In this work, we show that the internal representations of LLMs encode much more information about truthfulness than previously recognized. We first discover that the truthfulness information is concentrated in specific tokens, and leveraging this property significantly enhances error detection performance. Yet, we show that such error detectors fail to generalize across datasets, implying that -- contrary to prior claims -- truthfulness encoding is not universal but rather multifaceted. Next, we show that internal representations can also be used for predicting the types of errors the model is likely to make, facilitating the development of tailored mitigation strategies. Lastly, we reveal a discrepancy between LLMs' internal encoding and external behavior: they may encode the correct answer, yet consistently generate an incorrect one. Taken together, these insights deepen our understanding of LLM errors from the model's internal perspective, which can guide future research on enhancing error analysis and mitigation.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.48550/arxiv.2410.02707",
+        "cited_by_count": 428
+      },
+      {
+        "id": "https://openalex.org/W4391631744",
+        "title": "INSIDE: LLMs' Internal States Retain the Power of Hallucination Detection",
+        "abstract": "Knowledge hallucination have raised widespread concerns for the security and reliability of deployed LLMs. Previous efforts in detecting hallucinations have been employed at logit-level uncertainty estimation or language-level self-consistency evaluation, where the semantic information is inevitably lost during the token-decoding procedure. Thus, we propose to explore the dense semantic information retained within LLMs' \\textbf{IN}ternal \\textbf{S}tates for halluc\\textbf{I}nation \\textbf{DE}tection (\\textbf{INSIDE}). In particular, a simple yet effective \\textbf{EigenScore} metric is proposed to better evaluate responses' self-consistency, which exploits the eigenvalues of responses' covariance matrix to measure the semantic consistency/diversity in the dense embedding space. Furthermore, from the perspective of self-consistent hallucination detection, a test time feature clipping approach is explored to truncate extreme activations in the internal states, which reduces overconfident generations and potentially benefits the detection of overconfident hallucinations. Extensive experiments and ablation studies are performed on several popular LLMs and question-answering (QA) benchmarks, showing the effectiveness of our proposal.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2402.03744",
+        "cited_by_count": 569
+      },
+      {
+        "id": "https://openalex.org/W7162551610",
+        "title": "How Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?",
+        "abstract": "Large language models (LLMs) can hallucinate, but do model uncertainty estimators reliably reveal when they do? Although uncertainty estimators are increasingly used to identify unreliable generations, their relationship with hallucination remains poorly understood and is often taken for granted. We systematically evaluate 46 uncertainty estimators across complementary hallucination settings, covering both intrinsic hallucinations, where outputs are unsupported by the provided context, and extrinsic hallucinations, where claims are unsupported by expected model knowledge. Across four benchmarks and multiple LLMs, we find that the association between uncertainty and hallucination varies widely and is often weak, depending on the hallucination setting and the model under evaluation. These results challenge the use of uncertainty as a direct signal of hallucination and clarify when it provides useful information.",
+        "publication_year": 2026,
+        "doi": "https://doi.org/10.48550/arxiv.2605.27016",
+        "cited_by_count": 1
+      },
+      {
+        "id": "https://openalex.org/W4396763774",
+        "title": "Mitigating LLM Hallucinations via Conformal Abstention",
+        "abstract": "We develop a principled procedure for determining when a large language model (LLM) should abstain from responding (e.g., by saying \"I don't know\") in a general domain, instead of resorting to possibly \"hallucinating\" a non-sensical or incorrect answer. Building on earlier approaches that use self-consistency as a more reliable measure of model confidence, we propose using the LLM itself to self-evaluate the similarity between each of its sampled responses for a given query. We then further leverage conformal prediction techniques to develop an abstention procedure that benefits from rigorous theoretical guarantees on the hallucination rate (error rate). Experimentally, our resulting conformal abstention method reliably bounds the hallucination rate on various closed-book, open-domain generative question answering datasets, while also maintaining a significantly less conservative abstention rate on a dataset with long responses (Temporal Sequences) compared to baselines using log-probability scores to quantify uncertainty, while achieveing comparable performance on a dataset with short answers (TriviaQA). To evaluate the experiments automatically, one needs to determine if two responses are equivalent given a question. Following standard practice, we use a thresholded similarity function to determine if two responses match, but also provide a method for calibrating the threshold based on conformal prediction, with theoretical guarantees on the accuracy of the match prediction, which might be of independent interest.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.48550/arxiv.2405.01563",
+        "cited_by_count": 134
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.22,
+        "explanation": "Both aim to reduce hallucinations through detection-related interventions, but H1 calibrates uncertainty thresholds for abstention, whereas H2 detects errors using disagreement between internal representations and generated output."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.48,
+        "explanation": "Both use estimated uncertainty to decide how to handle potentially unreliable answers. H1 adjusts abstention thresholds across settings, while H3 routes uncertain answers to external verification, preserving coverage rather than relying only on abstention."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.34,
+        "explanation": "Both propose detecting likely hallucinations and intervening to reduce them, but use different signals and responses: H2 compares internal and output truthfulness information, while H3 uses uncertainty to trigger external evidence checking."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.42,
+        "explanation": "Both address reducing hallucination risk by improving uncertainty-based error detection and abstention. However, E1_1 focuses on context-conditioned, partially pooled calibration of abstention thresholds using held-out correctness labels, while E1_2 tests whether an internal-state probe adds an error-detection signal beyond output-derived confidence. They share the application area but propose distinct methods and central claims."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how uncertainty estimation can reduce LLM hallucinations, especially whether signals of uncertainty can identify errors and support safer answering without relying on unsupported confidence.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "For models with accessible activations, a calibrated probe of answer-token internal states may identify incorrect answers that output-only uncertainty misses. The key proposed signal is disagreement: high output-derived confidence paired with low probe-estimated correctness. Its value must be shown as incremental error-detection performance, not inferred merely from truthfulness-related information being present in representations.",
+      "why_it_is_promising": [
+        "It asks a diagnostic question: whether internal-state information adds error-detection value beyond an explicit output-uncertainty baseline.",
+        "The proposed comparison is testable and includes held-out data, calibration, format controls, and matched-coverage evaluation.",
+        "The reasoning appropriately treats representational information as motivation for a test, not proof that the probe will work.",
+        "If successful, the signal could help flag overconfident errors that ordinary output uncertainty fails to identify."
+      ],
+      "major_remaining_concerns": [
+        "Internal representations may encode answer identity, topic, dataset, or evaluator-specific patterns rather than a general signal of factual correctness. Format controls alone may not rule out these shortcuts.",
+        "Correctness labels from a fixed evaluator may be noisy or biased; calibration to those labels would not necessarily mean calibration to factual truth.",
+        "Probe performance may fail to generalize across domains, models, or answer-generation styles. A single-domain gain would not establish broad utility.",
+        "The answer-bearing token selection, probe architecture, calibration procedure, fusion score, and statistical comparison should be specified before evaluation to limit researcher degrees of freedom.",
+        "The proposed approach requires white-box model access and labeled examples, limiting applicability to many deployed systems.",
+        "An abstention intervention could produce gains because of abstention itself. Matched coverage and identical intervention rules are needed to isolate the probe's incremental contribution."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: Observable-context, partially pooled calibration of abstention thresholds may improve hallucination risk at fixed answer coverage over a single global threshold, provided uncertainty predicts errors and thresholds are selected without evaluation-label leakage. This is a practical, comparatively incremental alternative, but its advantage depends on a preregistered pooling method and robustness to domain shift.",
+        "Uncertainty-guided verification or retrieval may reduce errors while preserving more answer coverage than abstention alone. This remains an alternative from the review process, but verification itself and routing quality must be separated with matched-budget baselines; retrieved evidence can also be misleading."
+      ],
+      "unresolved_questions": [
+        "Does the internal probe add predictive value over strong output-only uncertainty methods on genuinely held-out domains, rather than only on examples resembling its training data?",
+        "How should correctness labels be validated, and how sensitive are conclusions to evaluator disagreement or evaluator bias?",
+        "Which answer-token positions and probe construction yield a stable correctness estimate across different answer lengths and generation styles?",
+        "Does a successful error detector reduce residual hallucinations under a matched-coverage abstention policy, or does it mainly improve ranking metrics without useful operational benefit?",
+        "How much labeled data and model-specific retraining are required, and can the signal transfer between models?"
+      ],
+      "recommended_experiment": "Run a preregistered, multi-domain QA study on models with accessible activations. Separate probe-training, calibration, validation, and untouched test data by example, and hold out at least one domain or dataset for final evaluation. Define answer-bearing token positions, the probe, evaluator-based correctness labels, output-only uncertainty method, and the disagreement score in advance. Compare output uncertainty alone against the augmented score using AUROC, AUPRC, and error recall at matched answer coverage, with uncertainty intervals and results reported separately by held-out domain and answer-format stratum. Include shuffled-label and format-only controls, plus checks for answer identity and topic cues where feasible. Validate a subset of correctness labels independently or report evaluator disagreement. In a secondary test, apply identical abstention rules at matched coverage to both detectors and compare residual error rates. Treat cross-domain incremental detection\u2014not success on a single dataset\u2014as the decisive result; a null or adverse result should count against the proposed signal.",
+      "overall_assessment": "E1_2 is the strongest research lead because it proposes a relatively direct test of whether uncertainty estimation can expose errors missed by existing output-based signals. Its Elo advantage is not evidence that it is correct, and the reviews identify substantial risks around shortcut learning, label validity, calibration, and generalization. The approach is best treated as a focused research hypothesis with a demanding validation bar, not as an established method for reducing hallucinations. E1_1 remains a more deployment-oriented alternative, while uncertainty-guided verification is plausible but requires especially careful controls to show that uncertainty-based routing, rather than verification itself, provides the benefit."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H2",
+            "title": "Internal\u2013output disagreement can flag errors for intervention",
+            "description": "A detector that compares truthfulness information in a model's internal representations with the truthfulness of its generated answer will identify hallucinations missed by uncertainty scores based only on the final text or token probabilities.",
+            "reasoning": "The supplied literature reports that internal representations contain information useful for hallucination detection, that some truthfulness information is concentrated in particular tokens, and that models can internally encode a correct answer while consistently generating an incorrect one. This suggests that disagreement between an internal truthfulness signal and the expressed answer could identify a distinct failure mode. Using that disagreement to trigger abstention or regeneration may reduce hallucinations, though cross-dataset generalization is a concern.",
+            "supporting_evidence": [
+              "The 2025 paper reports that internal representations encode truthfulness information and that models may encode the correct answer while generating an incorrect one.",
+              "The 2025 paper reports that truthfulness information can be concentrated in specific tokens.",
+              "INSIDE proposes using internal states and EigenScore for hallucination detection."
+            ],
+            "contradictory_evidence": [
+              "The 2025 paper reports that internal-state error detectors fail to generalize across datasets.",
+              "An internal truthfulness signal may not be sufficiently reliable or accessible in every model to support a useful disagreement detector."
+            ],
+            "testable_prediction": "On multiple QA datasets, compare an intervention triggered by internal\u2013output disagreement with interventions triggered by token-probability uncertainty alone at matched coverage. The disagreement-based intervention will detect additional incorrect answers and reduce the residual hallucination rate on at least one dataset, with performance varying across datasets.",
+            "elo_rating": 1030.4968829087939,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Setting-specific calibration improves uncertainty-based abstention",
+            "description": "Calibrating abstention thresholds separately for each model and hallucination setting will reduce hallucinations more effectively than applying one global uncertainty threshold.",
+            "reasoning": "Uncertainty-based abstention can improve reliability, and conformal abstention has been reported to bound hallucination rates under its evaluation setup. However, the supplied 2026 study reports that uncertainty\u2013hallucination associations vary across models and between intrinsic and extrinsic hallucinations. A single threshold may therefore be poorly matched to some settings; setting-specific calibration may better identify when abstention is warranted.",
+            "supporting_evidence": [
+              "The 2024 study on uncertainty-based abstention reports reduced hallucinations by abstaining on questions identified as unanswerable.",
+              "The 2024 conformal-abstention study reports procedures that bound hallucination rates on evaluated QA datasets.",
+              "The supplied 2026 study reports that uncertainty\u2013hallucination associations vary by model and hallucination setting."
+            ],
+            "contradictory_evidence": [
+              "The supplied 2026 study reports that uncertainty may be weakly associated with hallucinations, so calibration may not yield a useful signal in every setting.",
+              "Separate calibration can require more labeled examples and may become unreliable under distribution shift."
+            ],
+            "testable_prediction": "On held-out QA data, calibrate abstention thresholds separately by model and by intrinsic versus extrinsic hallucination setting, then compare with a single global threshold at matched coverage. The setting-specific approach will produce lower hallucination rates in at least some settings without requiring a larger overall abstention rate.",
+            "elo_rating": 1000.736306793522,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "Uncertainty-triggered verification reduces hallucinations while preserving answers",
+            "description": "Using estimated uncertainty to route answers to external evidence checking, rather than relying only on abstention, will reduce hallucinations while preserving more answer coverage.",
+            "reasoning": "The supplied studies show that uncertainty can support abstention and that self-consistency or internal-state measures can help identify unreliable outputs, but abstention necessarily withholds answers. A plausible alternative is to use high uncertainty as a trigger for retrieval or evidence verification, then answer only when the claim is supported. This is a proposed extension, not a result established by the retrieved literature.",
+            "supporting_evidence": [
+              "The 2024 uncertainty-based abstention study reports that uncertainty-guided abstention can improve reliability.",
+              "The 2024 conformal-abstention study uses response consistency to identify cases where answering is risky.",
+              "INSIDE reports that internal-state measures can provide signals for hallucination detection."
+            ],
+            "contradictory_evidence": [
+              "The retrieved literature does not directly establish that uncertainty-triggered retrieval or verification reduces hallucinations.",
+              "Uncertainty estimators may be weakly aligned with hallucinations in some models or settings, potentially routing the wrong cases for verification.",
+              "Retrieved evidence may be incomplete or ambiguous, so verification does not guarantee that a response is correct."
+            ],
+            "testable_prediction": "At a fixed tool-use budget, compare uncertainty-triggered evidence verification with random verification and abstention-only baselines. The uncertainty-triggered verification system will achieve a lower hallucination rate than random verification while answering more questions than the abstention-only system.",
+            "elo_rating": 968.7668102976842,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H2",
+          "H1"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The comparison at matched coverage makes the central claim more informative than simply comparing raw hallucination rates at different abstention levels.",
+              "The hypothesis acknowledges that calibration may be weak when uncertainty is poorly associated with hallucinations and that setting-specific calibration needs more data."
+            ],
+            "weaknesses": [
+              "Separate thresholds are a straightforward extension of known calibration practice, so the novelty appears limited.",
+              "The reasoning supports variation in uncertainty\u2013hallucination associations, but does not establish that separately calibrated thresholds will improve performance; the associations could be too weak or unstable to exploit.",
+              "The cited studies are not identified with enough detail here to verify their methods or reported results, especially the supplied 2026 study.",
+              "Calibration by hallucination type may require labels unavailable at deployment, and performance may be sensitive to dataset shift and small per-setting sample sizes."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "The proposed comparison needs to avoid using evaluation-set labels to choose thresholds; otherwise the reported gain could be calibration leakage.",
+              "\u201cLower hallucination rates in at least some settings\u201d is a weak success criterion and may permit no meaningful overall benefit. The claim also leaves unclear how the settings are identified at inference time."
+            ],
+            "recommendation": "Testable but incremental. Treat any gains as provisional until evaluated with held-out calibration data, realistic setting assignment, and uncertainty intervals across datasets."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The proposed disagreement signal is conceptually distinct from uncertainty calculated only from generated text or token probabilities.",
+              "The prediction includes multiple datasets and matched-coverage comparisons, which can reveal whether the signal adds value beyond a basic uncertainty baseline.",
+              "The reasoning acknowledges generalization limitations rather than assuming internal signals transfer reliably."
+            ],
+            "weaknesses": [
+              "\u201cInternal truthfulness information\u201d is not operationally defined. A representation that encodes a correct answer does not necessarily provide a usable, calibrated truthfulness signal for individual outputs.",
+              "Evidence that internal representations contain relevant information does not by itself establish that an internal\u2013output disagreement detector will identify errors missed by uncertainty baselines.",
+              "The cited evidence is described generically and cannot be independently assessed from the provided details.",
+              "The proposal may depend on white-box access, model-specific probes, and substantial labeled data, limiting feasibility across deployed models."
+            ],
+            "plausibility_score": 5.0,
+            "novelty_score": 6.0,
+            "testability_score": 6.0,
+            "major_concerns": [
+              "A detector could appear successful by exploiting dataset or answer-format cues rather than truthfulness disagreement; controls and held-out domains are essential.",
+              "The proposed intervention combines detection with abstention or regeneration, so any reduction in hallucinations may be due to the intervention rather than the disagreement signal. The matched-coverage comparison must isolate the signal\u2019s incremental contribution."
+            ],
+            "recommendation": "Promising as a research question, but the key signal is underspecified and the evidence supports representational availability more than practical detection. Require explicit, preregistered signal construction and strong baseline controls."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The hypothesis addresses a real trade-off: abstention can improve reliability but withholds answers, while verification may retain some answer coverage.",
+              "It explicitly treats uncertainty-triggered verification as an unproven extension and notes failure modes involving weak uncertainty signals and incomplete evidence.",
+              "The fixed tool-use budget provides a relevant constraint for comparing routing policies."
+            ],
+            "weaknesses": [
+              "Uncertainty-guided retrieval or verification is a broadly familiar strategy, so the novelty appears limited unless the routing or verification method is distinctive.",
+              "The cited abstention and detection results do not directly support the claimed benefit of external verification.",
+              "The prediction that the system answers more questions than abstention-only is partly built into the design; it does not establish that those additional answers are correct.",
+              "Random verification is a weak comparator: a stronger baseline could route by other features or use retrieval for all eligible questions under the same budget."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "A lower hallucination rate than random verification does not show that uncertainty is a useful routing signal; gains could arise from verification itself. Include a matched-budget, well-specified alternative routing baseline.",
+              "Define hallucination, answer coverage, verification success, and tool-use cost in advance. Retrieval can introduce unsupported evidence or false confidence, so evaluation must measure correctness of the final answer, not merely whether evidence was retrieved."
+            ],
+            "recommendation": "A feasible and plausible experiment, but the stated prediction is not strongly diagnostic of the uncertainty-routing mechanism. Interpret results cautiously unless the design separates routing value from the general benefit of verification."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.22,
+            "explanation": "Both aim to reduce hallucinations through detection-related interventions, but H1 calibrates uncertainty thresholds for abstention, whereas H2 detects errors using disagreement between internal representations and generated output."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.48,
+            "explanation": "Both use estimated uncertainty to decide how to handle potentially unreliable answers. H1 adjusts abstention thresholds across settings, while H3 routes uncertain answers to external verification, preserving coverage rather than relying only on abstention."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.34,
+            "explanation": "Both propose detecting likely hallucinations and intervening to reduce them, but use different signals and responses: H2 compares internal and output truthfulness information, while H3 uses uncertainty to trigger external evidence checking."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "Observable-context, partially pooled calibration can improve abstention without requiring deployment-time hallucination labels",
+            "description": "When uncertainty has measurable predictive value, calibrating abstention thresholds using observable context features and held-out correctness labels will reduce hallucination risk at a fixed answer coverage more reliably than either one global threshold or independently estimated thresholds for every setting. Calibration should use partial pooling across settings to limit instability when labeled examples are scarce; the setting assignment at inference must rely only on available inputs, such as whether an answer is grounded in supplied context, not on its unknown hallucination label.",
+            "reasoning": "Studies report that uncertainty-based abstention can improve reliability and that uncertainty\u2013hallucination associations vary by model and setting, but variation alone does not show that separate thresholds will help. The hypothesis therefore tests whether setting-conditioned calibration adds value on untouched evaluation data, while accounting for small calibration samples through partial pooling. It treats uncertainty as potentially uninformative: gains are predicted only where held-out calibration data show a reproducible relationship, and uncertainty intervals should reveal when evidence is insufficient. No evaluation labels may be used to select thresholds.",
+            "supporting_evidence": [
+              "\u201cUncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations\u201d (2024; doi: 10.48550/arxiv.2404.10960) reports improved reliability from abstaining based on selected uncertainty measures, including avoidance of hallucinations on identified unanswerable questions.",
+              "\u201cMitigating LLM Hallucinations via Conformal Abstention\u201d (2024; doi: 10.48550/arxiv.2405.01563) reports a conformal abstention procedure with hallucination-rate guarantees under its evaluated setup.",
+              "\u201cHow Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?\u201d (2026; doi: 10.48550/arxiv.2605.27016) reports that uncertainty\u2013hallucination associations vary across models and settings and are often weak. This motivates testing conditional calibration, but does not establish that it will improve performance."
+            ],
+            "contradictory_evidence": [
+              "Weak or unstable uncertainty\u2013error associations may leave no useful signal for any thresholding strategy.",
+              "Setting-specific calibration may overfit with small calibration samples, and distribution shift may invalidate the learned thresholds.",
+              "Separately calibrated thresholds are an incremental extension of existing calibration approaches; any advantage over a global threshold remains an empirical question."
+            ],
+            "testable_prediction": "For each model and benchmark, split labeled examples into calibration, validation, and untouched evaluation sets, with domains or datasets held out in evaluation. Define settings from inference-available features (for example, context-grounded versus closed-book questions). Compare a global threshold, independently calibrated setting thresholds, and a partially pooled setting-conditioned threshold; select thresholds using calibration data only and use validation data only for preregistered model selection. At the same overall answer coverage, measure hallucination rate, risk\u2013coverage area, per-setting risk, and bootstrap confidence intervals across datasets. The partially pooled method is predicted to lower aggregate hallucination rate versus the global threshold on held-out settings where uncertainty predicts error, without increasing overall abstention; report null or adverse results where this condition is not met.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "A calibrated internal correctness probe can expose overconfident errors missed by output uncertainty",
+            "description": "For models with accessible activations, a preregistered probe of answer-token internal states, trained to estimate whether a generated answer is correct, may identify overconfident errors that are not flagged by output-only uncertainty. The candidate incremental signal is directional disagreement: high output-derived confidence paired with low probe-estimated correctness. Its value must be evaluated as an error detector beyond the output-confidence baseline, not inferred merely from the existence of truthfulness information in representations.",
+            "reasoning": "The cited work reports that internal representations can encode truthfulness information, that this information may be concentrated in particular tokens, and that models can encode a correct answer yet generate an incorrect one. These observations motivate\u2014but do not prove\u2014the usefulness of a correctness probe for individual generated answers. Training and evaluation must be separated by examples and domains; controls should test whether the probe relies on answer format or dataset cues. The primary test isolates the signal\u2019s incremental detection value. Any abstention experiment should apply the same intervention and coverage constraint to the baseline and augmented detector so that a gain cannot be attributed simply to abstaining or regenerating more often.",
+            "supporting_evidence": [
+              "\u201cLLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations\u201d (2025; doi: 10.48550/arxiv.2410.02707) reports truthfulness information in internal representations, concentration of that information in specific tokens, failures of detector generalization across datasets, and cases where the model encodes a correct answer but generates an incorrect one.",
+              "\u201cINSIDE: LLMs\u2019 Internal States Retain the Power of Hallucination Detection\u201d (2024; doi: 10.48550/arxiv.2402.03744) proposes internal-state-based detection using semantic consistency information, including EigenScore, and reports experiments on QA benchmarks."
+            ],
+            "contradictory_evidence": [
+              "The reported internal-state error detectors fail to generalize across datasets, so a probe may not transfer to unseen domains or models.",
+              "Representations containing truthfulness information do not establish that a probe can produce a calibrated, answer-level correctness estimate.",
+              "The approach requires white-box activation access and labeled training data, limiting feasibility for many deployed models."
+            ],
+            "testable_prediction": "On multiple QA datasets, train a preregistered probe using activations at answer-bearing token positions and correctness labels from a fixed evaluator, with calibration and test examples disjoint and at least one dataset or domain held out. Calibrate the probe\u2019s probability of correctness on a separate split; estimate output-derived correctness confidence using a fixed output-only uncertainty method. Define the primary disagreement score before testing as max(0, output confidence \u2212 probe-estimated correctness). Compare output uncertainty alone with the augmented score using AUROC, AUPRC, error recall at matched answer coverage, and confidence intervals across held-out datasets. Include a format-only or shuffled-label probe control and evaluate performance within answer-format strata. The probe-based signal is predicted to improve error detection over output uncertainty on at least one held-out domain without relying on format cues; if it does not, the proposed incremental value is unsupported. In a secondary intervention test, use identical abstention rules at matched coverage for both detectors and measure residual hallucination rate.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}

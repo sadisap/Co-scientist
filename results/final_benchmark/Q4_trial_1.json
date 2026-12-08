@@ -1,0 +1,888 @@
+{
+  "question_id": "Q4",
+  "research_goal": "How does retrieval quality affect LLM factual accuracy?",
+  "trial": 1,
+  "evaluator_model": "gpt-4.1-mini",
+  "papers": [
+    {
+      "id": "https://openalex.org/W4402670192",
+      "title": "When Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation",
+      "abstract": "Large Language Models (LLMs) have been found to have difficulty knowing they do not possess certain knowledge and tend to provide specious answers in such cases. Retrieval Augmentation (RA) has been extensively studied to mitigate LLMs\u2019 hallucinations. However, due to the extra overhead and unassured quality of retrieval, it may not be optimal to conduct RA all the time. A straightforward idea is to only conduct retrieval when LLMs are uncertain about a question. This motivates us to enhance the LLMs\u2019 ability to perceive their knowledge boundaries to help RA. In this paper, we first quantitatively measure LLMs\u2019 such ability and confirm their overconfidence. Then, we study how LLMs\u2019 certainty about a question correlates with their dependence on external retrieved information. We propose several methods to enhance LLMs\u2019 perception of knowledge boundaries and show that they are effective in reducing overconfidence. Additionally, equipped with these methods, LLMs can achieve comparable or even better performance of RA with much fewer retrieval calls.",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.findings-acl.675",
+      "cited_by_count": 96
+    },
+    {
+      "id": "https://openalex.org/W7215154508",
+      "title": "EVALUATING GROUNDING STRATEGIES FOR FACTUAL ACCURACY AND INFORMATION COVERAGE IN LLM-GENERATED REVIEW SUMMARIES",
+      "abstract": "Large Language Models (LLMs) are increasingly used to summarize business data such as customer reviews. Although these models produce fluent outputs, they can generate statements that are not fully supported by the input data, a problem referred to as hallucination. In business analytics, where summaries may directly influence operational decisions, this creates a significant reliability risk. This thesis investigates how different grounding strategies affect the quality of LLM-generated restaurant review summaries. Grounding constrains generation to rely on explicitly provided external data rather than on knowledge learned during training. The research question is: How do different grounding strategies affect the quality and reliability of LLM-generated review summaries? Four strategies are evaluated in a single-factor controlled experiment: Plain Prompting, Retrieval-Augmented Generation (RAG), Aggregated-Statistics Grounding, and Template-Constrained Generation. Each is applied to eleven evaluation scenarios built from real restaurant review data and supplemented with synthetic cases covering text-rating conflicts, ambiguous opinions, and high information density. Generated summaries are assessed using atomic-fact verification, golden-insight coverage scoring, citation-quality metrics, and operational telemetry, with an LLM-as-a-Judge pipeline as the primary evaluator. The results reveal clear trade-offs. RAG is the most computationally efficient but underperforms in information coverage. Aggregated-Statistics Grounding and Template-Constrained Generation achieve the highest mean factual accuracy, but their advantage over the Plain Prompting long-context baseline is not statistically significant. Template-Constrained Generation shows the weakest attribution quality. No single strategy is superior across factual accuracy, coverage, attribution quality, and operational cost, so the findings provide practical guidance for selecting a strategy based on deployment requirements.",
+      "publication_year": 2026,
+      "doi": null,
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4416034412",
+      "title": "RAC: Efficient LLM Factuality Correction with Retrieval Augmentation",
+      "abstract": "Large Language Models (LLMs) exhibit impressive results across a wide range of natural language processing (NLP) tasks, yet they can often produce factually incorrect outputs. This paper introduces a simple but effective low-latency post-correction method, Retrieval Augmented Correction (RAC) , aimed at enhancing the factual performance of LLMs without requiring additional fine-tuning. Our method is general and can be used with any instruction-tuned LLM, and has greatly reduced latency compared to prior approaches. RAC decomposes the LLM\u2019s output into atomic facts and applies a fine-grained verification and correction process with retrieved content to verify and correct the LLM-generated output. Our extensive experiments show that RAC yields up to 30% improvements over the LLM baselines across three popular factuality evaluation datasets, validating its efficacy and robustness with and without the integration of Retrieval-Augmented Generation (RAG) across different LLMs. Notably, our method has reduced latency up to 40x and reduced token consumption up to 7x compared to previous state-of-the-art post-correction approaches with similar or better performance.",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.1370",
+      "cited_by_count": 14
+    },
+    {
+      "id": "https://openalex.org/W4385007455",
+      "title": "Investigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation",
+      "abstract": "Large language models (LLMs) have shown impressive prowess in solving a wide range of tasks with world knowledge. However, it remains unclear how well LLMs are able to perceive their factual knowledge boundaries, particularly under retrieval augmentation settings. In this study, we present the first analysis on the factual knowledge boundaries of LLMs and how retrieval augmentation affects LLMs on open-domain question answering (QA), with a bunch of important findings. Specifically, we focus on three research questions and analyze them by examining QA, priori judgement and posteriori judgement capabilities of LLMs. We show evidence that LLMs possess unwavering confidence in their knowledge and cannot handle the conflict between internal and external knowledge well. Furthermore, retrieval augmentation proves to be an effective approach in enhancing LLMs' awareness of knowledge boundaries. We further conduct thorough experiments to examine how different factors affect LLMs and propose a simple method to dynamically utilize supporting documents with our judgement strategy. Additionally, we find that the relevance between the supporting documents and the questions significantly impacts LLMs' QA and judgemental capabilities. The code to reproduce this work is available at https://github.com/RUCAIBox/LLM-Knowledge-Boundary.",
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2307.11019",
+      "cited_by_count": 211
+    },
+    {
+      "id": "https://openalex.org/W4401857375",
+      "title": "A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models",
+      "abstract": "As one of the most advanced techniques in AI, Retrieval-Augmented Generation (RAG) can offer reliable and up-to-date external knowledge, providing huge convenience for numerous tasks. Particularly in the era of AI-Generated Content (AIGC), the powerful capacity of retrieval in providing additional knowledge enables RAG to assist existing generative AI in producing high-quality outputs. Recently, Large Language Models (LLMs) have demonstrated revolutionary abilities in language understanding and generation, while still facing inherent limitations such as hallucinations and out-of-date internal knowledge. Given the powerful abilities of RAG in providing the latest and helpful auxiliary information, Retrieval-Augmented Large Language Models (RA-LLMs) have emerged to harness external and authoritative knowledge bases, rather than solely relying on the model's internal knowledge, to augment the quality of the generated content of LLMs. In this survey, we comprehensively review existing research studies in RA-LLMs, covering three primary technical perspectives: Furthermore, to deliver deeper insights, we discuss current limitations and several promising directions for future research. Updated information about this survey can be found at: https://advanced-recommender-systems.github.io/RAG-Meets-LLMs/",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1145/3637528.3671470",
+      "cited_by_count": 2160
+    }
+  ],
+  "records": [
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_2",
+        "title": "Plausible false retrieved claims increase false-claim adoption, especially when the model's prior answer is correct",
+        "description": "When a question-matched retrieved passage makes a plausible but false claim, models will more often repeat that claim and answer incorrectly than when given a matched passage containing the true claim. The effect is predicted to be strongest when the model independently answers the question correctly before retrieval and when the prompt explicitly instructs it to use the passage; it may be small or absent otherwise.",
+        "reasoning": "This formulation treats the effect as a prediction to test, not as an established result. It separates passage accuracy from conflict with the model's parametric knowledge by eliciting a no-retrieval baseline and testing whether the model's answer there is correct. The 2023 knowledge-boundary study reports difficulty resolving conflicts between internal and external knowledge, which motivates this interaction test but does not itself demonstrate that false evidence lowers accuracy. A matched true-versus-false passage comparison can estimate the effect of evidence accuracy, while stratifying by baseline correctness and varying source-use instructions can show when that effect occurs.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that models can struggle with conflicts between internal and external knowledge; this motivates testing whether effects of false retrieved claims vary with baseline knowledge.",
+          "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content. This supports using atomic claims as a measurement unit, but is not direct evidence that false retrieval causes the predicted errors.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) reports that retrieval quality is not assured, motivating explicit controls for the accuracy of retrieved material."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly establish a causal effect of equally relevant false versus true passages on factual accuracy.",
+          "Models may reject false passages, rely on correct prior knowledge, or benefit from a passage that corrects an incorrect prior answer; effects may therefore vary with baseline knowledge and prompt instructions.",
+          "Edits that change a claim's truth can also change its plausibility, specificity, or linguistic cues, so matching and counterbalancing are necessary."
+        ],
+        "testable_prediction": "Use questions with independently verified answers and create paired, question-matched passages that differ in a single factual value or relation, one correct and one false. Counterbalance entities and values across items; use multiple templates and blinded ratings to assess passage relevance and plausibility, excluding or separately analyzing pairs with substantial rating differences. Elicit each model's answer without retrieval first, then randomize it to the true- or false-passage condition and to a fixed neutral prompt or a prompt explicitly instructing use of the passage. Keep passage count and length constant. Measure answer correctness, whether the false atomic claim is repeated or endorsed, and unsupported-claim rate. Compare conditions across questions and models with mixed-effects estimates, and test interactions with baseline correctness and prompt instruction. The directional prediction is more false-claim adoption and lower answer correctness with false passages, particularly among items answered correctly at baseline and under explicit-use instructions; no universal effect is assumed.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_1",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 5,
+        "explanation": "The hypothesis is well grounded in literature that shows LLMs struggle with conflicts between internal knowledge and retrieved evidence and overconfidence, though direct causal proof is lacking. It proposes a clear, testable experimental design with detailed controls and predictions. The experiment is feasible with standard LLM evaluation methods. Reasoning is strong by linking background findings to specific predictions and controls."
+      },
+      "overall": 4.25
+    },
+    {
+      "architecture": "multi_agent",
+      "hypothesis": {
+        "id": "E1_1",
+        "title": "With answer-bearing evidence held constant, irrelevant retrieved passages reduce factual accuracy more than relevant context",
+        "description": "For questions where every retrieval condition includes the same correct, answer-bearing passage, replacing otherwise matched non-answer-bearing passages with question-irrelevant passages will reduce factual answer accuracy on average. This tests the effect of the contextual relevance of the rest of the retrieved set without removing or changing the evidence needed to answer.",
+        "reasoning": "The original comparison could confound relevance with whether the retrieved set contains answer-bearing evidence. Holding one verified answer-bearing passage fixed addresses that concern. Define relevance in advance using independent ratings of whether a passage concerns the question's subject and supports reasoning about it; separately identify passages that are relevant but non-answer-bearing and passages that are irrelevant. The prediction is about the effect of the surrounding retrieved context, not a claim that relevance has a universally monotonic effect. The 2023 study reports that supporting-document relevance significantly affects QA and judgment capabilities, but its abstract does not establish this specific causal direction. Variation by model, question, and prompt remains plausible.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly affects QA and judgment capabilities; this motivates testing relevance while controlling whether answer-bearing evidence is available.",
+          "The same study reports difficulty handling conflicts between internal and external knowledge, supporting measurement of answer accuracy and reliance on retrieved context without establishing the predicted effect.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) describes retrieval quality as unassured, motivating evaluation of retrieved context rather than assuming that retrieval always helps."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly compare irrelevant with relevant non-answer-bearing context while keeping the answer-bearing passage fixed, nor does it establish a monotonic relevance effect on factual accuracy.",
+          "Models may ignore irrelevant passages, and the effect may differ by model, question, or instruction."
+        ],
+        "testable_prediction": "For a preregistered set of questions with independently verified answers, provide each model with the same fixed, correct answer-bearing passage and the same number and token length of additional passages. Randomize those additional passages between relevant-but-non-answer-bearing context and irrelevant context, verifying relevance through blinded independent ratings and factual claims against reference sources. Keep prompts, passage order rules, and decoding settings fixed or counterbalanced. Measure answer-level exact correctness and blinded atomic-fact precision, recall, and unsupported-claim rate; score completeness separately so it is not conflated with correctness. The primary prediction is lower answer correctness in the irrelevant-context condition. Estimate uncertainty across both questions and models using a mixed-effects analysis, and report model- and question-level variation rather than treating repeated runs alone as independent evidence.",
+        "elo_rating": 984.0,
+        "generation": 1
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_2",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 4,
+        "explanation": "The hypothesis is grounded on findings that document relevance affects QA. It isolates contextual relevance while fixing answer-bearing evidence, making it testable with controlled passage sets and relevance ratings. It is feasible with proper preparation of passages and rating protocols. Reasoning is solid though the causal effect is speculative as models might ignore irrelevant info."
+      },
+      "overall": 4
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "C2",
+        "title": "The factual benefit of accurate retrieval is smaller when evidence conflicts with a confident model prior",
+        "description": "Accurate, answer-supporting retrieval will improve factual accuracy less when it contradicts a model\u2019s pre-retrieval answer and that answer is expressed with high confidence than when the model\u2019s prior answer is uncertain or consistent with the retrieved evidence. This is a conditional prediction about the model\u2019s use of evidence, not a claim that high confidence itself makes retrieval inaccurate.",
+        "reasoning": "The earlier correction hypothesis focused on a particular post-correction pipeline and broad evidence-quality categories. A distinct, more general test is whether retrieval quality translates into factual improvement when retrieved evidence conflicts with the model\u2019s own prior. The supplied literature reports both difficulty handling conflicts between internal and external knowledge and a relationship between certainty and dependence on retrieved information. Collecting the model\u2019s prior answer and confidence before showing evidence allows this interaction to be tested without treating confidence as a proxy for factual correctness.",
+        "supporting_evidence": [
+          "The 2023 study \u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d reports that models can struggle with conflict between internal and external knowledge.",
+          "The 2024 study \u201cWhen Do LLMs Need Retrieval Augmentation?\u201d examines the relationship between model certainty and dependence on retrieved information, and reports that improving knowledge-boundary perception can reduce overconfidence while retaining RA performance."
+        ],
+        "contradictory_evidence": [
+          "The supplied abstracts do not establish that high-confidence, incorrect priors specifically reduce the benefit of accurate retrieved evidence.",
+          "The literature does not provide a controlled estimate of this interaction across confidence levels, models, or question types."
+        ],
+        "testable_prediction": "On a fixed QA set, first elicit each model\u2019s answer and confidence without retrieval. Then present matched, independently verified passages that support the gold answer, keeping prompt and context budget constant. Compare factual-accuracy changes from the no-retrieval baseline across items where the prior answer conflicts with the evidence, stratifying by pre-retrieval confidence and controlling for prior correctness. The predicted pattern is a smaller accuracy gain for high-confidence conflicting priors; report confidence calibration and item-level uncertainty alongside accuracy.",
+        "elo_rating": 1135.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_3",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 5,
+        "explanation": "Grounding comes from literature reporting difficulty with conflicts and relation between certainty and RA use. The hypothesis is testable by measuring prior confidence and tracking effects of conflicting accurate retrieval. It seems feasible with controlled QA sets and confidence elicitation. Reasoning clearly links theory to measurable interactions."
+      },
+      "overall": 4.25
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B2",
+        "title": "Evidence conflict in retrieved contexts limits accuracy gains from high-relevance retrieval",
+        "description": "Among retrieved contexts that are individually relevant to a question, factual accuracy will be lower when the passages contain conflicting claims than when they provide consistent, corroborating evidence, particularly for models that are overconfident in their internal knowledge.",
+        "reasoning": "Relevance alone may not guarantee usable evidence: relevant passages can disagree with one another or with the model\u2019s prior knowledge. The supplied work reports difficulty handling conflicts between internal and external knowledge, as well as overconfidence, and describes fine-grained verification as a way to correct atomic facts. This motivates isolating evidence consistency as a distinct retrieval-quality dimension from topical relevance.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d reports that LLMs struggle with conflicts between internal and external knowledge and that supporting-document relevance affects performance.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d reports overconfidence and investigates improving perception of knowledge boundaries.",
+          "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d describes verification and correction of atomic facts using retrieved content."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly compare consistent and conflicting retrieved passages at matched relevance, so the proposed effect and its interaction with overconfidence remain speculative.",
+          "Retrieved evidence can improve factuality in the cited work, indicating that the effect of conflict may depend on how the model judges and uses the documents."
+        ],
+        "testable_prediction": "For questions with known answers, compare contexts containing equally relevant, similarly sized passages that either agree or conflict. Measure answer accuracy and confidence, and stratify by a premeasured model overconfidence score. Conflicting contexts will yield lower accuracy than consistent contexts, with a larger accuracy decrement among more overconfident cases.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_4",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 3,
+        "reasoning": 4,
+        "explanation": "The hypothesis is grounded in known issues of LLM overconfidence and conflict in retrieved evidence. Testing requires careful creation of relevant-but-conflicting vs consistent passages, which is feasible but complex. Reasoning is reasonable but effect and its size remain speculative due to lack of direct evidence."
+      },
+      "overall": 3.75
+    },
+    {
+      "architecture": "iterative",
+      "hypothesis": {
+        "id": "C1",
+        "title": "Greater coverage by relevant, verifiable evidence improves answer factuality",
+        "description": "For answerable questions, retrieval contexts that contain more directly relevant evidence sufficient to verify the gold answer will yield higher factual accuracy than contexts with less such evidence, when the model, prompt, context budget, and question are held constant. This prediction concerns evidence coverage and relevance, not a universal benefit from adding more passages.",
+        "reasoning": "The earlier hypothesis combined support coverage and irrelevant-passage load, making it harder to identify which aspect of retrieval quality drives an effect. The supplied 2023 study specifically reports that supporting-document relevance affects QA, but does not establish a dose-response relationship. Varying verified evidence coverage while holding context length and other factors fixed provides a more direct test; any distractor effect can be measured separately rather than presumed.",
+        "supporting_evidence": [
+          "The 2023 study \u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d reports that supporting-document relevance significantly impacts QA and judgment capabilities.",
+          "The supplied survey describes retrieval as a source of auxiliary knowledge while noting that retrieval quality is not assured."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not report a controlled dose-response experiment that varies evidence coverage while holding context length and other factors constant.",
+          "The 2026 thesis abstract reports that RAG underperformed on information coverage in its review-summary scenarios, indicating that effects may depend on task and outcome measure."
+        ],
+        "testable_prediction": "Use a fixed set of answerable questions with independently verified gold answers and source passages. Create contexts with low, medium, and high coverage of directly relevant evidence, matching context-token budgets with non-supporting passages and randomizing passage order. Keep model and prompt fixed; score answer accuracy and atomic factuality against the gold standard. Compare accuracy across coverage levels with uncertainty intervals, and report effects by question rather than assuming every item benefits.",
+        "elo_rating": 1160.0,
+        "generation": 4
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_5",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 4,
+        "reasoning": 5,
+        "explanation": "The hypothesis builds on findings that relevance affects QA and focuses on coverage as a distinct dimension. It's testable with controlled variation of evidence coverage while holding budgets constant and realistic to implement. Reasoning is clear and well justified by literature."
+      },
+      "overall": 4.25
+    },
+    {
+      "architecture": "baseline",
+      "hypothesis": {
+        "id": "B1",
+        "title": "Retrieval relevance has a threshold effect on factual accuracy",
+        "description": "Increasing retrieval relevance will improve LLM factual accuracy only when retrieved passages cross a task-dependent relevance threshold; below that threshold, adding more weakly related passages may fail to help or may reduce accuracy by distracting the model.",
+        "reasoning": "Prior work reports that the relevance of supporting documents significantly affects QA and judgment capabilities, while other work notes that retrieval quality is not assured. This suggests that retrieval quality may not operate as a simple benefit proportional to the amount of retrieved text. A controlled comparison that varies relevance while holding passage count and answerable evidence constant can test for a threshold or non-monotonic effect.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d reports that supporting-document relevance significantly impacts QA and judgment capabilities.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d identifies unassured retrieval quality as a reason retrieval may not be optimal in every case."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not establish a relevance threshold or demonstrate that weakly related passages reduce factual accuracy; this is a testable extension rather than a reported result.",
+          "The survey describes RAG as providing helpful auxiliary knowledge, which is consistent with benefits from retrieval but does not specify how benefits vary across relevance levels."
+        ],
+        "testable_prediction": "On a fixed set of questions, construct retrieval contexts with experimentally graded relevance while matching passage count and length. Human-verified answer accuracy will rise as relevance improves, with little or negative change at the lowest relevance levels and a larger gain once contexts contain directly supporting evidence.",
+        "elo_rating": 1000.0,
+        "generation": 0
+      },
+      "scores": {
+        "hypothesis_id": "Candidate_6",
+        "grounding": 4,
+        "testability": 4,
+        "feasibility": 3,
+        "reasoning": 4,
+        "explanation": "Literature supports the importance of relevance but does not demonstrate threshold effects. Hypothesis is testable by graded relevance experiments but feasibility is moderate due to difficulty defining thresholds and constructing graded materials. Reasoning is plausible but speculative."
+      },
+      "overall": 3.75
+    }
+  ],
+  "baseline_usage": {
+    "calls": 1,
+    "input_tokens": 1894,
+    "output_tokens": 883,
+    "elapsed_seconds": 7.68
+  },
+  "multi_agent_usage": {
+    "calls": 11,
+    "input_tokens": 15655,
+    "output_tokens": 8275,
+    "elapsed_seconds": 72.4
+  },
+  "iterative_usage": {
+    "calls": 5,
+    "input_tokens": 13204,
+    "output_tokens": 7120,
+    "elapsed_seconds": 56.01
+  },
+  "evaluation_usage": {
+    "calls": 1,
+    "input_tokens": 4589,
+    "output_tokens": 539,
+    "elapsed_seconds": 7.68
+  },
+  "revision_trace": [
+    {
+      "generation": 1,
+      "original_hypotheses": [
+        {
+          "id": "H2",
+          "title": "Factual correctness of retrieved evidence matters beyond its topical relevance",
+          "description": "When retrieved passages are highly relevant but contain incorrect claims, LLM factual accuracy will be lower than when equally relevant passages are factually correct.",
+          "reasoning": "Relevance alone does not guarantee that evidence is reliable. The supplied literature describes retrieval as useful when it provides reliable knowledge and reports difficulty handling conflicts between internal and external knowledge. This supports testing whether inaccurate retrieved material can mislead generation even when it is on-topic.",
+          "supporting_evidence": [
+            "\u201cA Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models\u201d (2024) characterizes retrieval as a source of reliable and authoritative external knowledge, implying that reliability is an important property of useful retrieval.",
+            "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that LLMs can struggle with conflicts between internal and external knowledge.",
+            "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content, illustrating the importance of checking evidence rather than simply providing it."
+          ],
+          "contradictory_evidence": [
+            "The supplied abstracts do not directly compare equally relevant passages that differ only in factual correctness.",
+            "Some models may detect contradictions or rely on internal knowledge, limiting the effect of inaccurate passages; the literature also indicates that conflict handling varies."
+          ],
+          "testable_prediction": "Present a model with question-matched passages whose wording and relevance are held constant, but vary whether the passages are accurate or contain a controlled factual error. The inaccurate-passage condition will produce lower answer accuracy and more answers repeating the false claim, especially when the prompt directs the model to use the passages.",
+          "elo_rating": 1030.4968829087939,
+          "generation": 0
+        },
+        {
+          "id": "H1",
+          "title": "Question-relevant retrieval improves factual accuracy, while irrelevant retrieval can impair it",
+          "description": "Holding the model, prompt, and amount of retrieved text constant, increasing the relevance of retrieved documents to the question will increase factual accuracy; sufficiently irrelevant documents may reduce it.",
+          "reasoning": "Retrieved literature reports that the relevance of supporting documents significantly affects LLM question answering and judgment capabilities. This motivates testing relevance as a retrieval-quality dimension, although the supplied abstract does not establish the direction or size of the effect.",
+          "supporting_evidence": [
+            "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly impacts QA and judgment capabilities.",
+            "The survey \u201cA Survey on RAG Meeting LLMs\u201d (2024) describes retrieval as a way to supply helpful external knowledge, making the usefulness of retrieved content a plausible determinant of accuracy."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not report a controlled comparison across relevance levels or establish that relevance has a monotonic effect on factual accuracy.",
+            "A model may ignore irrelevant passages, so low relevance need not reduce accuracy in every task or model."
+          ],
+          "testable_prediction": "For a fixed set of questions and a fixed number and length of passages, randomly assign retrieved passages to high-, medium-, and low-relevance groups while holding their factual correctness constant. Atomic-fact accuracy will be higher with high-relevance passages than with low-relevance passages, with the difference measurable across repeated runs.",
+          "elo_rating": 1000.736306793522,
+          "generation": 0
+        },
+        {
+          "id": "H3",
+          "title": "The accuracy benefit of high-quality retrieval is larger when the model is uncertain",
+          "description": "The effect of retrieval quality on factual accuracy will depend on the model\u2019s prior uncertainty: improvements from high-quality retrieval over poor or absent retrieval will be greater for questions the model is uncertain about than for questions it confidently knows.",
+          "reasoning": "The supplied literature connects a model\u2019s knowledge boundaries and certainty to its dependence on retrieved information. If retrieval is most useful when internal knowledge is insufficient, then retrieval quality should have a larger impact in that setting. This is a proposed interaction, not a result established by the abstracts.",
+          "supporting_evidence": [
+            "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) studies the relationship between model certainty and dependence on external retrieved information, and reports that improved knowledge-boundary perception can support retrieval decisions.",
+            "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) analyzes prior and posterior judgments about factual knowledge boundaries and reports that retrieval augmentation can improve awareness of those boundaries."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not establish that the accuracy effect of retrieval quality is larger specifically for uncertain questions.",
+            "Models may be overconfident, and their stated confidence may not reliably identify questions where retrieval would help; retrieval can also introduce conflicting information."
+          ],
+          "testable_prediction": "Measure model confidence on a question set before supplying evidence, then compare answer accuracy under high-quality, low-quality, and no-retrieval conditions. The accuracy gap between high-quality retrieval and the other conditions will be larger in the low-confidence subset than in the high-confidence subset, using a pre-registered confidence threshold or confidence bins.",
+          "elo_rating": 968.7668102976842,
+          "generation": 0
+        }
+      ],
+      "selected_parent_ids": [
+        "H2",
+        "H1"
+      ],
+      "reviews": [
+        {
+          "hypothesis_id": "H1",
+          "strengths": [
+            "The proposed relationship is plausible: relevant evidence is more likely to supply information useful for answering a question, while distracting material could interfere.",
+            "The prediction recognizes that existing evidence motivates the question but does not establish the direction or magnitude of the effect.",
+            "A controlled comparison with fixed passage count and length is feasible."
+          ],
+          "weaknesses": [
+            "\u201cRelevance\u201d is not operationally defined, and changing it may also change informativeness, answerability, or semantic overlap with the question.",
+            "The claim that sufficiently irrelevant passages may reduce accuracy is conditional and may vary substantially by model, prompt, and task; models may ignore them.",
+            "The cited descriptions do not directly establish a monotonic effect on factual accuracy, and the proposed atomic-fact metric may not capture all relevant answer-quality changes."
+          ],
+          "plausibility_score": 8.0,
+          "novelty_score": 3.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "Holding factual correctness constant is difficult: passages at different relevance levels may differ in whether they contain answer-bearing evidence at all.",
+            "The experiment needs a clear distinction between irrelevant passages, relevant but non-informative passages, and misleading passages; otherwise the causal factor is ambiguous.",
+            "Repeated runs do not by themselves address variation across models, questions, and retrieval corpora."
+          ],
+          "recommendation": "Worth testing as a controlled retrieval-quality question, but the hypothesis is broadly expected and the relevance manipulation must avoid conflating relevance with evidence availability."
+        },
+        {
+          "hypothesis_id": "H2",
+          "strengths": [
+            "The distinction between topical relevance and factual reliability is conceptually clear.",
+            "It is plausible that an on-topic false statement could mislead a model, particularly when the prompt encourages reliance on retrieved text.",
+            "The proposed comparison is experimentally tractable and includes a concrete behavioral outcome: repetition of the false claim."
+          ],
+          "weaknesses": [
+            "The cited evidence, as summarized, motivates the question but does not directly demonstrate the stated causal effect for equally relevant passages differing only in correctness.",
+            "The prediction may depend heavily on whether errors are detectable from context, whether they conflict with model knowledge, and how strongly the prompt privileges retrieved evidence.",
+            "\u201cFactual accuracy\u201d can improve or decline depending on the question set and the model\u2019s prior knowledge; a false passage could sometimes be ignored or expose an otherwise incorrect prior answer."
+          ],
+          "plausibility_score": 8.0,
+          "novelty_score": 4.0,
+          "testability_score": 8.0,
+          "major_concerns": [
+            "Constructing passages that are matched in wording and relevance while differing only in factual correctness is challenging; factual edits can alter plausibility, specificity, or linguistic cues.",
+            "The study should distinguish effects of false evidence from effects of conflict with parametric knowledge, since these are not equivalent mechanisms.",
+            "The cited 2025 work and the summaries of the other sources are not independently substantiated here; they should not be treated as direct experimental support for this prediction."
+          ],
+          "recommendation": "A plausible and testable claim, but the evidence presented supports motivation rather than the predicted effect; interpretation will depend on careful control of error type and conflict conditions."
+        },
+        {
+          "hypothesis_id": "H3",
+          "strengths": [
+            "The proposed interaction has a reasonable mechanism: retrieval may matter more when the model lacks reliable internal knowledge.",
+            "The reasoning explicitly acknowledges that the interaction is not established by the cited summaries.",
+            "Comparing retrieval conditions across confidence levels is feasible in principle."
+          ],
+          "weaknesses": [
+            "Model-reported confidence may be poorly calibrated and may not measure the relevant uncertainty or knowledge deficit.",
+            "The predicted interaction is underspecified: \u201chigh-quality,\u201d \u201cpoor,\u201d and \u201cabsent\u201d retrieval require operational definitions, and the comparison combines potentially distinct effects.",
+            "High-confidence questions may have ceiling effects, while low-confidence questions may differ in difficulty or answerability, producing an apparent interaction without uncertainty moderating retrieval benefit."
+          ],
+          "plausibility_score": 6.0,
+          "novelty_score": 5.0,
+          "testability_score": 6.0,
+          "major_concerns": [
+            "Confidence is measured before evidence, but its validity as a moderator must be established rather than assumed; overconfidence is specifically acknowledged in the hypothesis.",
+            "Question difficulty, model knowledge, and retrieval quality may be confounded with confidence, making causal interpretation difficult.",
+            "The cited studies concern knowledge boundaries and retrieval decisions as summarized, not necessarily a larger accuracy benefit from better retrieval on uncertain questions."
+          ],
+          "recommendation": "The interaction is plausible but less securely grounded and more vulnerable to measurement and confounding problems than the direct retrieval-quality claims; evidence for the proposed moderation is currently indirect."
+        }
+      ],
+      "similarities": [
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H2",
+          "similarity_score": 0.58,
+          "explanation": "Both test how properties of retrieved evidence affect factual accuracy. H1 focuses on topical relevance, whereas H2 isolates factual correctness when topical relevance is held high."
+        },
+        {
+          "hypothesis_a_id": "H1",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.66,
+          "explanation": "Both predict that retrieval quality affects factual accuracy. H1 concerns the effect of relevance itself, while H3 concerns how the effect of retrieval quality varies with the model\u2019s prior uncertainty."
+        },
+        {
+          "hypothesis_a_id": "H2",
+          "hypothesis_b_id": "H3",
+          "similarity_score": 0.49,
+          "explanation": "Both concern retrieval quality and factual accuracy, but H2 isolates evidence correctness independently of topical relevance, whereas H3 predicts moderation of retrieval benefits by the model\u2019s uncertainty."
+        }
+      ],
+      "revised_hypotheses": [
+        {
+          "id": "E1_1",
+          "title": "With answer-bearing evidence held constant, irrelevant retrieved passages reduce factual accuracy more than relevant context",
+          "description": "For questions where every retrieval condition includes the same correct, answer-bearing passage, replacing otherwise matched non-answer-bearing passages with question-irrelevant passages will reduce factual answer accuracy on average. This tests the effect of the contextual relevance of the rest of the retrieved set without removing or changing the evidence needed to answer.",
+          "reasoning": "The original comparison could confound relevance with whether the retrieved set contains answer-bearing evidence. Holding one verified answer-bearing passage fixed addresses that concern. Define relevance in advance using independent ratings of whether a passage concerns the question's subject and supports reasoning about it; separately identify passages that are relevant but non-answer-bearing and passages that are irrelevant. The prediction is about the effect of the surrounding retrieved context, not a claim that relevance has a universally monotonic effect. The 2023 study reports that supporting-document relevance significantly affects QA and judgment capabilities, but its abstract does not establish this specific causal direction. Variation by model, question, and prompt remains plausible.",
+          "supporting_evidence": [
+            "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly affects QA and judgment capabilities; this motivates testing relevance while controlling whether answer-bearing evidence is available.",
+            "The same study reports difficulty handling conflicts between internal and external knowledge, supporting measurement of answer accuracy and reliance on retrieved context without establishing the predicted effect.",
+            "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) describes retrieval quality as unassured, motivating evaluation of retrieved context rather than assuming that retrieval always helps."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not directly compare irrelevant with relevant non-answer-bearing context while keeping the answer-bearing passage fixed, nor does it establish a monotonic relevance effect on factual accuracy.",
+            "Models may ignore irrelevant passages, and the effect may differ by model, question, or instruction."
+          ],
+          "testable_prediction": "For a preregistered set of questions with independently verified answers, provide each model with the same fixed, correct answer-bearing passage and the same number and token length of additional passages. Randomize those additional passages between relevant-but-non-answer-bearing context and irrelevant context, verifying relevance through blinded independent ratings and factual claims against reference sources. Keep prompts, passage order rules, and decoding settings fixed or counterbalanced. Measure answer-level exact correctness and blinded atomic-fact precision, recall, and unsupported-claim rate; score completeness separately so it is not conflated with correctness. The primary prediction is lower answer correctness in the irrelevant-context condition. Estimate uncertainty across both questions and models using a mixed-effects analysis, and report model- and question-level variation rather than treating repeated runs alone as independent evidence.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        },
+        {
+          "id": "E1_2",
+          "title": "Plausible false retrieved claims increase false-claim adoption, especially when the model's prior answer is correct",
+          "description": "When a question-matched retrieved passage makes a plausible but false claim, models will more often repeat that claim and answer incorrectly than when given a matched passage containing the true claim. The effect is predicted to be strongest when the model independently answers the question correctly before retrieval and when the prompt explicitly instructs it to use the passage; it may be small or absent otherwise.",
+          "reasoning": "This formulation treats the effect as a prediction to test, not as an established result. It separates passage accuracy from conflict with the model's parametric knowledge by eliciting a no-retrieval baseline and testing whether the model's answer there is correct. The 2023 knowledge-boundary study reports difficulty resolving conflicts between internal and external knowledge, which motivates this interaction test but does not itself demonstrate that false evidence lowers accuracy. A matched true-versus-false passage comparison can estimate the effect of evidence accuracy, while stratifying by baseline correctness and varying source-use instructions can show when that effect occurs.",
+          "supporting_evidence": [
+            "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that models can struggle with conflicts between internal and external knowledge; this motivates testing whether effects of false retrieved claims vary with baseline knowledge.",
+            "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content. This supports using atomic claims as a measurement unit, but is not direct evidence that false retrieval causes the predicted errors.",
+            "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) reports that retrieval quality is not assured, motivating explicit controls for the accuracy of retrieved material."
+          ],
+          "contradictory_evidence": [
+            "The supplied literature does not directly establish a causal effect of equally relevant false versus true passages on factual accuracy.",
+            "Models may reject false passages, rely on correct prior knowledge, or benefit from a passage that corrects an incorrect prior answer; effects may therefore vary with baseline knowledge and prompt instructions.",
+            "Edits that change a claim's truth can also change its plausibility, specificity, or linguistic cues, so matching and counterbalancing are necessary."
+          ],
+          "testable_prediction": "Use questions with independently verified answers and create paired, question-matched passages that differ in a single factual value or relation, one correct and one false. Counterbalance entities and values across items; use multiple templates and blinded ratings to assess passage relevance and plausibility, excluding or separately analyzing pairs with substantial rating differences. Elicit each model's answer without retrieval first, then randomize it to the true- or false-passage condition and to a fixed neutral prompt or a prompt explicitly instructing use of the passage. Keep passage count and length constant. Measure answer correctness, whether the false atomic claim is repeated or endorsed, and unsupported-claim rate. Compare conditions across questions and models with mixed-effects estimates, and test interactions with baseline correctness and prompt instruction. The directional prediction is more false-claim adoption and lower answer correctness with false passages, particularly among items answered correctly at baseline and under explicit-use instructions; no universal effect is assumed.",
+          "elo_rating": 1000.0,
+          "generation": 1
+        }
+      ]
+    }
+  ],
+  "multi_agent_state": {
+    "research_goal": "How does retrieval quality affect LLM factual accuracy?",
+    "hypotheses": [
+      {
+        "id": "E1_2",
+        "title": "Plausible false retrieved claims increase false-claim adoption, especially when the model's prior answer is correct",
+        "description": "When a question-matched retrieved passage makes a plausible but false claim, models will more often repeat that claim and answer incorrectly than when given a matched passage containing the true claim. The effect is predicted to be strongest when the model independently answers the question correctly before retrieval and when the prompt explicitly instructs it to use the passage; it may be small or absent otherwise.",
+        "reasoning": "This formulation treats the effect as a prediction to test, not as an established result. It separates passage accuracy from conflict with the model's parametric knowledge by eliciting a no-retrieval baseline and testing whether the model's answer there is correct. The 2023 knowledge-boundary study reports difficulty resolving conflicts between internal and external knowledge, which motivates this interaction test but does not itself demonstrate that false evidence lowers accuracy. A matched true-versus-false passage comparison can estimate the effect of evidence accuracy, while stratifying by baseline correctness and varying source-use instructions can show when that effect occurs.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that models can struggle with conflicts between internal and external knowledge; this motivates testing whether effects of false retrieved claims vary with baseline knowledge.",
+          "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content. This supports using atomic claims as a measurement unit, but is not direct evidence that false retrieval causes the predicted errors.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) reports that retrieval quality is not assured, motivating explicit controls for the accuracy of retrieved material."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly establish a causal effect of equally relevant false versus true passages on factual accuracy.",
+          "Models may reject false passages, rely on correct prior knowledge, or benefit from a passage that corrects an incorrect prior answer; effects may therefore vary with baseline knowledge and prompt instructions.",
+          "Edits that change a claim's truth can also change its plausibility, specificity, or linguistic cues, so matching and counterbalancing are necessary."
+        ],
+        "testable_prediction": "Use questions with independently verified answers and create paired, question-matched passages that differ in a single factual value or relation, one correct and one false. Counterbalance entities and values across items; use multiple templates and blinded ratings to assess passage relevance and plausibility, excluding or separately analyzing pairs with substantial rating differences. Elicit each model's answer without retrieval first, then randomize it to the true- or false-passage condition and to a fixed neutral prompt or a prompt explicitly instructing use of the passage. Keep passage count and length constant. Measure answer correctness, whether the false atomic claim is repeated or endorsed, and unsupported-claim rate. Compare conditions across questions and models with mixed-effects estimates, and test interactions with baseline correctness and prompt instruction. The directional prediction is more false-claim adoption and lower answer correctness with false passages, particularly among items answered correctly at baseline and under explicit-use instructions; no universal effect is assumed.",
+        "elo_rating": 1016.0,
+        "generation": 1
+      },
+      {
+        "id": "E1_1",
+        "title": "With answer-bearing evidence held constant, irrelevant retrieved passages reduce factual accuracy more than relevant context",
+        "description": "For questions where every retrieval condition includes the same correct, answer-bearing passage, replacing otherwise matched non-answer-bearing passages with question-irrelevant passages will reduce factual answer accuracy on average. This tests the effect of the contextual relevance of the rest of the retrieved set without removing or changing the evidence needed to answer.",
+        "reasoning": "The original comparison could confound relevance with whether the retrieved set contains answer-bearing evidence. Holding one verified answer-bearing passage fixed addresses that concern. Define relevance in advance using independent ratings of whether a passage concerns the question's subject and supports reasoning about it; separately identify passages that are relevant but non-answer-bearing and passages that are irrelevant. The prediction is about the effect of the surrounding retrieved context, not a claim that relevance has a universally monotonic effect. The 2023 study reports that supporting-document relevance significantly affects QA and judgment capabilities, but its abstract does not establish this specific causal direction. Variation by model, question, and prompt remains plausible.",
+        "supporting_evidence": [
+          "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly affects QA and judgment capabilities; this motivates testing relevance while controlling whether answer-bearing evidence is available.",
+          "The same study reports difficulty handling conflicts between internal and external knowledge, supporting measurement of answer accuracy and reliance on retrieved context without establishing the predicted effect.",
+          "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) describes retrieval quality as unassured, motivating evaluation of retrieved context rather than assuming that retrieval always helps."
+        ],
+        "contradictory_evidence": [
+          "The supplied literature does not directly compare irrelevant with relevant non-answer-bearing context while keeping the answer-bearing passage fixed, nor does it establish a monotonic relevance effect on factual accuracy.",
+          "Models may ignore irrelevant passages, and the effect may differ by model, question, or instruction."
+        ],
+        "testable_prediction": "For a preregistered set of questions with independently verified answers, provide each model with the same fixed, correct answer-bearing passage and the same number and token length of additional passages. Randomize those additional passages between relevant-but-non-answer-bearing context and irrelevant context, verifying relevance through blinded independent ratings and factual claims against reference sources. Keep prompts, passage order rules, and decoding settings fixed or counterbalanced. Measure answer-level exact correctness and blinded atomic-fact precision, recall, and unsupported-claim rate; score completeness separately so it is not conflated with correctness. The primary prediction is lower answer correctness in the irrelevant-context condition. Estimate uncertainty across both questions and models using a mixed-effects analysis, and report model- and question-level variation rather than treating repeated runs alone as independent evidence.",
+        "elo_rating": 984.0,
+        "generation": 1
+      }
+    ],
+    "reviews": [
+      {
+        "hypothesis_id": "H1",
+        "strengths": [
+          "The proposed relationship is plausible: relevant evidence is more likely to supply information useful for answering a question, while distracting material could interfere.",
+          "The prediction recognizes that existing evidence motivates the question but does not establish the direction or magnitude of the effect.",
+          "A controlled comparison with fixed passage count and length is feasible."
+        ],
+        "weaknesses": [
+          "\u201cRelevance\u201d is not operationally defined, and changing it may also change informativeness, answerability, or semantic overlap with the question.",
+          "The claim that sufficiently irrelevant passages may reduce accuracy is conditional and may vary substantially by model, prompt, and task; models may ignore them.",
+          "The cited descriptions do not directly establish a monotonic effect on factual accuracy, and the proposed atomic-fact metric may not capture all relevant answer-quality changes."
+        ],
+        "plausibility_score": 8.0,
+        "novelty_score": 3.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Holding factual correctness constant is difficult: passages at different relevance levels may differ in whether they contain answer-bearing evidence at all.",
+          "The experiment needs a clear distinction between irrelevant passages, relevant but non-informative passages, and misleading passages; otherwise the causal factor is ambiguous.",
+          "Repeated runs do not by themselves address variation across models, questions, and retrieval corpora."
+        ],
+        "recommendation": "Worth testing as a controlled retrieval-quality question, but the hypothesis is broadly expected and the relevance manipulation must avoid conflating relevance with evidence availability."
+      },
+      {
+        "hypothesis_id": "H2",
+        "strengths": [
+          "The distinction between topical relevance and factual reliability is conceptually clear.",
+          "It is plausible that an on-topic false statement could mislead a model, particularly when the prompt encourages reliance on retrieved text.",
+          "The proposed comparison is experimentally tractable and includes a concrete behavioral outcome: repetition of the false claim."
+        ],
+        "weaknesses": [
+          "The cited evidence, as summarized, motivates the question but does not directly demonstrate the stated causal effect for equally relevant passages differing only in correctness.",
+          "The prediction may depend heavily on whether errors are detectable from context, whether they conflict with model knowledge, and how strongly the prompt privileges retrieved evidence.",
+          "\u201cFactual accuracy\u201d can improve or decline depending on the question set and the model\u2019s prior knowledge; a false passage could sometimes be ignored or expose an otherwise incorrect prior answer."
+        ],
+        "plausibility_score": 8.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "Constructing passages that are matched in wording and relevance while differing only in factual correctness is challenging; factual edits can alter plausibility, specificity, or linguistic cues.",
+          "The study should distinguish effects of false evidence from effects of conflict with parametric knowledge, since these are not equivalent mechanisms.",
+          "The cited 2025 work and the summaries of the other sources are not independently substantiated here; they should not be treated as direct experimental support for this prediction."
+        ],
+        "recommendation": "A plausible and testable claim, but the evidence presented supports motivation rather than the predicted effect; interpretation will depend on careful control of error type and conflict conditions."
+      },
+      {
+        "hypothesis_id": "H3",
+        "strengths": [
+          "The proposed interaction has a reasonable mechanism: retrieval may matter more when the model lacks reliable internal knowledge.",
+          "The reasoning explicitly acknowledges that the interaction is not established by the cited summaries.",
+          "Comparing retrieval conditions across confidence levels is feasible in principle."
+        ],
+        "weaknesses": [
+          "Model-reported confidence may be poorly calibrated and may not measure the relevant uncertainty or knowledge deficit.",
+          "The predicted interaction is underspecified: \u201chigh-quality,\u201d \u201cpoor,\u201d and \u201cabsent\u201d retrieval require operational definitions, and the comparison combines potentially distinct effects.",
+          "High-confidence questions may have ceiling effects, while low-confidence questions may differ in difficulty or answerability, producing an apparent interaction without uncertainty moderating retrieval benefit."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 5.0,
+        "testability_score": 6.0,
+        "major_concerns": [
+          "Confidence is measured before evidence, but its validity as a moderator must be established rather than assumed; overconfidence is specifically acknowledged in the hypothesis.",
+          "Question difficulty, model knowledge, and retrieval quality may be confounded with confidence, making causal interpretation difficult.",
+          "The cited studies concern knowledge boundaries and retrieval decisions as summarized, not necessarily a larger accuracy benefit from better retrieval on uncertain questions."
+        ],
+        "recommendation": "The interaction is plausible but less securely grounded and more vulnerable to measurement and confounding problems than the direct retrieval-quality claims; evidence for the proposed moderation is currently indirect."
+      },
+      {
+        "hypothesis_id": "E1_1",
+        "strengths": [
+          "Holding a verified answer-bearing passage fixed isolates the effect of the surrounding retrieved material more cleanly than comparisons that also change evidence availability.",
+          "The proposed randomized comparison, independent relevance ratings, and analysis across questions and models make the main prediction empirically testable.",
+          "The reasoning appropriately acknowledges that cited work motivates the question but does not establish the predicted causal direction."
+        ],
+        "weaknesses": [
+          "The contrast changes the semantic content of the extra passages, so any observed effect could reflect distraction, contradiction, lexical overlap, or other content differences rather than relevance alone.",
+          "Accuracy may be at ceiling when the fixed passage clearly supports the answer; a null effect would not establish that irrelevant context is harmless in less favorable conditions.",
+          "The cited evidence is described at a high level and does not directly substantiate the specific comparison or directional prediction.",
+          "Exact correctness and atomic-fact metrics can be sensitive to answer wording and annotation judgments, respectively."
+        ],
+        "plausibility_score": 6.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The proposed manipulation does not by itself distinguish relevance from other properties that co-vary with passage content, despite matching passage count and length.",
+          "The operational boundary between relevant-but-non-answer-bearing and irrelevant material may be ambiguous and question-dependent; rating agreement and item selection could materially affect results.",
+          "Repeated model runs should not substitute for independent questions and models, and the analysis must account for item and model variation as proposed."
+        ],
+        "recommendation": "Promising and testable, but the predicted direction is not established by the cited evidence and a measured effect would not uniquely identify relevance as its cause. Treat as a focused empirical hypothesis, not a literature-supported conclusion."
+      },
+      {
+        "hypothesis_id": "E1_2",
+        "strengths": [
+          "The true-versus-false passage contrast and no-retrieval baseline make the causal question and proposed moderator explicit.",
+          "The hypothesis is appropriately qualified: it predicts variation by baseline correctness and source-use instructions rather than asserting a universal effect.",
+          "Measuring false-claim adoption separately from answer correctness can reveal whether errors specifically reflect acceptance of retrieved claims."
+        ],
+        "weaknesses": [
+          "Changing a passage's truth value can also change its plausibility, familiarity, specificity, or linguistic naturalness; matching and ratings may not eliminate these differences.",
+          "Eliciting a no-retrieval answer before retrieval may prime or anchor the model, so baseline correctness is not necessarily a neutral measure of pre-existing knowledge.",
+          "The predicted stronger effect among baseline-correct items is plausible but not directly supported by the cited evidence, and may depend on model calibration and passage presentation.",
+          "The supporting citations, as summarized, motivate the study but do not directly establish the proposed causal effect."
+        ],
+        "plausibility_score": 7.0,
+        "novelty_score": 4.0,
+        "testability_score": 8.0,
+        "major_concerns": [
+          "The intervention tests a bundled difference between true and false passages, not truth in isolation; the claimed mechanism of adopting false evidence may be confounded by passage-level cues.",
+          "The baseline-answer procedure may itself alter subsequent responses, complicating interpretation of the interaction with baseline correctness.",
+          "The hypothesis includes multiple outcomes and moderators; without a clearly prioritized primary contrast, selective interpretation of heterogeneous results is a risk."
+        ],
+        "recommendation": "A plausible, experimentally tractable hypothesis, but its key interaction is speculative and the proposed manipulation may confound factuality with plausibility and presentation cues. The cited literature provides motivation rather than direct evidential support."
+      }
+    ],
+    "papers": [
+      {
+        "id": "https://openalex.org/W4402670192",
+        "title": "When Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation",
+        "abstract": "Large Language Models (LLMs) have been found to have difficulty knowing they do not possess certain knowledge and tend to provide specious answers in such cases. Retrieval Augmentation (RA) has been extensively studied to mitigate LLMs\u2019 hallucinations. However, due to the extra overhead and unassured quality of retrieval, it may not be optimal to conduct RA all the time. A straightforward idea is to only conduct retrieval when LLMs are uncertain about a question. This motivates us to enhance the LLMs\u2019 ability to perceive their knowledge boundaries to help RA. In this paper, we first quantitatively measure LLMs\u2019 such ability and confirm their overconfidence. Then, we study how LLMs\u2019 certainty about a question correlates with their dependence on external retrieved information. We propose several methods to enhance LLMs\u2019 perception of knowledge boundaries and show that they are effective in reducing overconfidence. Additionally, equipped with these methods, LLMs can achieve comparable or even better performance of RA with much fewer retrieval calls.",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.18653/v1/2024.findings-acl.675",
+        "cited_by_count": 96
+      },
+      {
+        "id": "https://openalex.org/W7215154508",
+        "title": "EVALUATING GROUNDING STRATEGIES FOR FACTUAL ACCURACY AND INFORMATION COVERAGE IN LLM-GENERATED REVIEW SUMMARIES",
+        "abstract": "Large Language Models (LLMs) are increasingly used to summarize business data such as customer reviews. Although these models produce fluent outputs, they can generate statements that are not fully supported by the input data, a problem referred to as hallucination. In business analytics, where summaries may directly influence operational decisions, this creates a significant reliability risk. This thesis investigates how different grounding strategies affect the quality of LLM-generated restaurant review summaries. Grounding constrains generation to rely on explicitly provided external data rather than on knowledge learned during training. The research question is: How do different grounding strategies affect the quality and reliability of LLM-generated review summaries? Four strategies are evaluated in a single-factor controlled experiment: Plain Prompting, Retrieval-Augmented Generation (RAG), Aggregated-Statistics Grounding, and Template-Constrained Generation. Each is applied to eleven evaluation scenarios built from real restaurant review data and supplemented with synthetic cases covering text-rating conflicts, ambiguous opinions, and high information density. Generated summaries are assessed using atomic-fact verification, golden-insight coverage scoring, citation-quality metrics, and operational telemetry, with an LLM-as-a-Judge pipeline as the primary evaluator. The results reveal clear trade-offs. RAG is the most computationally efficient but underperforms in information coverage. Aggregated-Statistics Grounding and Template-Constrained Generation achieve the highest mean factual accuracy, but their advantage over the Plain Prompting long-context baseline is not statistically significant. Template-Constrained Generation shows the weakest attribution quality. No single strategy is superior across factual accuracy, coverage, attribution quality, and operational cost, so the findings provide practical guidance for selecting a strategy based on deployment requirements.",
+        "publication_year": 2026,
+        "doi": null,
+        "cited_by_count": 0
+      },
+      {
+        "id": "https://openalex.org/W4416034412",
+        "title": "RAC: Efficient LLM Factuality Correction with Retrieval Augmentation",
+        "abstract": "Large Language Models (LLMs) exhibit impressive results across a wide range of natural language processing (NLP) tasks, yet they can often produce factually incorrect outputs. This paper introduces a simple but effective low-latency post-correction method, Retrieval Augmented Correction (RAC) , aimed at enhancing the factual performance of LLMs without requiring additional fine-tuning. Our method is general and can be used with any instruction-tuned LLM, and has greatly reduced latency compared to prior approaches. RAC decomposes the LLM\u2019s output into atomic facts and applies a fine-grained verification and correction process with retrieved content to verify and correct the LLM-generated output. Our extensive experiments show that RAC yields up to 30% improvements over the LLM baselines across three popular factuality evaluation datasets, validating its efficacy and robustness with and without the integration of Retrieval-Augmented Generation (RAG) across different LLMs. Notably, our method has reduced latency up to 40x and reduced token consumption up to 7x compared to previous state-of-the-art post-correction approaches with similar or better performance.",
+        "publication_year": 2025,
+        "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.1370",
+        "cited_by_count": 14
+      },
+      {
+        "id": "https://openalex.org/W4385007455",
+        "title": "Investigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation",
+        "abstract": "Large language models (LLMs) have shown impressive prowess in solving a wide range of tasks with world knowledge. However, it remains unclear how well LLMs are able to perceive their factual knowledge boundaries, particularly under retrieval augmentation settings. In this study, we present the first analysis on the factual knowledge boundaries of LLMs and how retrieval augmentation affects LLMs on open-domain question answering (QA), with a bunch of important findings. Specifically, we focus on three research questions and analyze them by examining QA, priori judgement and posteriori judgement capabilities of LLMs. We show evidence that LLMs possess unwavering confidence in their knowledge and cannot handle the conflict between internal and external knowledge well. Furthermore, retrieval augmentation proves to be an effective approach in enhancing LLMs' awareness of knowledge boundaries. We further conduct thorough experiments to examine how different factors affect LLMs and propose a simple method to dynamically utilize supporting documents with our judgement strategy. Additionally, we find that the relevance between the supporting documents and the questions significantly impacts LLMs' QA and judgemental capabilities. The code to reproduce this work is available at https://github.com/RUCAIBox/LLM-Knowledge-Boundary.",
+        "publication_year": 2023,
+        "doi": "https://doi.org/10.48550/arxiv.2307.11019",
+        "cited_by_count": 211
+      },
+      {
+        "id": "https://openalex.org/W4401857375",
+        "title": "A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models",
+        "abstract": "As one of the most advanced techniques in AI, Retrieval-Augmented Generation (RAG) can offer reliable and up-to-date external knowledge, providing huge convenience for numerous tasks. Particularly in the era of AI-Generated Content (AIGC), the powerful capacity of retrieval in providing additional knowledge enables RAG to assist existing generative AI in producing high-quality outputs. Recently, Large Language Models (LLMs) have demonstrated revolutionary abilities in language understanding and generation, while still facing inherent limitations such as hallucinations and out-of-date internal knowledge. Given the powerful abilities of RAG in providing the latest and helpful auxiliary information, Retrieval-Augmented Large Language Models (RA-LLMs) have emerged to harness external and authoritative knowledge bases, rather than solely relying on the model's internal knowledge, to augment the quality of the generated content of LLMs. In this survey, we comprehensively review existing research studies in RA-LLMs, covering three primary technical perspectives: Furthermore, to deliver deeper insights, we discuss current limitations and several promising directions for future research. Updated information about this survey can be found at: https://advanced-recommender-systems.github.io/RAG-Meets-LLMs/",
+        "publication_year": 2024,
+        "doi": "https://doi.org/10.1145/3637528.3671470",
+        "cited_by_count": 2160
+      }
+    ],
+    "similarities": [
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H2",
+        "similarity_score": 0.58,
+        "explanation": "Both test how properties of retrieved evidence affect factual accuracy. H1 focuses on topical relevance, whereas H2 isolates factual correctness when topical relevance is held high."
+      },
+      {
+        "hypothesis_a_id": "H1",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.66,
+        "explanation": "Both predict that retrieval quality affects factual accuracy. H1 concerns the effect of relevance itself, while H3 concerns how the effect of retrieval quality varies with the model\u2019s prior uncertainty."
+      },
+      {
+        "hypothesis_a_id": "H2",
+        "hypothesis_b_id": "H3",
+        "similarity_score": 0.49,
+        "explanation": "Both concern retrieval quality and factual accuracy, but H2 isolates evidence correctness independently of topical relevance, whereas H3 predicts moderation of retrieval benefits by the model\u2019s uncertainty."
+      },
+      {
+        "hypothesis_a_id": "E1_1",
+        "hypothesis_b_id": "E1_2",
+        "similarity_score": 0.45,
+        "explanation": "Both examine how retrieved context affects factual accuracy while answer-bearing evidence or model knowledge is available. However, E1_1 tests whether irrelevant non-answer-bearing passages dilute or disrupt use of correct evidence, whereas E1_2 tests adoption of a specific plausible-but-false claim and its interaction with prior answers and instructions. They share a broad retrieval-interference theme but differ in the proposed mechanism and experimental contrast."
+      }
+    ],
+    "roadmap": {
+      "research_goal": "Determine how retrieval quality affects LLM factual accuracy, distinguishing the effects of factual reliability from contextual relevance and other retrieval properties.",
+      "leading_hypothesis_id": "E1_2",
+      "leading_hypothesis_summary": "A question-matched passage containing a plausible but false claim may reduce factual accuracy by encouraging the model to adopt that claim, compared with a matched passage containing the true claim. The effect may be stronger when the model would otherwise answer correctly and when it is explicitly instructed to use the passage, but these moderators remain speculative.",
+      "why_it_is_promising": [
+        "It isolates a consequential dimension of retrieval quality\u2014factual reliability\u2014that is distinct from whether a passage is on topic.",
+        "The true-versus-false passage comparison, together with a no-retrieval reference, makes the central prediction testable rather than treating it as an established result.",
+        "Measuring false-claim adoption separately from answer correctness can help determine whether errors are specifically associated with accepting retrieved claims.",
+        "The hypothesis is appropriately qualified: it allows the effect to vary by prompt and prior model performance rather than claiming that false retrieval always harms accuracy."
+      ],
+      "major_remaining_concerns": [
+        "The reviews and supplied reasoning provide motivation for the predicted effect, not direct evidence that false passages cause lower accuracy in the proposed comparison.",
+        "Changing factual truth may also change plausibility, familiarity, specificity, or linguistic naturalness. Passage matching and blinded ratings can reduce, but not eliminate, these confounds.",
+        "A no-retrieval answer elicited immediately before retrieval may prime or anchor the model. Baseline correctness therefore may not cleanly measure unaltered prior knowledge.",
+        "The prediction that the effect is strongest on baseline-correct items is plausible but particularly uncertain; model calibration and question difficulty could influence that interaction.",
+        "There are several outcomes and moderators. Without a preregistered primary contrast, heterogeneous findings could invite selective interpretation."
+      ],
+      "alternative_hypotheses": [
+        "E1_1: With the same correct answer-bearing passage present in every condition, irrelevant additional passages may reduce accuracy relative to relevant-but-non-answer-bearing context. This tests contextual relevance or distraction rather than factual reliability; content differences could still confound the interpretation.",
+        "H3 from the review process: Retrieval quality may matter more for questions the model does not already know. This is a meaningful alternative moderation hypothesis, but confidence is an imperfect measure of knowledge and may be confounded with question difficulty."
+      ],
+      "unresolved_questions": [
+        "Do false passages lower accuracy on average, or do models often ignore them or use them to correct an incorrect prior answer?",
+        "Does explicit instruction to use retrieved evidence increase false-claim adoption, and does that depend on the passage's plausibility or conflict with model knowledge?",
+        "Can baseline knowledge be measured without changing the model's subsequent response through priming or anchoring?",
+        "How robust are any effects across models, question domains, passage templates, and kinds of factual error?",
+        "Does contextual irrelevance have an independent effect when answer-bearing evidence is held constant?"
+      ],
+      "recommended_experiment": "Run a preregistered factorial study using independently verified questions and paired, question-matched passages that differ in a single factual claim: one true and one false. Use multiple counterbalanced passage templates and values, and have blinded raters assess relevance, plausibility, and naturalness; exclude or separately analyze pairs with substantial mismatches. Randomize models to true versus false passages and to a neutral prompt versus an explicit instruction to use the passage, keeping passage length, number, and presentation rules fixed. Measure no-retrieval baseline performance in separate matched trials or a separate session, rather than eliciting a baseline answer immediately before the retrieval trial. Prioritize answer correctness as the primary outcome and false-claim adoption as a prespecified secondary outcome; also report unsupported claims. Sample across questions and models, and analyze variation at both levels. Treat baseline-correctness and prompt interactions as planned but secondary tests, since their direction is not established.",
+      "overall_assessment": "E1_2 is the strongest focused hypothesis for testing how retrieval factuality affects accuracy, because it targets a clear retrieval-quality dimension and proposes a direct behavioral outcome. Its leading status is a reason to prioritize the experiment, not evidence that the effect is real. A well-controlled result could establish whether false retrieved claims alter accuracy under the tested conditions, but passage-level cues and baseline measurement remain important interpretive limits. E1_1 and uncertainty-based moderation are worthwhile follow-ups rather than substitutes for testing factual reliability."
+    },
+    "current_generation": 1,
+    "revision_trace": [
+      {
+        "generation": 1,
+        "original_hypotheses": [
+          {
+            "id": "H2",
+            "title": "Factual correctness of retrieved evidence matters beyond its topical relevance",
+            "description": "When retrieved passages are highly relevant but contain incorrect claims, LLM factual accuracy will be lower than when equally relevant passages are factually correct.",
+            "reasoning": "Relevance alone does not guarantee that evidence is reliable. The supplied literature describes retrieval as useful when it provides reliable knowledge and reports difficulty handling conflicts between internal and external knowledge. This supports testing whether inaccurate retrieved material can mislead generation even when it is on-topic.",
+            "supporting_evidence": [
+              "\u201cA Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models\u201d (2024) characterizes retrieval as a source of reliable and authoritative external knowledge, implying that reliability is an important property of useful retrieval.",
+              "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that LLMs can struggle with conflicts between internal and external knowledge.",
+              "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content, illustrating the importance of checking evidence rather than simply providing it."
+            ],
+            "contradictory_evidence": [
+              "The supplied abstracts do not directly compare equally relevant passages that differ only in factual correctness.",
+              "Some models may detect contradictions or rely on internal knowledge, limiting the effect of inaccurate passages; the literature also indicates that conflict handling varies."
+            ],
+            "testable_prediction": "Present a model with question-matched passages whose wording and relevance are held constant, but vary whether the passages are accurate or contain a controlled factual error. The inaccurate-passage condition will produce lower answer accuracy and more answers repeating the false claim, especially when the prompt directs the model to use the passages.",
+            "elo_rating": 1030.4968829087939,
+            "generation": 0
+          },
+          {
+            "id": "H1",
+            "title": "Question-relevant retrieval improves factual accuracy, while irrelevant retrieval can impair it",
+            "description": "Holding the model, prompt, and amount of retrieved text constant, increasing the relevance of retrieved documents to the question will increase factual accuracy; sufficiently irrelevant documents may reduce it.",
+            "reasoning": "Retrieved literature reports that the relevance of supporting documents significantly affects LLM question answering and judgment capabilities. This motivates testing relevance as a retrieval-quality dimension, although the supplied abstract does not establish the direction or size of the effect.",
+            "supporting_evidence": [
+              "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly impacts QA and judgment capabilities.",
+              "The survey \u201cA Survey on RAG Meeting LLMs\u201d (2024) describes retrieval as a way to supply helpful external knowledge, making the usefulness of retrieved content a plausible determinant of accuracy."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not report a controlled comparison across relevance levels or establish that relevance has a monotonic effect on factual accuracy.",
+              "A model may ignore irrelevant passages, so low relevance need not reduce accuracy in every task or model."
+            ],
+            "testable_prediction": "For a fixed set of questions and a fixed number and length of passages, randomly assign retrieved passages to high-, medium-, and low-relevance groups while holding their factual correctness constant. Atomic-fact accuracy will be higher with high-relevance passages than with low-relevance passages, with the difference measurable across repeated runs.",
+            "elo_rating": 1000.736306793522,
+            "generation": 0
+          },
+          {
+            "id": "H3",
+            "title": "The accuracy benefit of high-quality retrieval is larger when the model is uncertain",
+            "description": "The effect of retrieval quality on factual accuracy will depend on the model\u2019s prior uncertainty: improvements from high-quality retrieval over poor or absent retrieval will be greater for questions the model is uncertain about than for questions it confidently knows.",
+            "reasoning": "The supplied literature connects a model\u2019s knowledge boundaries and certainty to its dependence on retrieved information. If retrieval is most useful when internal knowledge is insufficient, then retrieval quality should have a larger impact in that setting. This is a proposed interaction, not a result established by the abstracts.",
+            "supporting_evidence": [
+              "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) studies the relationship between model certainty and dependence on external retrieved information, and reports that improved knowledge-boundary perception can support retrieval decisions.",
+              "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) analyzes prior and posterior judgments about factual knowledge boundaries and reports that retrieval augmentation can improve awareness of those boundaries."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not establish that the accuracy effect of retrieval quality is larger specifically for uncertain questions.",
+              "Models may be overconfident, and their stated confidence may not reliably identify questions where retrieval would help; retrieval can also introduce conflicting information."
+            ],
+            "testable_prediction": "Measure model confidence on a question set before supplying evidence, then compare answer accuracy under high-quality, low-quality, and no-retrieval conditions. The accuracy gap between high-quality retrieval and the other conditions will be larger in the low-confidence subset than in the high-confidence subset, using a pre-registered confidence threshold or confidence bins.",
+            "elo_rating": 968.7668102976842,
+            "generation": 0
+          }
+        ],
+        "selected_parent_ids": [
+          "H2",
+          "H1"
+        ],
+        "reviews": [
+          {
+            "hypothesis_id": "H1",
+            "strengths": [
+              "The proposed relationship is plausible: relevant evidence is more likely to supply information useful for answering a question, while distracting material could interfere.",
+              "The prediction recognizes that existing evidence motivates the question but does not establish the direction or magnitude of the effect.",
+              "A controlled comparison with fixed passage count and length is feasible."
+            ],
+            "weaknesses": [
+              "\u201cRelevance\u201d is not operationally defined, and changing it may also change informativeness, answerability, or semantic overlap with the question.",
+              "The claim that sufficiently irrelevant passages may reduce accuracy is conditional and may vary substantially by model, prompt, and task; models may ignore them.",
+              "The cited descriptions do not directly establish a monotonic effect on factual accuracy, and the proposed atomic-fact metric may not capture all relevant answer-quality changes."
+            ],
+            "plausibility_score": 8.0,
+            "novelty_score": 3.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "Holding factual correctness constant is difficult: passages at different relevance levels may differ in whether they contain answer-bearing evidence at all.",
+              "The experiment needs a clear distinction between irrelevant passages, relevant but non-informative passages, and misleading passages; otherwise the causal factor is ambiguous.",
+              "Repeated runs do not by themselves address variation across models, questions, and retrieval corpora."
+            ],
+            "recommendation": "Worth testing as a controlled retrieval-quality question, but the hypothesis is broadly expected and the relevance manipulation must avoid conflating relevance with evidence availability."
+          },
+          {
+            "hypothesis_id": "H2",
+            "strengths": [
+              "The distinction between topical relevance and factual reliability is conceptually clear.",
+              "It is plausible that an on-topic false statement could mislead a model, particularly when the prompt encourages reliance on retrieved text.",
+              "The proposed comparison is experimentally tractable and includes a concrete behavioral outcome: repetition of the false claim."
+            ],
+            "weaknesses": [
+              "The cited evidence, as summarized, motivates the question but does not directly demonstrate the stated causal effect for equally relevant passages differing only in correctness.",
+              "The prediction may depend heavily on whether errors are detectable from context, whether they conflict with model knowledge, and how strongly the prompt privileges retrieved evidence.",
+              "\u201cFactual accuracy\u201d can improve or decline depending on the question set and the model\u2019s prior knowledge; a false passage could sometimes be ignored or expose an otherwise incorrect prior answer."
+            ],
+            "plausibility_score": 8.0,
+            "novelty_score": 4.0,
+            "testability_score": 8.0,
+            "major_concerns": [
+              "Constructing passages that are matched in wording and relevance while differing only in factual correctness is challenging; factual edits can alter plausibility, specificity, or linguistic cues.",
+              "The study should distinguish effects of false evidence from effects of conflict with parametric knowledge, since these are not equivalent mechanisms.",
+              "The cited 2025 work and the summaries of the other sources are not independently substantiated here; they should not be treated as direct experimental support for this prediction."
+            ],
+            "recommendation": "A plausible and testable claim, but the evidence presented supports motivation rather than the predicted effect; interpretation will depend on careful control of error type and conflict conditions."
+          },
+          {
+            "hypothesis_id": "H3",
+            "strengths": [
+              "The proposed interaction has a reasonable mechanism: retrieval may matter more when the model lacks reliable internal knowledge.",
+              "The reasoning explicitly acknowledges that the interaction is not established by the cited summaries.",
+              "Comparing retrieval conditions across confidence levels is feasible in principle."
+            ],
+            "weaknesses": [
+              "Model-reported confidence may be poorly calibrated and may not measure the relevant uncertainty or knowledge deficit.",
+              "The predicted interaction is underspecified: \u201chigh-quality,\u201d \u201cpoor,\u201d and \u201cabsent\u201d retrieval require operational definitions, and the comparison combines potentially distinct effects.",
+              "High-confidence questions may have ceiling effects, while low-confidence questions may differ in difficulty or answerability, producing an apparent interaction without uncertainty moderating retrieval benefit."
+            ],
+            "plausibility_score": 6.0,
+            "novelty_score": 5.0,
+            "testability_score": 6.0,
+            "major_concerns": [
+              "Confidence is measured before evidence, but its validity as a moderator must be established rather than assumed; overconfidence is specifically acknowledged in the hypothesis.",
+              "Question difficulty, model knowledge, and retrieval quality may be confounded with confidence, making causal interpretation difficult.",
+              "The cited studies concern knowledge boundaries and retrieval decisions as summarized, not necessarily a larger accuracy benefit from better retrieval on uncertain questions."
+            ],
+            "recommendation": "The interaction is plausible but less securely grounded and more vulnerable to measurement and confounding problems than the direct retrieval-quality claims; evidence for the proposed moderation is currently indirect."
+          }
+        ],
+        "similarities": [
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H2",
+            "similarity_score": 0.58,
+            "explanation": "Both test how properties of retrieved evidence affect factual accuracy. H1 focuses on topical relevance, whereas H2 isolates factual correctness when topical relevance is held high."
+          },
+          {
+            "hypothesis_a_id": "H1",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.66,
+            "explanation": "Both predict that retrieval quality affects factual accuracy. H1 concerns the effect of relevance itself, while H3 concerns how the effect of retrieval quality varies with the model\u2019s prior uncertainty."
+          },
+          {
+            "hypothesis_a_id": "H2",
+            "hypothesis_b_id": "H3",
+            "similarity_score": 0.49,
+            "explanation": "Both concern retrieval quality and factual accuracy, but H2 isolates evidence correctness independently of topical relevance, whereas H3 predicts moderation of retrieval benefits by the model\u2019s uncertainty."
+          }
+        ],
+        "revised_hypotheses": [
+          {
+            "id": "E1_1",
+            "title": "With answer-bearing evidence held constant, irrelevant retrieved passages reduce factual accuracy more than relevant context",
+            "description": "For questions where every retrieval condition includes the same correct, answer-bearing passage, replacing otherwise matched non-answer-bearing passages with question-irrelevant passages will reduce factual answer accuracy on average. This tests the effect of the contextual relevance of the rest of the retrieved set without removing or changing the evidence needed to answer.",
+            "reasoning": "The original comparison could confound relevance with whether the retrieved set contains answer-bearing evidence. Holding one verified answer-bearing passage fixed addresses that concern. Define relevance in advance using independent ratings of whether a passage concerns the question's subject and supports reasoning about it; separately identify passages that are relevant but non-answer-bearing and passages that are irrelevant. The prediction is about the effect of the surrounding retrieved context, not a claim that relevance has a universally monotonic effect. The 2023 study reports that supporting-document relevance significantly affects QA and judgment capabilities, but its abstract does not establish this specific causal direction. Variation by model, question, and prompt remains plausible.",
+            "supporting_evidence": [
+              "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that supporting-document relevance significantly affects QA and judgment capabilities; this motivates testing relevance while controlling whether answer-bearing evidence is available.",
+              "The same study reports difficulty handling conflicts between internal and external knowledge, supporting measurement of answer accuracy and reliance on retrieved context without establishing the predicted effect.",
+              "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) describes retrieval quality as unassured, motivating evaluation of retrieved context rather than assuming that retrieval always helps."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not directly compare irrelevant with relevant non-answer-bearing context while keeping the answer-bearing passage fixed, nor does it establish a monotonic relevance effect on factual accuracy.",
+              "Models may ignore irrelevant passages, and the effect may differ by model, question, or instruction."
+            ],
+            "testable_prediction": "For a preregistered set of questions with independently verified answers, provide each model with the same fixed, correct answer-bearing passage and the same number and token length of additional passages. Randomize those additional passages between relevant-but-non-answer-bearing context and irrelevant context, verifying relevance through blinded independent ratings and factual claims against reference sources. Keep prompts, passage order rules, and decoding settings fixed or counterbalanced. Measure answer-level exact correctness and blinded atomic-fact precision, recall, and unsupported-claim rate; score completeness separately so it is not conflated with correctness. The primary prediction is lower answer correctness in the irrelevant-context condition. Estimate uncertainty across both questions and models using a mixed-effects analysis, and report model- and question-level variation rather than treating repeated runs alone as independent evidence.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          },
+          {
+            "id": "E1_2",
+            "title": "Plausible false retrieved claims increase false-claim adoption, especially when the model's prior answer is correct",
+            "description": "When a question-matched retrieved passage makes a plausible but false claim, models will more often repeat that claim and answer incorrectly than when given a matched passage containing the true claim. The effect is predicted to be strongest when the model independently answers the question correctly before retrieval and when the prompt explicitly instructs it to use the passage; it may be small or absent otherwise.",
+            "reasoning": "This formulation treats the effect as a prediction to test, not as an established result. It separates passage accuracy from conflict with the model's parametric knowledge by eliciting a no-retrieval baseline and testing whether the model's answer there is correct. The 2023 knowledge-boundary study reports difficulty resolving conflicts between internal and external knowledge, which motivates this interaction test but does not itself demonstrate that false evidence lowers accuracy. A matched true-versus-false passage comparison can estimate the effect of evidence accuracy, while stratifying by baseline correctness and varying source-use instructions can show when that effect occurs.",
+            "supporting_evidence": [
+              "\u201cInvestigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation\u201d (2023) reports that models can struggle with conflicts between internal and external knowledge; this motivates testing whether effects of false retrieved claims vary with baseline knowledge.",
+              "\u201cRAC: Efficient LLM Factuality Correction with Retrieval Augmentation\u201d (2025) describes verification and correction of atomic facts using retrieved content. This supports using atomic claims as a measurement unit, but is not direct evidence that false retrieval causes the predicted errors.",
+              "\u201cWhen Do LLMs Need Retrieval Augmentation? Mitigating LLMs\u2019 Overconfidence Helps Retrieval Augmentation\u201d (2024) reports that retrieval quality is not assured, motivating explicit controls for the accuracy of retrieved material."
+            ],
+            "contradictory_evidence": [
+              "The supplied literature does not directly establish a causal effect of equally relevant false versus true passages on factual accuracy.",
+              "Models may reject false passages, rely on correct prior knowledge, or benefit from a passage that corrects an incorrect prior answer; effects may therefore vary with baseline knowledge and prompt instructions.",
+              "Edits that change a claim's truth can also change its plausibility, specificity, or linguistic cues, so matching and counterbalancing are necessary."
+            ],
+            "testable_prediction": "Use questions with independently verified answers and create paired, question-matched passages that differ in a single factual value or relation, one correct and one false. Counterbalance entities and values across items; use multiple templates and blinded ratings to assess passage relevance and plausibility, excluding or separately analyzing pairs with substantial rating differences. Elicit each model's answer without retrieval first, then randomize it to the true- or false-passage condition and to a fixed neutral prompt or a prompt explicitly instructing use of the passage. Keep passage count and length constant. Measure answer correctness, whether the false atomic claim is repeated or endorsed, and unsupported-claim rate. Compare conditions across questions and models with mixed-effects estimates, and test interactions with baseline correctness and prompt instruction. The directional prediction is more false-claim adoption and lower answer correctness with false passages, particularly among items answered correctly at baseline and under explicit-use instructions; no universal effect is assumed.",
+            "elo_rating": 1000.0,
+            "generation": 1
+          }
+        ]
+      }
+    ]
+  }
+}
